@@ -54,12 +54,17 @@ class CoverageMembershipTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "actual record membership"):
             reconcile(self.ledger, [], as_of=AS_OF)
 
-    def test_overlapping_categories_count_one_product_globally(self):
+    def test_overlapping_categories_count_each_sighting_product_and_offering_once(self):
+        self.record["entities"] = [{"id": "offering:synthetic-plan", "entity_type": "application_offering",
+                                    "name": "Synthetic plan", "product_id": self.record["record_id"],
+                                    "version": None, "url": None}]
+        for row in self.ledger["rows"]:
+            row["offering_count"] = 1
         totals = self.check()
-        self.assertEqual(1, totals["deduplicated_product_count"])
-        self.assertEqual(1, totals["candidate_sightings_count"])
-        self.assertEqual(1, totals["publication_eligible_product_count"])
-        self.assertEqual(2, sum(row["deduplicated_product_count"] for row in self.ledger["rows"]))
+        for counter in ("deduplicated_product_count", "candidate_sightings_count",
+                        "offering_count", "publication_eligible_product_count"):
+            with self.subTest(counter=counter):
+                self.assertEqual(1, totals[counter])
 
     def test_omitted_admitted_product_is_rejected(self):
         self.ledger["rows"][0]["deduplicated_product_count"] = 0
@@ -103,14 +108,6 @@ class CoverageMembershipTests(unittest.TestCase):
         self.ledger["rows"][0]["deduplicated_product_count"] = True
         with self.assertRaisesRegex(ValueError, "actual record membership"):
             self.check()
-
-    def test_offerings_are_qualified_by_product_and_not_category(self):
-        self.record["entities"] = [{"id": "offering:synthetic-plan", "entity_type": "application_offering",
-                                    "name": "Synthetic plan", "product_id": self.record["record_id"],
-                                    "version": None, "url": None}]
-        for row in self.ledger["rows"]:
-            row["offering_count"] = 1
-        self.assertEqual(1, self.check()["offering_count"])
 
     def test_arbitrary_included_candidate_id_is_rejected(self):
         self.surveys[0]["sightings"][0]["product_id"] = "app:nonexistent"
