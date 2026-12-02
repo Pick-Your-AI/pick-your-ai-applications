@@ -1,0 +1,15 @@
+{
+  "category_id": "APP-C09",
+  "schema_version": "0.1.0",
+  "sightings": [
+    {
+      "accessed_on": "2026-12-01",
+      "disposition": "included",
+      "id": "sighting:immaculate-sdk-agent-builder-app-c09",
+      "product_id": "app:immaculate-sdk-agent-builder",
+      "reason": "Public repository and hosted MCP for a deterministic agent SDK with separately identifiable application modules (hosted try-it, browser playground, gnoweb realms); proposed as a notes-state structured record, classification to be decided by review.",
+      "source_url": "https://github.com/PossumXI/immaculate-sdk-agent-builder",
+      "synthetic": false
+    }
+  ]
+}

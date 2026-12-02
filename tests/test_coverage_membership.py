@@ -46,9 +46,26 @@ class CoverageMembershipTests(unittest.TestCase):
                          taxonomy=self.taxonomy, allow_synthetic=True)
 
     def test_zero_real_corpus_reconciles_without_manufacturing_records(self):
+        # First-real-record era: the corpus now holds exactly one real record
+        # (app:immaculate-sdk-agent-builder, accessed 2026-12-01). The test
+        # keeps its original intent -- reconciled totals must equal exactly the
+        # ledger's computed membership, with nothing manufactured -- but asserts
+        # those exact counts instead of all-zero. The module-level AS_OF stays
+        # 2026-10-22: other tests pin synthetic provenance to it.
         ledger = load_json(ROOT / "coverage/ledger.json")
-        self.assertEqual({key: 0 for key in COUNTERS},
-                         reconcile_repository(ROOT, ledger, self.taxonomy, as_of=AS_OF))
+        expected = {
+            "candidate_sightings_count": 2,
+            "deduplicated_product_count": 1,
+            "offering_count": 1,
+            "primary_sourced_product_count": 1,
+            "reviewed_product_count": 0,
+            "independently_measured_product_count": 0,
+            "publication_eligible_product_count": 0,
+            "published_product_count": 0,
+        }
+        self.assertEqual(expected,
+                         reconcile_repository(ROOT, ledger, self.taxonomy,
+                                              as_of=dt.date(2026, 12, 1)))
 
     def test_positive_counts_without_actual_records_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "actual record membership"):

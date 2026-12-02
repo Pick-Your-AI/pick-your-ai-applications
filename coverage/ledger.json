@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_date": "2026-10-22",
+  "snapshot_date": "2026-12-01",
   "status": "initial_planning_baseline",
   "count_semantics": "All zero counts mean zero products recorded by this new repository baseline, not no products exist. This ledger contains no product records and claims no global market census.",
   "rows": [
@@ -408,7 +408,7 @@
       "category_id": "APP-C09",
       "category_slug": "coding-assistants",
       "scope_version": "0.1.0",
-      "research_status": "not_started",
+      "research_status": "in_progress",
       "inclusion_rule": "Include an identifiable software product, independently discoverable product module, or software-delivered service that offers an AI-assisted end-user workflow within this definition; record the evidence for AI involvement.",
       "exclusion_rules": [
         "Agent frameworks, SDKs and model APIs remain T4/T1 unless a separately identifiable developer application exists.",
@@ -421,10 +421,10 @@
         "cutoff_date": null,
         "denominator_definition": "No source universe has been selected yet. No market coverage percentage may be computed."
       },
-      "candidate_sightings_count": 0,
-      "deduplicated_product_count": 0,
-      "offering_count": 0,
-      "primary_sourced_product_count": 0,
+      "candidate_sightings_count": 1,
+      "deduplicated_product_count": 1,
+      "offering_count": 1,
+      "primary_sourced_product_count": 1,
       "reviewed_product_count": 0,
       "independently_measured_product_count": 0,
       "publication_eligible_product_count": 0,
@@ -442,16 +442,16 @@
         "known_unknowns"
       ],
       "known_unknowns": [
-        "No candidate-discovery pass has been completed for this category.",
+        "One candidate sighting recorded 2026-12-01 (app:immaculate-sdk-agent-builder); no broader candidate-discovery pass has been completed for this category.",
         "The open-world total of eligible products is unknown.",
         "No source-use, product-capability or publication eligibility decision follows from taxonomy creation."
       ],
-      "last_source_check": null,
+      "last_source_check": "2026-12-01",
       "freshness_policy": "Use claim dates and event-triggered rechecks for current-state facts; no universal time-to-live is adopted.",
       "source_use_decision": "not_assessed",
       "owner": null,
       "reviewer": null,
-      "next_action": "Define a bounded source/language/region survey and research research/categories/coding-assistants.md.",
+      "next_action": "Review the notes-state record app:immaculate-sdk-agent-builder and decide the category boundary; then define a bounded source/language/region survey and research research/categories/coding-assistants.md.",
       "acceptance_receipts": []
     },
     {
@@ -658,7 +658,7 @@
       "category_id": "APP-C14",
       "category_slug": "workflow-automation",
       "scope_version": "0.1.0",
-      "research_status": "not_started",
+      "research_status": "in_progress",
       "inclusion_rule": "Include an identifiable software product, independently discoverable product module, or software-delivered service that offers an AI-assisted end-user workflow within this definition; record the evidence for AI involvement.",
       "exclusion_rules": [
         "Agent frameworks, MCP servers and workflow execution libraries remain T4 components.",
@@ -671,10 +671,10 @@
         "cutoff_date": null,
         "denominator_definition": "No source universe has been selected yet. No market coverage percentage may be computed."
       },
-      "candidate_sightings_count": 0,
-      "deduplicated_product_count": 0,
-      "offering_count": 0,
-      "primary_sourced_product_count": 0,
+      "candidate_sightings_count": 1,
+      "deduplicated_product_count": 1,
+      "offering_count": 1,
+      "primary_sourced_product_count": 1,
       "reviewed_product_count": 0,
       "independently_measured_product_count": 0,
       "publication_eligible_product_count": 0,
@@ -692,16 +692,16 @@
         "known_unknowns"
       ],
       "known_unknowns": [
-        "No candidate-discovery pass has been completed for this category.",
+        "One candidate sighting recorded 2026-12-01 (app:immaculate-sdk-agent-builder); no broader candidate-discovery pass has been completed for this category.",
         "The open-world total of eligible products is unknown.",
         "No source-use, product-capability or publication eligibility decision follows from taxonomy creation."
       ],
-      "last_source_check": null,
+      "last_source_check": "2026-12-01",
       "freshness_policy": "Use claim dates and event-triggered rechecks for current-state facts; no universal time-to-live is adopted.",
       "source_use_decision": "not_assessed",
       "owner": null,
       "reviewer": null,
-      "next_action": "Define a bounded source/language/region survey and research research/categories/workflow-automation.md.",
+      "next_action": "Review the notes-state record app:immaculate-sdk-agent-builder and decide the category boundary; then define a bounded source/language/region survey and research research/categories/workflow-automation.md.",
       "acceptance_receipts": []
     },
     {

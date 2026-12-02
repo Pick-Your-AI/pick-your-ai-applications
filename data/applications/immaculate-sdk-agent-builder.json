@@ -1,0 +1,701 @@
+{
+  "claims": [
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "identity",
+      "field": "identity.name",
+      "id": "claim:identity-name",
+      "method_and_limitations": "Name as shown on the public repository root and README, checked 2026-12-01.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:repo"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": "Immaculate SDK Agent Builder",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "identity",
+      "field": "identity.vendor",
+      "id": "claim:identity-vendor",
+      "method_and_limitations": "README states the product is built by Arobi Technology Alliance, Inc.; the LICENSE file carries Copyright (c) 2026 Arobi Technology Alliance, Inc.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:readme",
+        "source:license"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": "Arobi Technology Alliance, Inc.",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "terms",
+      "field": "terms.license",
+      "id": "claim:identity-license",
+      "method_and_limitations": "LICENSE file at the repository root is the MIT License, Copyright (c) 2026 Arobi Technology Alliance, Inc.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:license"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": "MIT",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "classification",
+      "field": "classification.category",
+      "id": "claim:classification",
+      "method_and_limitations": "Proposed primary category APP-C14 (Workflow automation and enterprise agent applications) with APP-C09 (Coding assistants and engineering copilots) secondary. Both categories exclude agent frameworks, SDKs and MCP servers unless a separately identifiable developer application exists; the hosted try-it, browser playground and gnoweb realms are the candidate application modules. Classification is PROPOSED and undecided \u2014 the reviewer decides whether the exception applies or the record belongs in research notes only.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:taxonomy",
+        "source:repo",
+        "source:submission"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": [
+        "APP-C14",
+        "APP-C09"
+      ],
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "capability",
+      "field": "capability.mcp_server",
+      "id": "claim:mcp-server",
+      "method_and_limitations": "Live descriptor fetched 2026-12-01 at https://ullumii.tech/api/v1/sdk-mcp (server immaculate-sdk-agent-mcp v1.1.0, transport streamable-http) lists these 13 tools; the /api docs page lists the same 13. The in-repo stdio server (mcp/immaculate-mcp-server.mjs) is documented in the README with the same tool set, and commit e155c63 on branch hackathon/lane-b-try-it expects 13 tools. No live tool invocation was performed by this researcher; the list is the server's own descriptor, not an independent test.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:sdk-mcp",
+        "source:readme"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": [
+        "governed_execute",
+        "familiar_remember",
+        "familiar_recall",
+        "verify_evidence_bundle",
+        "build_anchor_tx",
+        "export_whisper_handoff",
+        "estimate_context_budget",
+        "inspect_skill_preflight",
+        "gnosh_peers_plan",
+        "verify_consistency_proof",
+        "verify_cross_chain_checkpoint",
+        "verify_effect_life",
+        "gatahub_search"
+      ],
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "availability",
+      "field": "availability.hosted_mcp",
+      "id": "claim:hosted-mcp-live",
+      "method_and_limitations": "Live descriptor fetched 2026-12-01; canonical endpoint https://sdk.ullumii.tech/api/v1/sdk-mcp per the descriptor, and the same descriptor answers at https://ullumii.tech/api/v1/sdk-mcp. The docs page states the hosted MCP is free, CORS-open, no key, 60/min/IP. No live tool call was made by this researcher.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": "offering:hosted-mcp-free",
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:sdk-mcp",
+        "source:sdk-api"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": "live",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": true,
+      "fact_type": "availability",
+      "field": "availability.ullumii_paths",
+      "id": "claim:ullumii-paths-404",
+      "method_and_limitations": "Fetched 2026-12-01: https://ullumii.tech/api, https://ullumii.tech/try and https://ullumii.tech/health each returned HTTP 404. The hosted try-it and /api docs live at sdk.ullumii.tech, not at these ullumii.tech paths. This is a negative observation about these three URL paths only, not about the product.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:ullumii-try",
+        "source:ullumii-api",
+        "source:ullumii-health"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": false,
+      "value_status": "unsupported",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "availability",
+      "field": "availability.playground",
+      "id": "claim:playground-live",
+      "method_and_limitations": "Playground page fetched 2026-12-01: renders the RFC 6962 verifier, MemoryVault quarantine firewall, Hybrid RRF recall, Adena /vm.m_call builder, live Onyx-1 RPC proof section and the E1-E14 experiment table. Interactive behavior was not exercised; the claim is that the page is published and renders, not that every control was tested.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:playground"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": "live",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "availability",
+      "field": "availability.onyx_realms",
+      "id": "claim:onyx-realms-live",
+      "method_and_limitations": "Gnoweb realm page fetched 2026-12-01: 'Arobi Assurance Agent SDK - Evidence Anchor', 4 registered agents, 3 anchored checkpoints (heights 1552822, 1551267, 1470978), global RFC 6962 root shown. The submission doc states the v2 packages/realms under g1jkstuy23a8e44jvdjajc5gjjry9vwevmkvmdak are live on Onyx-1 since 2026-11-27. The other three v2 paths (effects realm, signals package, assurance package) were not fetched by this researcher.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:gnoweb-assurance",
+        "source:submission"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": "live",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "availability",
+      "field": "availability.demo_video",
+      "id": "claim:demo-video",
+      "method_and_limitations": "Submission doc states a 1080p 2m45s demo video at this release URL. The video file was not downloaded or watched by this researcher.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:submission"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_release",
+        "id": "release:v1.0.0-gnome-tavern"
+      },
+      "temporal_scope": "current_state",
+      "value": "https://github.com/PossumXI/immaculate-sdk-agent-builder/releases/download/v1.0.0-gnome-tavern/Immaculate_Agent_SDK_Builder_Demo_1080p.mp4",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "lifecycle",
+      "field": "lifecycle.state",
+      "id": "claim:lifecycle",
+      "method_and_limitations": "Hackathon build (Gnome Tavern) deployed on the Onyx-1 testnet with a hosted MCP and playground; no production/mainnet claim is made. Lifecycle 'preview' reflects testnet plus hackathon status.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:readme",
+        "source:submission"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": "preview",
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    },
+    {
+      "as_of": "2026-12-01",
+      "checked_on": "2026-12-01",
+      "evidence_grade": "primary_documentation",
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "fact_type": "integration",
+      "field": "integration.immaculate_platform",
+      "id": "claim:integration-immaculate",
+      "method_and_limitations": "README documents Ullumii / gnosh.ai / sovereign local-GPU adapters; the Immaculate platform MCP descriptor at aura-genesis.org/api/v1/mcp (server arobi-immaculate v1.4.0, 6 tools: arobi_authorize, arobi_route_grant, arobi_revoke_grant, arobi_classify_and_route, arobi_verify_chain, arobi_list_records; tenant key required) was fetched live 2026-12-01. This is the Immaculate PLATFORM server, distinct from the SDK builder's own 13-tool MCP server \u2014 the two must not be conflated. Live governed-turn behavior through the adapter was not exercised by this researcher.",
+      "researcher": "PossumXI",
+      "review": {
+        "decision_url": null,
+        "reviewed_on": null,
+        "reviewer": null,
+        "status": "pending"
+      },
+      "scope": {
+        "conditions": [],
+        "locale": null,
+        "offering_id": null,
+        "platform": null,
+        "region": null
+      },
+      "source_ids": [
+        "source:readme",
+        "source:immaculate-mcp"
+      ],
+      "source_status": "checked",
+      "subject": {
+        "entity_type": "application_product",
+        "id": "app:immaculate-sdk-agent-builder"
+      },
+      "temporal_scope": "current_state",
+      "value": true,
+      "value_status": "known",
+      "verification": null,
+      "verification_status": "unverified",
+      "version": null
+    }
+  ],
+  "classification": {
+    "category_ids": [
+      "APP-C14",
+      "APP-C09"
+    ],
+    "classification_claim_ids": [
+      "claim:classification"
+    ],
+    "facet_notes": [
+      "Proposed primary category APP-C14 (Workflow automation and enterprise agent applications) with APP-C09 (Coding assistants and engineering copilots) secondary. Both categories exclude agent frameworks, SDKs and MCP servers unless a separately identifiable developer application exists; the hosted try-it, browser playground and gnoweb realms are the candidate application modules. Classification is PROPOSED and undecided \u2014 the reviewer decides whether the exception applies or the record belongs in research notes only."
+    ]
+  },
+  "entities": [
+    {
+      "entity_type": "application_offering",
+      "id": "offering:hosted-mcp-free",
+      "name": "Hosted SDK MCP (free, no key)",
+      "product_id": "app:immaculate-sdk-agent-builder",
+      "url": "https://sdk.ullumii.tech/api/v1/sdk-mcp",
+      "version": null
+    },
+    {
+      "entity_type": "application_release",
+      "id": "release:v1.0.0-gnome-tavern",
+      "name": "v1.0.0-gnome-tavern",
+      "product_id": "app:immaculate-sdk-agent-builder",
+      "url": "https://github.com/PossumXI/immaculate-sdk-agent-builder/releases/tag/v1.0.0-gnome-tavern",
+      "version": "v1.0.0-gnome-tavern"
+    },
+    {
+      "entity_type": "integration",
+      "id": "integration:gatahub-search",
+      "name": "Gatahub search (gno.land discovery)",
+      "product_id": "app:immaculate-sdk-agent-builder",
+      "url": "https://gnoland.gatahub.zone",
+      "version": null
+    }
+  ],
+  "entity_type": "application_product",
+  "identity": {
+    "aliases": [],
+    "canonical_url": "https://github.com/PossumXI/immaculate-sdk-agent-builder",
+    "family_id": null,
+    "lifecycle": "preview",
+    "name": "Immaculate SDK Agent Builder",
+    "product_id": "app:immaculate-sdk-agent-builder",
+    "vendor_id": "vendor:arobi-technology-alliance",
+    "vendor_name": "Arobi Technology Alliance, Inc."
+  },
+  "known_unknowns": [
+    "Whether the APP-C14/APP-C09 exclusion rules route this product to T4 research: both categories exclude agent frameworks, SDKs and MCP servers unless a separately identifiable developer application exists. The hosted try-it, browser playground and gnoweb realms are the candidate application modules; the reviewer decides.",
+    "Pricing: no priced offering is declared. The hosted SDK MCP is documented as free with no key and no signup; no price, trial, renewal or refund terms were found, and no pricing claim is made.",
+    "Benchmark and test-count numbers (E1-E14, 42/42 Gno tests, 20/20 Node tests, PageSpeed 100/100/100) are the vendor's own measurements from its repository and playground page. They were not independently reproduced by this researcher and carry no independent_measurement grade.",
+    "The ullumii.tech /api, /try and /health paths returned HTTP 404 on 2026-12-01. The hosted surface lives at sdk.ullumii.tech; whether the ullumii.tech paths are deployed later is unknown.",
+    "The gnoweb effects realm and the two v2 packages (signals, assurance) were not fetched by this researcher; only the assurance/v2 realm page was inspected live.",
+    "The demo video file was not downloaded or watched; its existence is documented by the submission doc only.",
+    "No rights assessment has been completed for any source or field; rights_decisions is empty and publication state is notes."
+  ],
+  "publication": {
+    "consumer_acceptance_url": null,
+    "fields": [],
+    "release_url": null,
+    "state": "notes"
+  },
+  "record_id": "app:immaculate-sdk-agent-builder",
+  "relationships": [
+    {
+      "claim_ids": [
+        "claim:mcp-server"
+      ],
+      "relation": "integrates_with",
+      "target_entity_type": "integration",
+      "target_id": "integration:gatahub-search"
+    }
+  ],
+  "research_notes": [
+    "See research/notes/immaculate-sdk-agent-builder.md for the full evidence table, the classification-boundary question for the reviewer, and the disclosure.",
+    "Branch note: the SDK builder's hackathon/lane-b-try-it branch head is 1219390 (merge of main into the branch); e155c63 is the commit that expects 13 tools on the stdio MCP server. Main head is eb1a8cd.",
+    "Live-vs-demo summary (all checks 2026-12-01): hosted SDK MCP live at sdk.ullumii.tech/api/v1/sdk-mcp (13 tools, free, no key); /api docs live at sdk.ullumii.tech/api; browser playground live; assurance/v2 realm live on Onyx-1; ullumii.tech /api, /try, /health all HTTP 404; the aura-genesis.org Immaculate platform MCP (6 tools, tenant key required) is a distinct server from the SDK builder's own MCP."
+  ],
+  "rights_decisions": [],
+  "schema_version": "0.1.0",
+  "sources": [
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:repo",
+      "publisher": "PossumXI",
+      "state": "active",
+      "title": "Immaculate SDK Agent Builder repository",
+      "url": "https://github.com/PossumXI/immaculate-sdk-agent-builder"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:readme",
+      "publisher": "PossumXI",
+      "state": "active",
+      "title": "Immaculate SDK Agent Builder README",
+      "url": "https://github.com/PossumXI/immaculate-sdk-agent-builder/blob/main/README.md"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:license",
+      "publisher": "PossumXI",
+      "state": "active",
+      "title": "MIT License (Immaculate SDK Agent Builder)",
+      "url": "https://github.com/PossumXI/immaculate-sdk-agent-builder/blob/main/LICENSE"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:submission",
+      "publisher": "PossumXI",
+      "state": "active",
+      "title": "Immaculate SDK Agent Builder hackathon submission",
+      "url": "https://github.com/PossumXI/immaculate-sdk-agent-builder/blob/main/HACKATHON_SUBMISSION.md"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:sdk-api",
+      "publisher": "Arobi Technology Alliance, Inc.",
+      "state": "active",
+      "title": "Immaculate SDK Agent Builder API documentation",
+      "url": "https://sdk.ullumii.tech/api"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:sdk-mcp",
+      "publisher": "Arobi Technology Alliance, Inc.",
+      "state": "active",
+      "title": "immaculate-sdk-agent-mcp server descriptor",
+      "url": "https://sdk.ullumii.tech/api/v1/sdk-mcp"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:playground",
+      "publisher": "PossumXI",
+      "state": "active",
+      "title": "Immaculate SDK Agent Builder browser playground",
+      "url": "https://possumxi.github.io/immaculate-sdk-agent-builder/web/"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:gnoweb-assurance",
+      "publisher": "Gno.land",
+      "state": "active",
+      "title": "assurance/v2 realm on Onyx-1",
+      "url": "https://onyx.testnets.gno.land/r/g1jkstuy23a8e44jvdjajc5gjjry9vwevmkvmdak/assurance/v2"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:immaculate-mcp",
+      "publisher": "Arobi Technology Alliance, Inc.",
+      "state": "active",
+      "title": "arobi-immaculate platform MCP descriptor",
+      "url": "https://aura-genesis.org/api/v1/mcp"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:ullumii-try",
+      "publisher": "Arobi Technology Alliance, Inc.",
+      "state": "unavailable",
+      "title": "ullumii.tech/try (HTTP 404)",
+      "url": "https://ullumii.tech/try"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:ullumii-api",
+      "publisher": "Arobi Technology Alliance, Inc.",
+      "state": "unavailable",
+      "title": "ullumii.tech/api (HTTP 404)",
+      "url": "https://ullumii.tech/api"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:ullumii-health",
+      "publisher": "Arobi Technology Alliance, Inc.",
+      "state": "unavailable",
+      "title": "ullumii.tech/health (HTTP 404)",
+      "url": "https://ullumii.tech/health"
+    },
+    {
+      "accessed_on": "2026-12-01",
+      "authority": "primary",
+      "id": "source:taxonomy",
+      "publisher": "Pick Your AI",
+      "state": "active",
+      "title": "Pick Your AI application taxonomy",
+      "url": "https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/taxonomy/taxonomy.json"
+    }
+  ],
+  "synthetic": false
+}
