@@ -376,7 +376,7 @@
         },
         "coverage_hours": { "type": "string", "minLength": 1 },
         "first_response_hours": { "$ref": "#/$defs/decimal" },
-        "uptime_sla_percent": { "$ref": "#/$defs/decimal" },
+        "uptime_sla_percent": { "type": "string", "pattern": "^0*(?:[0-9]{1,2}(?:\\.[0-9]+)?|100(?:\\.0+)?)(?![\\s\\S])" },
         "uptime_measurement_window": { "type": "string", "minLength": 1 },
         "remedy_kind": {
           "enum": ["service_credit", "termination_right", "none_documented"]
