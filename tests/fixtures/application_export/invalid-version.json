@@ -1,0 +1,8 @@
+{
+  "schema_version": "0.2.0", "synthetic": true,
+  "release": {
+    "id": "export:synthetic/2", "input_revision": "0000000000000000000000000000000000000000", "created_on": "2026-10-22", "previous_release_id": "export:synthetic/1",
+    "intended_uses": ["display", "export"]
+  },
+  "entities": [], "claims": [], "sources": [], "rights_decisions": [], "fields": [], "withheld": [], "withdrawals": []
+}
