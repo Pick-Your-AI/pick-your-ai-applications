@@ -4,6 +4,7 @@ import datetime as dt
 import json
 from pathlib import Path
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -14,10 +15,24 @@ from validate_applications import load_json, schema_errors
 AS_OF = dt.date(2026, 10, 22)
 
 
+def empty_ledger():
+    """Keep taxonomy rows without inheriting mutable corpus memberships."""
+    ledger = load_json(ROOT / "coverage/ledger.json")
+    ledger["snapshot_date"] = AS_OF.isoformat()
+    for row in ledger["rows"]:
+        row.update({counter: 0 for counter in COUNTERS})
+        row["acceptance_receipts"] = []
+        for key in ("coverage_basis", "coverage_percent", "coverage_percentage", "market_coverage_percent"):
+            row.pop(key, None)
+        row["research_status"] = "not_started"
+        row["survey_scope"]["cutoff_date"] = None
+    return ledger
+
+
 class CoverageMembershipTests(unittest.TestCase):
     def setUp(self):
         self.taxonomy = load_json(ROOT / "taxonomy/taxonomy.json")
-        self.ledger = load_json(ROOT / "coverage/ledger.json")
+        self.ledger = empty_ledger()
         self.record = load_json(ROOT / "tests/fixtures/synthetic_checked.json")
         self.ledger["rows"] = self.ledger["rows"][:2]
         self.categories = [row["category_id"] for row in self.ledger["rows"]]
@@ -36,6 +51,7 @@ class CoverageMembershipTests(unittest.TestCase):
                          "sightings": [copy.deepcopy(self.sighting)]} for cid in self.categories]
         for row in self.ledger["rows"]:
             row["research_status"] = "in_progress"
+            row["survey_scope"]["cutoff_date"] = AS_OF.isoformat()
             for counter in ("candidate_sightings_count", "deduplicated_product_count",
                             "primary_sourced_product_count", "reviewed_product_count",
                             "publication_eligible_product_count"):
@@ -67,6 +83,60 @@ class CoverageMembershipTests(unittest.TestCase):
                          reconcile_repository(ROOT, ledger, self.taxonomy,
                                               as_of=dt.date(2026, 12, 1)))
 
+    def test_empty_repository_reconciles_without_manufacturing_records(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data/applications").mkdir(parents=True)
+            (root / "research/candidates").mkdir(parents=True)
+            self.assertEqual({key: 0 for key in COUNTERS},
+                             reconcile_repository(root, empty_ledger(), self.taxonomy,
+                                                  as_of=AS_OF))
+
+    def test_dated_unresolved_sighting_preserves_counts_and_cutoff(self):
+        """A later research cutoff admits a lead, never an application."""
+        ledger = empty_ledger()
+        row = ledger["rows"][0]
+        row["candidate_sightings_count"] = 1
+        row["research_status"] = "in_progress"
+        survey = {"schema_version": "0.1.0", "category_id": row["category_id"],
+                  "sightings": [{
+                      "id": "sighting:fixture-current-cutoff",
+                      "source_url": "https://docs.example.invalid/lead",
+                      "accessed_on": "2026-11-17", "product_id": None,
+                      "disposition": "unresolved",
+                      "reason": "Offline provenance fixture; no claim about the source.",
+                      "synthetic": True,
+                  }]}
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            (root / "data/applications").mkdir(parents=True)
+            (root / "research/candidates").mkdir(parents=True)
+            (root / "research/candidates/fixture.json").write_text(
+                json.dumps(survey), encoding="utf-8")
+            expected = {key: 0 for key in COUNTERS}
+            expected["candidate_sightings_count"] = 1
+            cutoff = dt.date(2026, 11, 17)
+            ledger["snapshot_date"] = cutoff.isoformat()
+            row["survey_scope"]["cutoff_date"] = cutoff.isoformat()
+            self.assertEqual(expected, reconcile(ledger, [], [survey],
+                                                taxonomy=self.taxonomy, as_of=cutoff,
+                                                allow_synthetic=True))
+            with self.assertRaisesRegex(ValueError, "synthetic sightings"):
+                reconcile_repository(root, ledger, self.taxonomy, as_of=cutoff)
+            earlier = copy.deepcopy(ledger)
+            earlier["snapshot_date"] = AS_OF.isoformat()
+            earlier["rows"][0]["survey_scope"]["cutoff_date"] = AS_OF.isoformat()
+            with self.assertRaisesRegex(ValueError, "invalid candidate provenance"):
+                reconcile(earlier, [], [survey], taxonomy=self.taxonomy,
+                          as_of=AS_OF, allow_synthetic=True)
+            with self.assertRaisesRegex(ValueError, "candidate access exceeds survey cutoff date"):
+                reconcile(earlier, [], [survey], taxonomy=self.taxonomy,
+                          as_of=cutoff, allow_synthetic=True)
+            row["candidate_sightings_count"] = 2
+            with self.assertRaisesRegex(ValueError, "actual record membership"):
+                reconcile(ledger, [], [survey], taxonomy=self.taxonomy,
+                          as_of=cutoff, allow_synthetic=True)
+
     def test_positive_counts_without_actual_records_are_rejected(self):
         with self.assertRaisesRegex(ValueError, "actual record membership"):
             reconcile(self.ledger, [], as_of=AS_OF)
@@ -94,7 +164,7 @@ class CoverageMembershipTests(unittest.TestCase):
 
     def test_unclassified_admitted_record_cannot_disappear_from_global_counts(self):
         unclassified = load_json(ROOT / "tests/fixtures/synthetic_checked.json")
-        ledger = load_json(ROOT / "coverage/ledger.json")
+        ledger = empty_ledger()
         with self.assertRaisesRegex(ValueError, "unclassified admitted product"):
             reconcile(ledger, [unclassified], as_of=AS_OF, allow_synthetic=True)
 

@@ -418,7 +418,7 @@
         "languages": [],
         "regions": [],
         "source_sets": [],
-        "cutoff_date": null,
+        "cutoff_date": "2026-12-01",
         "denominator_definition": "No source universe has been selected yet. No market coverage percentage may be computed."
       },
       "candidate_sightings_count": 1,
@@ -668,7 +668,7 @@
         "languages": [],
         "regions": [],
         "source_sets": [],
-        "cutoff_date": null,
+        "cutoff_date": "2026-12-01",
         "denominator_definition": "No source universe has been selected yet. No market coverage percentage may be computed."
       },
       "candidate_sightings_count": 1,
