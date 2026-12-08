@@ -1,0 +1,338 @@
+{
+  "protocol_version": "0.1.0",
+  "status": "local_preparation_blocked",
+  "prepared_on": "2026-11-17",
+  "repository": "Pick-Your-AI/pick-your-ai-applications",
+  "refs": [
+    87,
+    134,
+    135
+  ],
+  "local_combined_base_commit": "7761ff612be585e23cfe0329eb14853d9096bec4",
+  "default_branch_at_preparation": "89e663afad0e112e060402a21e8cdaa5591e22ac",
+  "dependency_state": "Stacked local proposals; not merged/adopted. Privacy-preserving commit transport and real receiving inputs blocked.",
+  "live_issue_readback": {
+    "read_on": "2026-11-17",
+    "issue_numbers": [
+      87,
+      134,
+      135
+    ],
+    "state": "open",
+    "assignees": [],
+    "comments_per_issue": 0,
+    "source": "GitHub issue and complete comment readbacks; no mutation"
+  },
+  "selection_bound": {
+    "maximum_distinct_products": 3,
+    "proposed_strata": [
+      "hosted",
+      "enterprise",
+      "open_source"
+    ],
+    "maximum_per_stratum": 1,
+    "order": "Stable reconciled canonical product ID within each permission-screened stratum",
+    "requires_reviewed_scope_disposition_for_missing_stratum": true
+  },
+  "corpus_observation": {
+    "commit": "7761ff612be585e23cfe0329eb14853d9096bec4",
+    "real_application_records": 0,
+    "real_pricing_records": 0,
+    "source_use_decisions": 0,
+    "d01_unresolved_sightings": 12,
+    "d01_product_ids_resolved": 0,
+    "candidate_paths": "research/candidates/*.json",
+    "rights_register": "data/source-use-decisions.json",
+    "note": "Discovery counts only. No fixtures or leads admitted as real products."
+  },
+  "selected_products": [],
+  "actual_selected_denominator": 0,
+  "coverage_percentage": null,
+  "permission_precondition": {
+    "required_before_selection": true,
+    "tuple": [
+      "source_id",
+      "exact_material_revision",
+      "literal_field",
+      "intended_use"
+    ],
+    "requirements": [
+      "Reviewed applicable basis and actual receipt",
+      "Every contributing source/upstream material and applicable operation covered",
+      "Satisfied obligations and temporal conditions",
+      "Public repository and provenance metadata permission before any public copying"
+    ],
+    "unknown_policy": "Unresolved, denied, unclear, expired or withdrawn tuples block affected field/use; no most-permissive-source fallback."
+  },
+  "accountable_roles": {
+    "pilot_coordinator": {
+      "actual_person": null,
+      "confirmation_receipt": null
+    },
+    "source_use_reviewer": {
+      "actual_person": null,
+      "confirmation_receipt": null,
+      "boundary": "Exact material/field/use permission; applicable H05/H06/H20 decisions remain separate."
+    },
+    "application_researcher": {
+      "actual_person": null,
+      "confirmation_receipt": null
+    },
+    "application_research_reviewer": {
+      "actual_person": null,
+      "confirmation_receipt": null,
+      "boundary": "Non-author, authorized, disclosed/recused; review is not independent product verification."
+    },
+    "projection_producer": {
+      "actual_person": null,
+      "confirmation_receipt": null
+    },
+    "catalog_pipeline_receiver": {
+      "actual_person": null,
+      "confirmation_receipt": null
+    },
+    "website_receiver": {
+      "actual_person": null,
+      "confirmation_receipt": null
+    },
+    "release_owner": {
+      "actual_person": null,
+      "confirmation_receipt": null
+    }
+  },
+  "stages": [
+    {
+      "id": "ownership",
+      "status": "blocked",
+      "depends_on": [],
+      "accountable_role": "pilot_coordinator",
+      "actual_owner": null,
+      "missing": "Accepted coordinator, actual researcher/reviewers and confirmed receiving authority/venues; live issues currently unassigned.",
+      "actual_evidence": []
+    },
+    {
+      "id": "permission_screen",
+      "status": "blocked",
+      "depends_on": [
+        "ownership"
+      ],
+      "accountable_role": "source_use_reviewer",
+      "actual_owner": null,
+      "missing": "Real independently reviewed source/material/literal-field/use permissions, obligations, safe public metadata and applicable receiving decisions; register empty.",
+      "actual_evidence": []
+    },
+    {
+      "id": "selection",
+      "status": "blocked",
+      "depends_on": [
+        "permission_screen"
+      ],
+      "accountable_role": "pilot_coordinator",
+      "actual_owner": null,
+      "missing": "Permission-screened and reconciled real IDs across three proposed strata; zero admitted records and 12 unresolved leads.",
+      "actual_evidence": []
+    },
+    {
+      "id": "research",
+      "status": "not_run",
+      "depends_on": [
+        "selection"
+      ],
+      "accountable_role": "application_researcher",
+      "actual_owner": null,
+      "missing": "Real primary-source access/check dates, scoped identity/claim/pricing evidence and complete intake records.",
+      "actual_evidence": []
+    },
+    {
+      "id": "factual_review",
+      "status": "not_run",
+      "depends_on": [
+        "research"
+      ],
+      "accountable_role": "application_research_reviewer",
+      "actual_owner": null,
+      "missing": "Actual non-author exact-revision factual-review decisions, authority, disclosures, conditions and retained Unknowns.",
+      "actual_evidence": []
+    },
+    {
+      "id": "projection",
+      "status": "not_run",
+      "depends_on": [
+        "factual_review",
+        "permission_screen"
+      ],
+      "accountable_role": "projection_producer",
+      "actual_owner": null,
+      "missing": "Reviewed real intake-to-wire mapping, synthetic:false projection, safe provenance/rights mapping, withheld reasons and actual artifact digests.",
+      "actual_evidence": []
+    },
+    {
+      "id": "H09",
+      "status": "blocked",
+      "depends_on": [
+        "projection"
+      ],
+      "accountable_role": "catalog_pipeline_receiver",
+      "actual_owner": null,
+      "missing": "Confirm receiving identity and obtain actual exact-artifact ingestion/release decision with consumer evidence and conditions.",
+      "actual_evidence": []
+    },
+    {
+      "id": "H10",
+      "status": "blocked",
+      "depends_on": [
+        "projection"
+      ],
+      "accountable_role": "website_receiver",
+      "actual_owner": null,
+      "missing": "Actual separate exact-revision public-directory requirements/projection decision and consumer evidence; no reviewer confirmed.",
+      "actual_evidence": []
+    },
+    {
+      "id": "delivery",
+      "status": "not_run",
+      "depends_on": [
+        "H09",
+        "H10"
+      ],
+      "accountable_role": "release_owner",
+      "actual_owner": null,
+      "missing": "Separately authorized release, actual consumer acknowledgement and observed website delivery; none authorized or performed here.",
+      "actual_evidence": []
+    }
+  ],
+  "artifact_slots": {
+    "selection": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    },
+    "research": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    },
+    "rights": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    },
+    "projection": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    },
+    "projection_audit": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    },
+    "H09": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    },
+    "H10": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    },
+    "delivery": {
+      "status": "missing",
+      "repository": null,
+      "paths": [],
+      "commit": null,
+      "sha256": null
+    }
+  },
+  "receiving_decisions": [
+    {
+      "id": "H09",
+      "owning_issue": 84,
+      "status": "pending",
+      "consumer_repository": "Pick-Your-AI/pick-your-ai-catalog-pipeline",
+      "candidate_consumer_issue": 1,
+      "venue_status": "unresolved",
+      "ledger_readback_on": "2026-11-03",
+      "producer_commit": null,
+      "consumer_commit": null,
+      "reviewer": null,
+      "reviewer_authority": null,
+      "decision_url": null,
+      "decision_date": null,
+      "scope": null,
+      "conditions": null
+    },
+    {
+      "id": "H10",
+      "owning_issue": 86,
+      "status": "pending",
+      "consumer_repository": "Pick-Your-AI/pick-your-ai-website",
+      "candidate_consumer_issue": 15,
+      "venue_status": "historically_confirmed_needs_current_authority",
+      "ledger_readback_on": "2026-11-03",
+      "producer_commit": null,
+      "consumer_commit": null,
+      "reviewer": null,
+      "reviewer_authority": null,
+      "decision_url": null,
+      "decision_date": null,
+      "scope": null,
+      "conditions": null
+    }
+  ],
+  "issue_acceptance": [
+    {
+      "issue": 87,
+      "status": "unmet",
+      "missing": [
+        "Real scoped products and source evidence",
+        "Separate factual/rights acceptance",
+        "Actual H09/H10 receiving decisions and scope conditions",
+        "Exact-revision independent review, merge/adoption and child outcome synthesis"
+      ]
+    },
+    {
+      "issue": 134,
+      "status": "partial_local_protocol",
+      "missing": [
+        "Actual permitted-scope selection",
+        "Confirmed ownership and receiving evidence",
+        "Exact-revision non-author review and required acceptance"
+      ]
+    },
+    {
+      "issue": 135,
+      "status": "partial_offline_evidence",
+      "missing": [
+        "Real research and consumer acceptance evidence",
+        "Exact-revision non-author review and required receiving decisions"
+      ]
+    }
+  ],
+  "offline_validation": {
+    "evidence_class": "offline_structure_and_synthetic_harness_only",
+    "tested_commit": "7761ff612be585e23cfe0329eb14853d9096bec4",
+    "record": "research/pilot/validation.md",
+    "repository_checks": "passed",
+    "real_export_validation": "not_run_no_real_artifact",
+    "real_source_to_consumer_pilot": "not_run",
+    "website_delivery": "not_run"
+  },
+  "maintenance_rule": "Any changed evidence, scope, material, permission, version or projection requires affected re-review and correction/withdrawal disposition; preserve permitted history.",
+  "authority": "Planning matrix only; does not modify planning/handoffs.json, coverage, issue assignment, acceptance or publication state."
+}
