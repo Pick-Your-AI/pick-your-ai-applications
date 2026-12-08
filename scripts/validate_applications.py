@@ -426,6 +426,9 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
                 fail(errors, path, "priced offering and scoped offering_id must agree")
             if subject["id"] != value["offering_id"]:
                 fail(errors, path, "price subject must be the priced offering")
+            region = claim["scope"]["region"]
+            if region is not None and value["regions"] and region not in value["regions"]:
+                fail(errors, path, "pricing claim region must occur in the declared price regions")
             if claim["temporal_scope"] != "current_state":
                 fail(errors, path, "pricing is current-state, never timeless")
             if value["amount_status"] == "known" and value["amount"] is None:
