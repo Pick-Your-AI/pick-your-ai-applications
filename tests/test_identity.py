@@ -85,6 +85,82 @@ class RecordIdentityTests(unittest.TestCase):
 
 
 class DirectoryIdentityTests(unittest.TestCase):
+    def records_at_urls(self, first_url, second_url):
+        records = [product('a', 'Synthetic Alpha'), product('b', 'Synthetic Beta')]
+        for record, url in zip(records, (first_url, second_url)):
+            record['identity']['canonical_url'] = url
+            self.assertEqual([], v.validate_record(record, as_of=AS_OF))
+        return records
+
+    def test_equivalent_canonical_url_spellings_are_duplicates(self):
+        cases = (
+            ('https://synthetic.example.org/tool', 'https://synthetic.example.org/tool'),
+            ('https://synthetic.example.org/tool', 'HTTPS://SYNTHETIC.EXAMPLE.ORG/tool'),
+            ('https://synthetic.example.org/tool', 'https://synthetic.example.org/tool/'),
+            ('https://synthetic.example.org/tool', 'https://synthetic.example.org./tool'),
+            ('https://synthetic.example.org/tool', 'https://synthetic.example.org:443/tool'),
+            ('http://synthetic.example.org/tool', 'http://synthetic.example.org:80/tool'),
+            ('https://bücher.example.org/tool', 'https://xn--bcher-kva.example.org/tool'),
+            ('https://bücher.example.org/tool', 'HTTPS://XN--BCHER-KVA.EXAMPLE.ORG.:443/tool/'),
+        )
+        for first_url, second_url in cases:
+            with self.subTest(first_url=first_url, second_url=second_url):
+                errors = directory_errors(self.records_at_urls(first_url, second_url))
+                self.assertEqual(1, len(errors), errors)
+                self.assertIn('duplicate canonical URL; resolve aliases/rebrands against', errors[0])
+
+    def test_ipv6_literal_spelling_is_not_a_distinct_canonical_url(self):
+        first = 'https://[2001:4860:abcd::1234]/tool'
+        equivalent = 'https://[2001:4860:ABCD:0:0:0:0:1234]:443/tool/'
+        distinct = 'https://[2001:4860:abcd::1235]/tool'
+        errors = directory_errors(self.records_at_urls(first, equivalent))
+        self.assertEqual(1, len(errors), errors)
+        self.assertIn('duplicate canonical URL', errors[0])
+        self.assertEqual([], directory_errors(self.records_at_urls(first, distinct)))
+
+
+    def test_canonical_url_distinctions_do_not_infer_shared_host_identity(self):
+        first_url = 'https://synthetic.example.org/tool'
+        alternatives = (
+            'https://synthetic.example.org/other-tool',
+            'https://synthetic.example.org/Tool',
+            'https://synthetic.example.org:444/tool',
+            'https://synthetic.example.org:80/tool',
+            'http://synthetic.example.org/tool',
+            'https://other.example.org/tool',
+            'https://synthetic.example.org/tool#section',
+        )
+        for second_url in alternatives:
+            with self.subTest(second_url=second_url):
+                self.assertEqual([], directory_errors(self.records_at_urls(first_url, second_url)))
+        for first_url, second_url in (
+            ('https://synthetic.example.org:444/tool', 'https://synthetic.example.org:445/tool'),
+            ('https://synthetic.example.org/tool#Section', 'https://synthetic.example.org/tool#section'),
+        ):
+            with self.subTest(first_url=first_url, second_url=second_url):
+                self.assertEqual([], directory_errors(self.records_at_urls(first_url, second_url)))
+
+    def test_canonical_url_query_parameters_remain_invalid(self):
+        records = self.records_at_urls('https://synthetic.example.org/tool', 'https://other.example.org/tool')
+        records[1]['identity']['canonical_url'] = 'https://synthetic.example.org/tool?edition=other'
+        errors = directory_errors(records)
+        self.assertEqual(1, len(errors), errors)
+        self.assertIn('identity.canonical_url: needs a stable public HTTP(S) URL', errors[0])
+        self.assertIn('without credentials or query parameters', errors[0])
+
+    def test_canonical_url_comparison_preserves_submitted_record_bytes(self):
+        records = self.records_at_urls('https://bücher.example.org/tool', 'HTTPS://XN--BCHER-KVA.EXAMPLE.ORG.:443/tool/')
+        original_records = copy.deepcopy(records)
+        with tempfile.TemporaryDirectory() as directory:
+            paths = [Path(directory) / f'{index}.json' for index in range(len(records))]
+            for path, record in zip(paths, records):
+                path.write_text(json.dumps(record, ensure_ascii=False), encoding='utf-8')
+            original_bytes = [path.read_bytes() for path in paths]
+            errors = v.validate_directory(Path(directory), as_of=AS_OF)[1]
+            self.assertTrue(any('duplicate canonical URL' in error for error in errors), errors)
+            self.assertEqual(original_bytes, [path.read_bytes() for path in paths])
+            self.assertEqual(original_records, [v.load_json(path) for path in paths])
+
     def test_duplicate_canonical_product_id_is_rejected(self):
         a = product('a', 'Synthetic Alpha')
         b = copy.deepcopy(a); b['identity'].update(name='Synthetic Beta', canonical_url=a['identity']['canonical_url'] + '-b')

@@ -193,6 +193,25 @@ def load_json(path):
                       parse_constant=invalid_constant, parse_float=finite_float)
 
 
+def normalized_url_host(host):
+    """Syntactic hostname comparison only; never resolve DNS or follow redirects."""
+    host = host.rstrip(".").lower()
+    return host.encode("idna").decode("ascii").lower() if ":" not in host else host
+
+
+def canonical_url_key(url):
+    """Comparison key for an already validated URL; keep submitted provenance intact."""
+    parts = urlsplit(url)
+    port = parts.port
+    if port == {"http": 80, "https": 443}.get(parts.scheme):
+        port = None
+    host = normalized_url_host(parts.hostname)
+    if ":" in host:
+        host = ipaddress.IPv6Address(host).compressed
+    return (parts.scheme, host, port,
+            parts.path.rstrip("/"), parts.query, parts.fragment)
+
+
 def url_errors(url, path, errors, synthetic=False):
     # Metadata validation only. Retrieval code must separately recheck resolved
     # addresses and every redirect; this deliberately performs no DNS/network I/O.
@@ -203,11 +222,9 @@ def url_errors(url, path, errors, synthetic=False):
         if p.scheme not in {"http", "https"} or not p.hostname or p.username is not None or p.password is not None or p.query:
             raise ValueError()
         _ = p.port  # Invalid/out-of-range ports must not escape validation.
-        host = p.hostname.rstrip(".").lower()
+        host = normalized_url_host(p.hostname)
         if "%" in host:
             raise ValueError()
-        if ":" not in host:
-            host = host.encode("idna").decode("ascii").lower()
         if host == "localhost" or host.endswith((".localhost", ".local", ".internal", ".lan", ".home")):
             raise ValueError()
         try:
@@ -561,8 +578,7 @@ def validate_directory(path, *, as_of=None, taxonomy=None, identity_resolutions=
             names.setdefault(normalize_identity(name), set()).add(rid)
         url = record["identity"]["canonical_url"]
         if url is not None:
-            parts = urlsplit(url)
-            normalized = parts._replace(scheme=parts.scheme.lower(), netloc=parts.netloc.lower(), path=parts.path.rstrip("/")).geturl()
+            normalized = canonical_url_key(url)
             if normalized in urls:
                 errors.append(f"{file}: duplicate canonical URL; resolve aliases/rebrands against {urls[normalized]}")
             urls[normalized] = str(file)
