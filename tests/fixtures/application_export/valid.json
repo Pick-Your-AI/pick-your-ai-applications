@@ -1,0 +1,95 @@
+{
+  "schema_version": "0.1.0", "synthetic": true,
+  "release": {
+    "id": "export:synthetic/2", "input_revision": "0000000000000000000000000000000000000000", "created_on": "2026-10-22", "previous_release_id": "export:synthetic/1",
+    "intended_uses": ["display", "export"]
+  },
+  "entities": [
+    {"id": "app:synthetic-not-a-product", "entity_type": "application_product", "product_id": "app:synthetic-not-a-product", "version": null},
+    {"id": "offering:synthetic", "entity_type": "application_offering", "product_id": "app:synthetic-not-a-product", "version": null},
+    {"id": "release:synthetic/1", "entity_type": "application_release", "product_id": "app:synthetic-not-a-product", "version": "1"}
+  ],
+  "claims": [
+    {
+      "id": "claim:aliases", "subject": {"id": "app:synthetic-not-a-product", "entity_type": "application_product"}, "field": "identity.aliases", "fact_type": "identity",
+      "value_status": "known",
+      "value": ["Synthetic Old Name"], "source_status": "checked", "verification_status": "unverified", "evidence_grade": "primary_documentation",
+      "source_ids": ["source:documentation"],
+      "checked_on": "2026-10-21", "temporal_scope": "current_state", "version": null, "as_of": "2026-10-21",
+      "scope": {"offering_id": null, "region": null, "locale": null, "platform": "web", "conditions": ["Synthetic demonstration; no actual vendor or capability."]},
+      "evidence_state": "active", "explicit_negative_evidence": false, "researcher": "synthetic-researcher",
+      "review": {"status": "approved", "reviewer": "synthetic-reviewer", "reviewed_on": "2026-10-22", "decision_url": "https://review.example.invalid/decision/1"},
+      "verification": null, "method_and_limitations": "Synthetic fixture demonstrates source-checked, independently unverified documentation."
+    },
+    {
+      "id": "claim:name", "subject": {"id": "app:synthetic-not-a-product", "entity_type": "application_product"}, "field": "identity.name", "fact_type": "identity",
+      "value_status": "known",
+      "value": "Synthetic Renamed Product", "source_status": "checked", "verification_status": "unverified", "evidence_grade": "primary_documentation",
+      "source_ids": ["source:documentation"],
+      "checked_on": "2026-10-21", "temporal_scope": "current_state", "version": null, "as_of": "2026-10-21",
+      "scope": {"offering_id": null, "region": null, "locale": null, "platform": "web", "conditions": ["Synthetic demonstration; no actual vendor or capability."]},
+      "evidence_state": "active", "explicit_negative_evidence": false, "researcher": "synthetic-researcher",
+      "review": {"status": "approved", "reviewer": "synthetic-reviewer", "reviewed_on": "2026-10-22", "decision_url": "https://review.example.invalid/decision/1"},
+      "verification": null, "method_and_limitations": "Synthetic fixture demonstrates source-checked, independently unverified documentation."
+    },
+    {
+      "id": "claim:price", "subject": {"id": "offering:synthetic", "entity_type": "application_offering"}, "field": "pricing.observation", "fact_type": "pricing",
+      "value_status": "known",
+      "value": {
+        "offering_id": "offering:synthetic", "plan_name": "Synthetic Plan", "amount_status": "unknown", "amount": null, "currency": null, "regions": [], "billing_period": null,
+        "meter": null,
+        "commitment": null, "tax_treatment": "unknown", "minimum_seats": null, "included_allowance": null, "overage_terms": null, "promotion_conditions": null,
+        "effective_on": "2026-10-21"
+      },
+      "source_status": "checked", "verification_status": "unverified", "evidence_grade": "primary_documentation", "source_ids": ["source:documentation"],
+      "checked_on": "2026-10-21",
+      "temporal_scope": "current_state", "version": null, "as_of": "2026-10-21",
+      "scope": {"offering_id": "offering:synthetic", "region": null, "locale": null, "platform": "web", "conditions": ["Synthetic demonstration; no actual vendor or capability."]},
+      "evidence_state": "active", "explicit_negative_evidence": false, "researcher": "synthetic-researcher",
+      "review": {"status": "approved", "reviewer": "synthetic-reviewer", "reviewed_on": "2026-10-22", "decision_url": "https://review.example.invalid/decision/1"},
+      "verification": null, "method_and_limitations": "Synthetic fixture demonstrates source-checked, independently unverified documentation."
+    }
+  ],
+  "sources": [
+    {
+      "id": "source:documentation", "url": "https://docs.example.invalid/documentation", "title": "Synthetic documentation fixture", "publisher": "Synthetic Vendor",
+      "authority": "primary",
+      "accessed_on": "2026-10-21", "state": "active"
+    }
+  ],
+  "rights_decisions": [
+    {
+      "id": "rights:fixture", "source_id": "source:documentation", "fields": ["identity.aliases", "identity.name", "pricing.observation"], "uses": ["display", "export"],
+      "decision": "allowed",
+      "reviewer": "synthetic-rights-reviewer", "decided_on": "2026-10-22", "expires_on": null, "decision_url": "https://review.example.invalid/rights/1",
+      "conditions": ["Synthetic illustration only; not an actual rights grant."]
+    }
+  ],
+  "fields": [
+    {
+      "claim_id": "claim:aliases", "uses": ["display", "export"], "rights_decision_ids": ["rights:fixture"], "display_verification_status": "unverified",
+      "display_evidence_grade": "primary_documentation"
+    },
+    {
+      "claim_id": "claim:name", "uses": ["display", "export"], "rights_decision_ids": ["rights:fixture"], "display_verification_status": "unverified",
+      "display_evidence_grade": "primary_documentation"
+    },
+    {
+      "claim_id": "claim:price", "uses": ["display", "export"], "rights_decision_ids": ["rights:fixture"], "display_verification_status": "unverified",
+      "display_evidence_grade": "primary_documentation"
+    }
+  ],
+  "withheld": [
+    {
+      "subject": {"id": "app:synthetic-not-a-product", "entity_type": "application_product"}, "field": "security.audit", "version": null,
+      "scope": {"offering_id": null, "region": null, "locale": null, "platform": "web", "conditions": ["Synthetic demonstration; no actual vendor or capability."]},
+      "reason": "rights_pending", "value": null
+    }
+  ],
+  "withdrawals": [
+    {
+      "id": "withdrawal:old-name", "target_id": "claim:old-name", "reason": "superseded", "replacement_ids": ["claim:name"], "decided_on": "2026-10-22",
+      "decision_url": "https://review.example.invalid/correction/1"
+    }
+  ]
+}
