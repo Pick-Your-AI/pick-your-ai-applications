@@ -40,7 +40,7 @@ Independent verification requires an independent verifier plus either a pinned r
 
 ## Dates and freshness
 
-Version-pinned facts require a version. Current-state facts, including prices, availability, terms and regions, carry their checked date as the visible `as_of` value. The shared policy adopts **no automatic TTL**; merely old evidence does not become false or verified. Source corrections, changed versions, withdrawn evidence and explicitly required rechecks trigger review. Known source-rights expiration is enforced independently of this freshness rule.
+Version-pinned facts require a version. Every claim whose subject resolves to an application release must carry that release's exact original version string, including current-state and unadmitted claims. A product-subject version pin does not require a release entity. Current-state facts, including prices, availability, terms and regions, carry their checked date as the visible `as_of` value. The shared policy adopts **no automatic TTL**; merely old evidence does not become false or verified. Source corrections, changed versions, withdrawn evidence and explicitly required rechecks trigger review. Known source-rights expiration is enforced independently of this freshness rule.
 
 The validator rejects future check/access/review dates and impossible dates. It does not fetch pages or establish that current-state evidence is still current. Researchers and consumers must preserve the dated scope and apply actual change evidence.
 

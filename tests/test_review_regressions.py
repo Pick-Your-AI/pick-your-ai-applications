@@ -176,6 +176,7 @@ class ClaimIntegrityTests(unittest.TestCase):
                                        'name': 'Synthetic release', 'product_id': record['identity']['product_id'],
                                        'version': version, 'url': None})
             record['claims'][0]['subject'] = {'id': release_id, 'entity_type': 'application_release'}
+            record['claims'][0]['version'] = version
             return record
 
         for version in ('2.1', '版本 2.1'):
