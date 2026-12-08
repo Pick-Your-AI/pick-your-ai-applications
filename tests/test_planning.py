@@ -4,9 +4,11 @@ import importlib.util
 import json
 import unittest
 import tempfile
+import sys
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
+sys.path.insert(0,str(ROOT/'scripts'))
 spec=importlib.util.spec_from_file_location('planning_validator',ROOT/'scripts/validate_planning.py')
 mod=importlib.util.module_from_spec(spec); spec.loader.exec_module(mod)
 render_spec=importlib.util.spec_from_file_location('backlog_renderer',ROOT/'scripts/render_backlog.py')

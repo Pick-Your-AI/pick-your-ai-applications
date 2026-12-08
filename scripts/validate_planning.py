@@ -3,12 +3,18 @@
 from __future__ import annotations
 
 import json
+import argparse
 import math
 import datetime as dt
 from urllib.parse import urlsplit
 import re
 from collections import Counter
 from pathlib import Path
+
+try:
+    from .coverage_dates import resolve_as_of, validate_coverage_dates
+except ImportError:
+    from coverage_dates import resolve_as_of, validate_coverage_dates
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -93,7 +99,8 @@ def validate_coverage_percentages(row, as_of):
 
 
 def validate(taxonomy, ledger, plan, project, *, as_of=None):
-    as_of = as_of or dt.datetime.now(dt.timezone.utc).date()
+    as_of = resolve_as_of(as_of)
+    validate_coverage_dates(ledger, as_of=as_of)
     categories=taxonomy['categories']; groups=taxonomy['groups']; nodes=plan['nodes']
     category_ids=[c['id'] for c in categories]; group_ids=[g['id'] for g in groups]
     unique(category_ids,'category ID'); unique(group_ids,'domain ID')
@@ -181,16 +188,19 @@ def validate(taxonomy, ledger, plan, project, *, as_of=None):
     return actual
 
 
-def main():
+def main(argv=None):
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--as-of', type=dt.date.fromisoformat, help='validation date (YYYY-MM-DD); defaults to UTC today')
+    as_of=resolve_as_of(parser.parse_args(argv).as_of)
     files=['taxonomy/taxonomy.json','coverage/ledger.json','planning/backlog.json','planning/project-config.json']
     from validate_applications import load_json, schema_errors
     data=[load_json(ROOT/f) for f in files]
     shape_errors=schema_errors(data[1], load_json(ROOT/'schemas/coverage-ledger.schema.json'))
     if shape_errors:
         raise ValueError('invalid coverage counter envelope: ' + '; '.join(shape_errors))
-    counts=validate(*data)
+    counts=validate(*data, as_of=as_of)
     from coverage_membership import reconcile_repository
-    global_counts=reconcile_repository(ROOT, data[1], data[0])
+    global_counts=reconcile_repository(ROOT, data[1], data[0], as_of=as_of)
     from render_backlog import render_body
     nodes=data[2]['nodes']; by_id={n['id']:n for n in nodes}
     for n in nodes:

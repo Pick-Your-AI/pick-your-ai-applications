@@ -1,9 +1,11 @@
 # Coverage ledger
 
-`ledger.json` contains one row per application category. Every row begins **not_started** with zero recorded products. Zero describes this corpus, not the market. No discovery universe, languages, regions or source set has yet been researched, and no market-coverage percentage is defined.
+`ledger.json` contains one row per application category. Rows begin **not_started** with zero recorded products. A bounded survey can move a row to **in_progress** while every admitted-product counter remains zero. Consult the dated ledger and linked candidate manifests for current sighting counts and scope; discovery leads are not admitted applications, and zero describes this corpus rather than the market. No global market-coverage percentage is established by the category list or bounded source checks.
 
 Count discovery sightings, deduplicated products, offerings, primary-sourced products, reviewed products, independently measured products, publication-eligible products and published products separately. Category membership overlaps: deduplicate stable product IDs before aggregating across categories. Do not add feature/module/plan/version counts as additional products without the identity decision.
 
 Near-exhaustiveness is a maintained research goal. For each bounded survey, state source sets, inclusion/exclusion, geographic/language scope, cutoff date, discovery saturation, known blind spots, evidence depth, freshness, rights and receiving delivery. A finite category list is not a known total of all applications. Count projections from actual linked records and actual acceptance receipts; never from the number of planned issues.
 
-The initialization validator checks category alignment, nonnegative counters and logical prerequisites. It cannot prove a source universe complete or replace human evidence review.
+The validator checks category alignment, nonnegative counters, actual member identities and logical prerequisites. Snapshot and present survey-cutoff dates must be real canonical ISO dates no later than the validation date, and each cutoff must be no later than the snapshot. A row with sightings needs a cutoff, and every recorded sighting access date must fall on or before it. A zero-sighting row may retain an unknown cutoff. Historical snapshots remain valid; their dates do not establish current freshness, complete discovery, source truth, rights or receiving acceptance.
+
+For a reproducible validation clock, run `python3 scripts/validate_planning.py --as-of YYYY-MM-DD`. The selected date is shared by planning and corpus reconciliation; omitting it selects the current UTC date once. This validates the recorded observation boundary, not a complete survey universe.

@@ -6,11 +6,13 @@ import copy
 import datetime as dt
 import importlib.util
 import json
+import sys
 from pathlib import Path
 import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / 'scripts'))
 AS_OF = dt.date(2026, 10, 22)
 
 

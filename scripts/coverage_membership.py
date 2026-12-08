@@ -1,10 +1,10 @@
 """Reconcile coverage with local records; never certify source truth or rights."""
 from __future__ import annotations
 
-import datetime as dt
 from pathlib import Path
 
 from validate_applications import date_value, load_json, url_errors, validate_directory, validate_record
+from coverage_dates import resolve_as_of, validate_coverage_dates, validate_sighting_date
 
 COUNTERS = (
     "candidate_sightings_count", "deduplicated_product_count", "offering_count",
@@ -21,7 +21,8 @@ def reconcile(ledger, records, surveys=(), *, as_of=None, taxonomy=None,
     The synthetic switch is for unit tests only. The CLI never enables it. A
     product with one reviewed/eligible field is not a wholly verified product.
     """
-    as_of = as_of or dt.datetime.now(dt.timezone.utc).date()
+    as_of = resolve_as_of(as_of)
+    _, survey_cutoffs = validate_coverage_dates(ledger, as_of=as_of)
     rows = {row["category_id"]: row for row in ledger["rows"]}
     memberships = {cid: {key: set() for key in COUNTERS} for cid in rows}
     products = {}
@@ -96,6 +97,8 @@ def reconcile(ledger, records, surveys=(), *, as_of=None, taxonomy=None,
             date_value(sighting["accessed_on"], "candidate access", errors, as_of)
             if errors:
                 raise ValueError("invalid candidate provenance: " + errors[0])
+            validate_sighting_date(sighting["accessed_on"],
+                                   cutoff=survey_cutoffs[cid], as_of=as_of)
             if not isinstance(sighting["reason"], str) or not sighting["reason"].strip():
                 raise ValueError("candidate disposition needs a reason")
             disposition, pid = sighting["disposition"], sighting["product_id"]
@@ -140,6 +143,7 @@ def reconcile(ledger, records, surveys=(), *, as_of=None, taxonomy=None,
 
 def reconcile_repository(root: Path, ledger, taxonomy, *, as_of=None):
     """Read the explicit local corpus, without network access or implicit fixtures."""
+    as_of = resolve_as_of(as_of)
     resolution_path = root / "data/identity-resolutions.json"
     resolutions = load_json(resolution_path) if resolution_path.exists() else []
     files, errors = validate_directory(root / "data/applications", as_of=as_of,
