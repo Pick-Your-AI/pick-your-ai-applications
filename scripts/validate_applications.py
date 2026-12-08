@@ -291,7 +291,10 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
     refs = {identity["product_id"]: "application_product", identity["vendor_id"]: "vendor"}
     if identity["family_id"]:
         refs[identity["family_id"]] = "product_family"
+    release_versions = {}
     for node in record["entities"]:
+        if node["entity_type"] == "application_release":
+            release_versions[node["id"]] = node["version"]
         if node["id"] in refs:
             fail(errors, "entities", "duplicate or ambiguous entity identity " + node["id"])
         refs[node["id"]] = node["entity_type"]
@@ -314,6 +317,10 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
         subject = claim["subject"]
         if refs.get(subject["id"]) != subject["entity_type"]:
             fail(errors, path, "claim subject must resolve to an exact registered entity and kind")
+        elif subject["entity_type"] == "application_release" and (
+            claim["version"] is None or claim["version"] != release_versions[subject["id"]]
+        ):
+            fail(errors, path, "release-subject claim version must exactly match the registered release version")
         offering = claim["scope"]["offering_id"]
         if offering is not None and refs.get(offering) != "application_offering":
             fail(errors, path, "scoped offering_id must resolve to a registered application offering for this product")
