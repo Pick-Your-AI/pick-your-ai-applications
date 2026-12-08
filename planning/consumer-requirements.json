@@ -1,0 +1,292 @@
+{
+  "schema_version": "consumer-requirements-proposal-0.1.0",
+  "status": "proposed",
+  "prepared_on": "2026-11-17",
+  "scope": "Application directory information and receiving cases only; no frontend or executed consumer evidence.",
+  "producer": {
+    "repository": "Pick-Your-AI/pick-your-ai-applications",
+    "issue": 86,
+    "base_commit": "89e663afad0e112e060402a21e8cdaa5591e22ac",
+    "artifact_commit": null,
+    "application_contract_version": "0.1.0",
+    "taxonomy_version": "0.1.0",
+    "export_contract_adoption": "pending under #84"
+  },
+  "consumer": {
+    "repository": "Pick-Your-AI/pick-your-ai-website",
+    "candidate_issue": 15,
+    "issue_read_on": "2026-11-17",
+    "issue_state_at_read": "open",
+    "application_scope_accepted": false,
+    "reviewer": null,
+    "reviewer_authority": null,
+    "consumer_commit": null
+  },
+  "decision": {
+    "status": "pending",
+    "url": null,
+    "date": null,
+    "accepted_requirement_ids": [],
+    "conditions": []
+  },
+  "cases": [
+    {
+      "id": "APP-WEB-001",
+      "topic": "identity",
+      "given": "A canonical product appears under its current name and dated alias.",
+      "expected": "Resolve both to one stable product ID and retain alias provenance; no second product count.",
+      "input_concepts": [
+        "canonical_identity",
+        "aliases"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-002",
+      "topic": "overlap",
+      "given": "One product has two category memberships; a query returns both memberships and another canonical product.",
+      "expected": "Show memberships but count each eligible canonical ID once in global results; label the selected artifact and filter state, and distinguish membership counts from distinct-product counts. Do not infer a primary category from order.",
+      "input_concepts": [
+        "category_ids"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-003",
+      "topic": "facets",
+      "given": "A facet is Unknown or a legacy composite; one offering documents mobile access while a different offering documents a language, without evidence of co-applicability.",
+      "expected": "Preserve Unknown and the scoped composite; do not create false atomic support or negative filters. A combined same-workflow filter must require compatible evidence for both conditions; null scope is not a wildcard. Label any separate product-level discovery mode.",
+      "input_concepts": [
+        "facets",
+        "claim_scope"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-004",
+      "topic": "search",
+      "given": "A restricted field is absent from the eligible projection; a query or facet would match only if it used that field.",
+      "expected": "Do not index it or expose it in snippets, suggestions, sort order, zero-result explanations or result counts derived from restricted content. An empty eligible result is not proof of absent capability.",
+      "input_concepts": [
+        "publication_fields",
+        "withheld"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-005",
+      "topic": "conditions",
+      "given": "A capability is documented for one offering and platform only.",
+      "expected": "Show the exact offering/platform and retain other conditions as Unknown; no entitlement or other-platform inference.",
+      "input_concepts": [
+        "entity_ids",
+        "scope"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-006",
+      "topic": "evidence",
+      "given": "A reviewed vendor statement has no independent verification.",
+      "expected": "Show vendor evidence, actual source date and unverified status together; do not label it independently verified.",
+      "input_concepts": [
+        "evidence_grade",
+        "verification",
+        "sources"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-007",
+      "topic": "states",
+      "given": "Claims are Unknown, not disclosed, not applicable, disputed, Unsupported or exercised in a bounded protocol.",
+      "expected": "Retain distinct states and protocol limits; use no default false, zero, empty list or global guarantee.",
+      "input_concepts": [
+        "value_status",
+        "evidence_state",
+        "verification"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-008",
+      "topic": "prices",
+      "given": "A selected offer has an unknown amount or different currency/region/billing conditions.",
+      "expected": "Keep price Unknown or conditions separate; do not label free or silently convert/choose a fallback.",
+      "input_concepts": [
+        "pricing",
+        "scope"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-009",
+      "topic": "comparison",
+      "given": "A material metric is missing or comparison conditions differ.",
+      "expected": "Suppress that rank/aggregate; expose the gap and any explicitly chosen common narrower criteria.",
+      "input_concepts": [
+        "comparison_scope",
+        "criteria",
+        "missingness"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-010",
+      "topic": "rights",
+      "given": "One source lacks the needed field/use permission or required notice.",
+      "expected": "Withhold the affected field from that use and retain a safe reason; another source permission cannot authorize it.",
+      "input_concepts": [
+        "rights",
+        "attribution",
+        "intended_uses"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-011",
+      "topic": "revision",
+      "given": "A newer artifact exists while a selected historical revision is displayed.",
+      "expected": "Identify the selected artifact and source/as-of dates; do not invent expiry or treat a newer snapshot as automatic invalidation.",
+      "input_concepts": [
+        "release_id",
+        "artifact_commit",
+        "source_dates"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-012",
+      "topic": "withdrawal",
+      "given": "A previously displayed claim is withdrawn or loses relevant rights, then an older test artifact or stale navigation state is replayed.",
+      "expected": "Remove it from affected current pages, indexes, snippets and caches under accepted correction semantics; prevent replay from re-exposing it; withhold the affected use if the current decision or revision order is unresolved. Retain only currently permitted history and actual propagation evidence.",
+      "input_concepts": [
+        "withdrawals",
+        "correction_receipts"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-013",
+      "topic": "retirement",
+      "given": "A product is renamed or retired with a scoped lifecycle claim; a dated alias may be ambiguous or no longer permitted for display.",
+      "expected": "Preserve canonical identity/history and readable stable routing; retire only the affected active scope at its evidenced effective date. Disambiguate or decline unresolved alias resolution without inferring a successor; do not display aliases without current use permission.",
+      "input_concepts": [
+        "lifecycle",
+        "aliases"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-014",
+      "topic": "correction",
+      "given": "A reader reports a possible error at a claim/revision.",
+      "expected": "Link a sanitized correction route carrying the identifiers; begin review without immediate overwrite or requesting private evidence.",
+      "input_concepts": [
+        "record_id",
+        "claim_id",
+        "artifact_commit"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-015",
+      "topic": "accessible_navigation",
+      "given": "A consumer tests search/filter/detail/evidence/correction navigation with specified keyboard and assistive environments, including asynchronous results, empty/error states and removal of a focused element.",
+      "expected": "Record focus, names/roles, relevant status announcements and non-color evidence labels before and after transitions; keep the next task step reachable when focus disappears. Do not announce restricted content. Report task barriers and untested environments without whole-product conformance claims.",
+      "input_concepts": [
+        "labels",
+        "navigation",
+        "test_environment"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-016",
+      "topic": "localization",
+      "given": "The UI locale or script direction changes.",
+      "expected": "Preserve canonical IDs and original evidence; distinguish UI/input/output/documentation languages and unreviewed translation; do not infer regional availability.",
+      "input_concepts": [
+        "locale",
+        "direction",
+        "original_evidence"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-017",
+      "topic": "version",
+      "given": "An unsupported application export revision or malformed referenced entity is supplied.",
+      "expected": "Reject or quarantine that artifact explicitly; never silently reinterpret it as a supported version or replace missing evidence.",
+      "input_concepts": [
+        "schema_version",
+        "references"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    },
+    {
+      "id": "APP-WEB-018",
+      "topic": "safe_metadata",
+      "given": "A synthetic case contains markup-like text or an unsafe/token-bearing URL.",
+      "expected": "Treat values as data, reject unsafe public metadata and prevent leakage in display/logs; preserve a sanitized diagnostic without claiming a runtime sanitizer exists here.",
+      "input_concepts": [
+        "text_fields",
+        "source_urls"
+      ],
+      "status": "not_run",
+      "evidence_url": null,
+      "tested_consumer_commit": null
+    }
+  ],
+  "unblock_items": [
+    {
+      "missing": "Pinned proposed application export and applicable field/use rights decisions",
+      "accountable_role": "Application artifact and source-use reviewers",
+      "evidence_required": "Actual reviewed artifact revisions and scoped rights/withheld decisions"
+    },
+    {
+      "missing": "Actual website receiving owner and accepted or narrowed application scope",
+      "accountable_role": "Website receiving owner for H10",
+      "evidence_required": "Reviewer authority, exact producer/consumer revisions and scoped H10 decision URL/date"
+    },
+    {
+      "missing": "Executed consumer cases for accepted scope",
+      "accountable_role": "Website implementation/review owner",
+      "evidence_required": "Actual command, environment, case IDs and observed results at the accepted consumer revision"
+    }
+  ]
+}
