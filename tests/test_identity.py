@@ -84,6 +84,51 @@ class RecordIdentityTests(unittest.TestCase):
         self.assertEqual([], self.errors(record))
 
 
+class ScopedIdentityConceptTests(unittest.TestCase):
+    def setUp(self):
+        self.record = v.load_json(ROOT / 'tests/fixtures/synthetic_checked.json')
+
+    def validate(self, record):
+        return v.validate_record(record, as_of=AS_OF, allow_synthetic=True)
+
+    def test_product_continuity_with_distinct_offerings_and_release(self):
+        self.record['identity']['family_id'] = 'family:synthetic-tools'
+        product_id = self.record['record_id']
+        self.record['entities'] = [
+            {'id': 'offering:synthetic-hosted', 'entity_type': 'application_offering', 'name': 'Synthetic Hosted',
+             'product_id': product_id, 'version': None, 'url': 'https://hosted.example.invalid/'},
+            {'id': 'offering:synthetic-source', 'entity_type': 'application_offering', 'name': 'Synthetic Source',
+             'product_id': product_id, 'version': None, 'url': 'https://source.example.invalid/'},
+            {'id': 'release:synthetic-1.2.0', 'entity_type': 'application_release', 'name': 'Synthetic 1.2.0',
+             'product_id': product_id, 'version': '1.2.0', 'url': None},
+        ]
+        renamed = copy.deepcopy(self.record)
+        renamed['identity'].update(name='Synthetic Renamed', aliases=[self.record['identity']['name']],
+                                   vendor_id='vendor:synthetic-successor', vendor_name='Synthetic Successor')
+
+        self.assertEqual([], self.validate(self.record))
+        self.assertEqual([], self.validate(renamed))
+        renamed['entities'][1]['product_id'] = 'app:synthetic-other'
+        self.assertIn('entities: child release/offering/feature must identify this product', self.validate(renamed))
+
+    def test_scoped_store_identifiers_stay_in_research_notes(self):
+        listings = [
+            {'issuer': 'https://store-a.example.invalid', 'namespace': 'mobile', 'id': '0007'},
+            {'issuer': 'https://store-b.example.invalid', 'namespace': 'mobile', 'id': '0007'},
+        ]
+        for listing in listings:
+            self.record['research_notes'].append(
+                f"Synthetic distribution locator from {listing['issuer']}, {listing['namespace']}, {listing['id']}."
+            )
+        self.assertEqual([], self.validate(self.record))
+
+        self.record['identity']['aliases'] = listings
+        self.assertEqual(
+            ['$.identity.aliases[0]: expected type string', '$.identity.aliases[1]: expected type string'],
+            self.validate(self.record),
+        )
+
+
 class DirectoryIdentityTests(unittest.TestCase):
     def records_at_urls(self, first_url, second_url):
         records = [product('a', 'Synthetic Alpha'), product('b', 'Synthetic Beta')]
