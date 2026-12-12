@@ -31,7 +31,7 @@
       "open_source"
     ],
     "maximum_per_stratum": 1,
-    "order": "Stable reconciled canonical product ID within each permission-screened stratum",
+    "order": "Proposed pending coordinator and non-author review. Choose an injective assignment of reconciled, permission-screened product/stratum pairs that maximizes filled strata. Break ties lexicographically by exact canonical product ID in proposed_strata order, with missing entries after present IDs.",
     "requires_reviewed_scope_disposition_for_missing_stratum": true
   },
   "corpus_observation": {
@@ -107,7 +107,7 @@
       "depends_on": [],
       "accountable_role": "pilot_coordinator",
       "actual_owner": null,
-      "missing": "Accepted coordinator, actual researcher/reviewers and confirmed receiving authority/venues; live issues currently unassigned.",
+      "missing": "Accepted coordinator, actual researcher and reviewers, and confirmed receiving authority and venues.",
       "actual_evidence": []
     },
     {
@@ -118,7 +118,7 @@
       ],
       "accountable_role": "source_use_reviewer",
       "actual_owner": null,
-      "missing": "Real independently reviewed source/material/literal-field/use permissions, obligations, safe public metadata and applicable receiving decisions; register empty.",
+      "missing": "Real independently reviewed source/material/literal-field/use permissions, obligations, safe public metadata and applicable receiving decisions.",
       "actual_evidence": []
     },
     {
@@ -129,7 +129,7 @@
       ],
       "accountable_role": "pilot_coordinator",
       "actual_owner": null,
-      "missing": "Permission-screened and reconciled real IDs across three proposed strata; zero admitted records and 12 unresolved leads.",
+      "missing": "An exact revision of the reviewed eligible pairs, a joint assignment of distinct real IDs, accepted fields and uses, and a reviewed disposition for each unfilled stratum.",
       "actual_evidence": []
     },
     {
