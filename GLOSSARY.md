@@ -77,9 +77,9 @@ These axes are deliberately separate. Do not collapse them into one
 - **status / state** - at least eight separate axes above
   (value, source, verification, evidence, source state, publication,
   lifecycle, Project Status). Always name the axis.
-- **verified / reviewed / checked** - three different gates:
-  source-checked, human-reviewed, independently verified. None
-  implies another.
+- **verified / reviewed / checked** - source checking, human review
+  and independent verification track distinct evidence. Independent
+  verification requires checked provenance and an independent receipt.
 - **published** - `term.application.publication_state` only;
   separate from rights approval, merging, and website delivery.
 - **offering** - `term.application.offering` (plan/distribution/
