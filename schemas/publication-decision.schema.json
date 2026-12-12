@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://pickyour.ai/schemas/applications/publication/proposal-0.1.0/publication-decision.schema.json",
   "title": "Proposed offline publication gate bundle",
-  "description": "Standalone proposal stacked on unmerged export proposal b93230f; validate_publication.py delegates the projection to validate_export. No permissions or receiving acceptance are conferred.",
+  "description": "Standalone offline proposal. validate_publication.py delegates the projection to validate_export from the integrated export prototype #194. Source-use permission and receiving acceptance require their own decisions.",
   "type": "object",
   "properties": {
     "schema_version": {"const": "proposal-0.1.0"},

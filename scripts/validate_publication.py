@@ -225,20 +225,25 @@ def validate_publication(payload, allow_synthetic=False):
                 ordered(binding[member], rid + '.' + member)
                 if any(not value.startswith(prefix) for value in binding[member]):
                     fail(rid, 'historical dependency namespace does not match role')
-            offering_id = binding['target']['scope']['offering_id']
+            target = binding['target']
+            subject = target['subject']
+            if not subject['id'].startswith(PREFIXES[subject['entity_type']]):
+                fail(cid + '.target.subject.id', 'historical subject namespace must match entity type')
+                continue
+            offering_id = target['scope']['offering_id']
             if offering_id is not None and not offering_id.startswith(PREFIXES['application_offering']):
                 fail(cid + '.scope.offering_id', 'historical offering must use offering: namespace')
             historical_claims.append(binding)
             # Source dependencies are inside the digested claim, so they cannot
             # vary for an immutable claim. Rights grants belong to a projection
             # and may legitimately differ across historical releases.
-            identity = (binding['claim_sha256'], canonical(binding['target']),
+            identity = (binding['claim_sha256'], canonical(target),
                         tuple(binding['source_ids']))
             if cid in historical_identities and historical_identities[cid] != identity:
                 fail(cid, 'historical claim identity changed across manifests')
             historical_identities[cid] = identity
             if cid in claims and (binding['claim_sha256'] != claim_digest(claims[cid]) or
-                                  binding['target'] != target_of(claims[cid]) or
+                                  target != target_of(claims[cid]) or
                                   binding['source_ids'] != claims[cid]['source_ids']):
                 fail(cid, 'historical claim identity changed; use a new claim and correction event')
             for target_id in historical_binding_dependencies(binding):

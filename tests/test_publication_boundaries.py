@@ -41,6 +41,15 @@ class PublicationBoundaryTests(unittest.TestCase):
                 candidate['projection']['withheld'][0]['reason'] = reason
                 self.assertEqual([], validate_publication(candidate, allow_synthetic=True))
 
+    def test_archived_subject_namespace_must_match_entity_type(self):
+        self.assertEqual([], validate_publication(self.payload, allow_synthetic=True))
+        binding = self.payload['history'][0]['bindings'][0]
+        binding['target']['subject']['id'] = 'vendor:synthetic-placeholder'
+        self.assertIn(
+            "claim:old-name.target.subject.id: historical subject namespace must match entity type",
+            validate_publication(self.payload, allow_synthetic=True),
+        )
+
     def test_outer_bundle_preflight_is_private_and_preserves_inputs(self):
         for invalid in ('text', 'number'):
             with self.subTest(invalid=invalid):

@@ -1,10 +1,10 @@
 # Proposed field-level publication and withdrawal gates
 
-Refs #85, #130, #131. **Stacked offline preparation, proposal 0.1.0.** This lane
-depends on [export prototype #194](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/194)
-at `89889a2ea7cd33bd74adf5587e2ec4377199ef95`. Integrate that dependency first, then
-requalify this proposal on current main before its separate integration. Stacking
-does not accept the contract. No real source-use permission, product evidence, release, consumer
+Refs #85, #130, #131. **Offline preparation, proposal 0.1.0.** This lane uses
+the [export prototype #194](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/194),
+whose original commit `89889a2ea7cd33bd74adf5587e2ec4377199ef95` is integrated on
+`main`. Requalify this proposal on current `main` before its separate integration.
+No real source-use permission, product evidence, release, consumer
 acceptance, issue assignment or delivery is created here. The separate unmerged
 source-policy lane is not adopted or made a dependency.
 
@@ -101,7 +101,8 @@ differ across releases without changing the claim. A previous release with no
 admitted claims has an empty `bindings` list; its archive manifest remains required.
 Every historical claim omitted now needs an event targeting that claim or one of
 its explicitly recorded dependencies: source IDs, rights decision IDs, subject ID
-and non-null `target.scope.offering_id`. Historical offering scope must use the
+and non-null `target.scope.offering_id`. Historical subject IDs must use the
+canonical namespace for their declared entity type. Historical offering scope must use the
 canonical `offering:` namespace; another ID namespace is rejected and cannot
 contribute an offering dependency. The same dependency set determines both
 removed-claim coverage and every affected historical projection. An offering
@@ -167,7 +168,7 @@ legal decision, publication eligibility, accepted handoff or runtime consumer te
 is reported. Fresh factual/rights review remains necessary for every real field.
 
 Before adoption, non-author maintainer and affected rights/contract owners review
-this exact revision and its unmerged export dependency. APP-F03.01 actual source-use
+this exact revision with the integrated export contract. APP-F03.01 actual source-use
 decisions and relevant H06/H20 rights acceptance remain pending. H09 needs confirmed
 pipeline responsibility and exact-revision receiving acceptance; affected website
 requirements/delivery remain with #86/H10 and the website owner. Actual reviewed
