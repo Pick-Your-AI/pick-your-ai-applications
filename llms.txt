@@ -3,9 +3,9 @@
 > Source-linked research and delivery backlog for a directory of
 > end-user and enterprise AI applications, products and services.
 > Records carry explicit claim, source, verification, rights and
-> publication states. Treat notes/proposed records and unverified
-> claims as leads, not facts. Only manifest-admitted claims may be
-> rendered as product facts.
+> publication states. Treat notes and proposed records as research
+> leads. Only manifest-admitted claims may be rendered as product
+> facts. Retain the recorded evidence grade and verification status.
 
 ## Start here
 - [Index](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/INDEX.md): where this repo's vocabulary and source-of-truth files live
@@ -19,7 +19,7 @@
 - [Schemas](https://github.com/Pick-Your-AI/pick-your-ai-applications/tree/main/schemas): application, claim, source, observation, identity, pricing, product-profile, coverage-ledger, export
 - [Taxonomy](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/taxonomy/taxonomy.json): 8 groups, 48 categories, 15 facets (proposed research scope, not a census)
 - [Coverage ledger](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/main/coverage/ledger.json): per-category research status; zero means zero recorded
-- [Application intake](https://github.com/Pick-Your-AI/pick-your-ai-applications/tree/main/data/applications): real records; check each record's publication state before citing it
+- [Application intake](https://github.com/Pick-Your-AI/pick-your-ai-applications/tree/main/data/applications): includes notes-state intake. Check publication state and claim evidence before citing a record.
 - [Knowledge-Base dictionary](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/dictionary): org upper ontology and draft dictionary; this repo's hand-back lands in vocab/pick-your-ai-applications.yaml after its local foundation merges
 
 ## Usage notes

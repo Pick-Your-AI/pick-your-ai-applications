@@ -21,7 +21,7 @@ record); the pricing directory still holds no records.
 | `schemas/application.schema.json` | Application research record 0.1.0: `record_id`, `entity_type`, identity, classification, entities, sources, claims, rights decisions, relationships, publication |
 | `schemas/claim.schema.json` | Standalone claim shape: `fact_type`, `value_status`, `source_status`, `verification_status`, `evidence_grade`, `temporal_scope` |
 | `schemas/source.schema.json` | Standalone source shape: `authority` (primary/independent/secondary), `state` |
-| `schemas/observation.schema.json` | Proposed observation sidecar (not an admitted record): outcome, status, scope |
+| `schemas/observation.schema.json` | Proposed observation sidecar (not an admitted record): outcome, `evidence_state`, scope |
 | `schemas/application-identity.schema.json` | Identity decisions: distinct_products / merged / split, `normalized_name` |
 | `schemas/pricing.schema.json` | Dated offering pricing observation: `amount_status`, `billing_period`, `meter`, `tax_treatment` |
 | `schemas/pricing-record.schema.json` | Standalone pricing observation record envelope |
@@ -62,7 +62,7 @@ record); the pricing directory still holds no records.
 
 | Path | What it defines |
 | --- | --- |
-| `data/applications/` | Real application intake records (JSON); currently one notes-state record |
+| `data/applications/` | Application intake records (JSON). The current notes-state record contains unverified claims. |
 | `data/pricing/` | Standalone pricing observation records; currently none |
 | `research/foundations/` | Decision records: application identity, scope, pricing, claim attribution, provenance, trust evidence, product field guide |
 | `research/candidates/` | Candidate sightings (discovery leads, not product records) |
@@ -84,7 +84,7 @@ record); the pricing directory still holds no records.
 | `scripts/coverage_membership.py`, `scripts/coverage_dates.py`, `scripts/application_export_json.py`, `scripts/render_backlog.py`, `scripts/provision_github.py` | Coverage, export, backlog rendering and provisioning helpers |
 | `tests/`, `tests/fixtures/` | Regression tests; synthetic fixtures only (`synthetic: true`, reserved example hosts), never real records |
 | `.github/workflows/validate.yml` | CI: application validation, planning/coverage validation, unit tests |
-| `.github/CODEOWNERS` | Review gate for this repo (see #185) |
+| `.github/CODEOWNERS` | Vocabulary review routing (see #185) and the brand-check exception rule |
 
 ## Not defined here
 

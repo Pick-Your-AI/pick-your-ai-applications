@@ -5,8 +5,9 @@ Status: draft local foundation for the org vocabulary run
 in this repo (`README.md`, `planning/BACKLOG.md`,
 `planning/LIVE_BACKLOG.md`, `planning/ESTABLISHMENT_STATUS.md`); it
 does not invent dates or commitments. The authored delivery plan
-remains `planning/BACKLOG.md` (1 program, 14 epics, 72 work packages,
-48 category work packages); live issue state remains on GitHub.
+remains [planning/BACKLOG.md](planning/BACKLOG.md). It defines 1 program,
+14 epics, 72 work packages (48 for categories) and 48 standalone task
+issues. GitHub tracks live issue state.
 
 ## Where the repo stands
 
@@ -27,7 +28,7 @@ remains `planning/BACKLOG.md` (1 program, 14 epics, 72 work packages,
 | Milestone | Status | Source |
 | --- | --- | --- |
 | Establishment: backlog, Project, program link | done (dated checkpoint) | `planning/ESTABLISHMENT_STATUS.md` |
-| Local vocabulary foundation: INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt, CODEOWNERS gate | in progress (this change; #183-#187) | Knowledge-Base#10, #183-#187 |
+| Local vocabulary foundation: INDEX.md, GLOSSARY.md, ROADMAP.md, llms.txt and CODEOWNERS review routing | in progress (this change; #183-#187) | Knowledge-Base#10, #183-#187 |
 | Knowledge-Base hand-back: `vocab/pick-your-ai-applications.yaml` with `local_docs`, `index`, `terms`, `roadmap`, `freeze_request`, `codeowners`, `llms`, `agents_md` | planned, after the local foundation merges | Knowledge-Base#10 stage 2 |
 | Dictionary freeze decision for the proposed core terms | planned, human lead decision | #186, GLOSSARY.md freeze proposal |
 | Governance, scope and review foundations (`APP-F01`) | planned | `planning/BACKLOG.md` |

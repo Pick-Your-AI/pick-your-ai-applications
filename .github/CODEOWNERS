@@ -1,7 +1,7 @@
 # Vocabulary review routing (#185, Knowledge-Base#8/#10).
 # The lead team and @PossumXI are named for the vocabulary foundation.
-# Repository access follows organization team grants. Required CODEOWNER
-# review is configured separately in branch protection.
+# Repository access follows organization team grants. Branch protection
+# separately determines whether CODEOWNER review is required.
 * @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
 /INDEX.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
 /GLOSSARY.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech

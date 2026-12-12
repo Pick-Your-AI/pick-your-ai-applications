@@ -22,7 +22,7 @@ is named. Nothing here is frozen yet: see the freeze proposal below.
 | `term.application.integration` | integration (`integration:`) | Linked adapter or interoperability entity owned by the relevant research stream. | `upper.Artifact` | the `integration` claim `fact_type`; the `integrates_with` relation |
 | `term.application.model_link` | model link (`model:`) | Informational relationship to underlying model research. Not a compatibility assertion. | `upper.Artifact` | `term.model.family`, `term.model.release`, `term.model.artifact` (existing dictionary IDs, different meaning) |
 | `term.application.vendor` | vendor (`vendor:`) | Publisher or responsible business identity. | `upper.Agent` | "provider" (inference route) in the model repos; `sold_by` relation |
-| `term.application.entity_type` | entity_type | Discriminator over the eight entity classes above. | `upper.Classification` | Project Work Type (planning) |
+| `term.application.entity_type` | entity_type | Claim-subject discriminator over the eight entity classes above. Application intake records use `application_product` at the top level. | `upper.Classification` | Project Work Type (planning) |
 | `term.application.record_id` | record_id / product_id | Namespaced ID `prefix:slug`. Retired IDs are never reused. Aliases stay on the canonical identity. | `upper.Identifier` | a display name or label |
 | `term.application.identity_decision` | identity decision | Reviewed outcome: `distinct_products`, `merged` or `split` (schemas/application-identity.schema.json). | `upper.Activity` | an unreviewed deduplication guess |
 
@@ -35,15 +35,15 @@ These axes are deliberately separate. Do not collapse them into one
 | --- | --- | --- | --- | --- |
 | `term.application.claim` | claim | One scoped assertion: subject + field path + value status + scope + sources + dates + grade + review + limitations. | `upper.Claim` | a product fact (only manifest-admitted claims render as facts) |
 | `term.application.fact_type` | fact_type | Claim topic: identity, classification, capability, availability, pricing, privacy, security, compliance, accessibility, terms, support, integration, performance, lifecycle. | `upper.Classification` | taxonomy category |
-| `term.application.value_status` | value_status | `known`, `unknown`, `not_disclosed`, `not_applicable`, `disputed`, `unsupported`. Non-known values stay JSON `null`, never 0 or false. `unsupported` needs explicit negative evidence. | `upper.Status` | `source_status`, `verification_status` |
+| `term.application.value_status` | value_status | `known`, `unknown`, `not_disclosed`, `not_applicable`, `disputed`, `unsupported`. `unknown`, `not_disclosed`, `not_applicable` and `disputed` use JSON `null`. `unsupported` uses JSON `false` and requires checked, explicit negative evidence. | `upper.Status` | `source_status`, `verification_status` |
 | `term.application.source_status` | source_status | `unchecked` or `checked`. Checked means a researcher inspected eligible primary evidence on the stated date. | `upper.Status` | verified; reviewed |
-| `term.application.verification_status` | verification_status | `unverified` or `verified`. Verified means independent reproduction (pinned test receipt or independent second source). Reading docs does not verify. | `upper.Status` | source-checked; reviewed; CI passing |
+| `term.application.verification_status` | verification_status | `unverified` or `verified`. Verified requires checked provenance and an independent verifier’s receipt. The verifier records either a pinned reproducible-test protocol or a cited second source with `authority: independent`. | `upper.Status` | source-checked; reviewed; CI passing |
 | `term.application.evidence_grade` | evidence_grade | `primary_documentation`, `vendor_claim`, `independent_measurement`, `estimate`. | `upper.Evidence` | `evidence_state`; source authority |
 | `term.application.evidence_state` | evidence_state | `active`, `recheck_required`, `withdrawn`, `superseded`. | `upper.Status` | `evidence_grade` |
 | `term.application.review` | review | `pending`, `approved`, `rejected`; approval needs a named reviewer other than the researcher, a date and a receipt. | `upper.Activity` | Project Status "In Review"; identity reviewer |
 | `term.application.source` | source | Public HTTP(S) locator with authority (`primary`/`independent`/`secondary`), publisher, access date and state (`active`/`withdrawn`/`superseded`/`unavailable`). An accessible source is not a reuse license. | `upper.Evidence` | "source-available", `source_build`, source rights |
-| `term.application.observation` | observation | Dated record of a source check; outcome `checked` or `failed_access`; status `active`/`disputed`/`superseded`/`withdrawn`. | `upper.Evidence` | a claim; a pricing observation record |
-| `term.application.rights_decision` | rights decision | Source-use grant for exact field paths and intended uses (`display`, `cache`, `export`, `api`, `commercial`); value `allowed`/`denied`/`unknown`/`unclear`, with reviewer, receipt, conditions, expiry. | `upper.Rule` | public availability; the repo MIT license |
+| `term.application.observation` | observation | Dated record of a source check; outcome `checked` or `failed_access`, with its own `evidence_state` (`active`, `disputed`, `superseded`, `withdrawn`). | `upper.Evidence` | a claim; a pricing observation record |
+| `term.application.rights_decision` | rights decision | Decision for one source, exact field paths and intended uses (`display`, `cache`, `export`, `api`, `commercial`). The value is `allowed`, `denied`, `unknown` or `unclear`. An allowance needs a reviewer, a linked receipt and conditions. Known expiry limits the grant. | `upper.Rule` | public availability; the repo MIT license |
 | `term.application.publication_state` | publication state | `notes`, `proposed`, `eligible`, `published`. Not auto-advanced; `published` additionally needs a release receipt and a consumer acceptance receipt. | `upper.Status` | rights `display` permission; website delivery; merging a record |
 | `term.application.temporal_scope` | temporal_scope | `current_state` (carries `as_of`) or `version_pinned` (needs exact version). No automatic TTL. | `upper.Scope` | a freshness guarantee |
 | `term.application.lifecycle` | lifecycle | Product life state: `unknown`, `active`, `preview`, `waitlist`, `deprecated`, `discontinued`, `acquired`. | `upper.Status` | publication state; Project Status |
@@ -86,12 +86,13 @@ These axes are deliberately separate. Do not collapse them into one
   region) vs pricing `offering_id` scope vs a provider route.
 - **vendor vs provider** - vendor publishes the application;
   provider (model repos) serves inference. Do not merge.
-- **platform / architecture / tokens / memory** - client platform,
-  CPU architecture, a usage-limit unit, and client runtime
-  requirements (`memory_gib`, `accelerator_memory_gib`) in
-  product-profile; none of these is the model-runtime meaning.
-  `meter`/`unit`/`per` in pricing and limits are not yet a
-  controlled unit vocabulary.
+- **platform / architecture** - product profiles use the `client_platform`
+  type for the client OS or browser and `architecture` for CPU architecture.
+  A claim's `platform` scope key describes where the assertion applies.
+- **tokens / memory** - `tokens` is a product-profile `limit.kind`.
+  `limit.unit` is free text and `limit.per` has its own enum.
+  The `runtime_requirements` fields `memory_gib` and `accelerator_memory_gib`
+  record system and accelerator memory capacity.
 - **agent** - an agent product (taxonomy `ai_role: agentic_action`,
   categories such as APP-C14/C20) vs a researcher/agent doing work.
 - **coverage** - research coverage ledger, not test coverage.
@@ -100,11 +101,13 @@ These axes are deliberately separate. Do not collapse them into one
 
 ## Planning vocabulary (outside the domain ontology)
 
-Project fields and labels in `planning/project-config.json` (Status,
-Priority, Readiness, Workstream, Work Type, Research Confidence,
-Dependency Status; `type: program/epic/research/task`) are
-`upper.WorkItem` planning states. They must not merge with product
-lifecycle or publication state.
+[Project configuration](planning/project-config.json) defines
+`upper.WorkItem` metadata, including the Work Type options `Program`,
+`Epic`, `Research` and `Task`. It lists the prepared issue labels
+`type: program`, `type: epic`, `type: research` and `type: task`
+separately. [Organization alignment](docs/ORGANIZATION_ALIGNMENT.md)
+documents labels for application research and workstreams. Product
+lifecycle and publication state use their own fields.
 
 ## Freeze proposal (#186) - proposal, not frozen
 
