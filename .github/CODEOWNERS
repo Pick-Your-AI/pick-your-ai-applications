@@ -1,4 +1,16 @@
-# Bootstrap review routing; repository access remains governed by organization teams.
-# The currently authenticated organization owner's login is confirmed; this file is
-# not evidence of a non-author approval or an enforced branch ruleset.
-* @CompleteDotTech
+# Review gate for pick-your-ai-applications (vocab run #185,
+# Knowledge-Base#8/#10). The lead team holds the gate; @PossumXI is
+# its current member and the named lead for the vocabulary
+# foundation. @CompleteDotTech remains a reviewer as the
+# organization owner who bootstrapped this file.
+# CODEOWNERS routes review; it is not an access grant. Repository
+# access remains governed by organization teams, and enforcement
+# depends on branch protection requiring CODEOWNERS review.
+* @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/INDEX.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
+/GLOSSARY.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
+/ROADMAP.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
+/llms.txt @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
+/schemas/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
+/taxonomy/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
+/.github/CODEOWNERS @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
