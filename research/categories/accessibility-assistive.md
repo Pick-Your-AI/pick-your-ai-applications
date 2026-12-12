@@ -6,9 +6,10 @@ APP-C44 · Partial research · Sources checked 2026-12-12 · [Issue #59][issue]
 
 Choose an authoring or remediation workflow based on what the software drafts,
 where it processes the input, and what a reviewer still has to check in the
-delivered document. APP-C44.06 was a gap in the prior category investigation.
-This pass covers image descriptions in Microsoft 365 and PDF structure in Adobe
-Acrobat. [Prior reconnaissance][reconnaissance] · [Historical survey packet][packet]
+delivered document. Earlier APP-C44.06 work studied Equidox PDF remediation
+and design, browser testing and code-remediation tools. This pass brings a
+release-scoped comparison of Microsoft 365 image descriptions and Adobe
+Acrobat PDF structure into the category record. [November 18 supplement][supplement] · [November 19 remediation and rights review][remediation-rights]
 
 ## Scope and discovery
 
@@ -62,16 +63,20 @@ These are proposed checks for synthetic fixtures. Execution and results are pend
 | A two-column PDF with a table and a focusable link | Compare logical reading order and keyboard focus order with the intended sequence after tagging and correction. Record file revision, tagging path, any manual repairs and the tool or assistive technology used. [W3C PDF3][w3c-order] |
 | A local generation path versus a cloud-dependent path | Record the actual build, language, prerequisites and connectivity for each path. Distinguish an explicit cloud-eligibility fallback from failure when the network is unavailable. [Microsoft feature FAQ][microsoft-faq] · [Adobe tagging help][adobe-tagging] |
 
-## Other C44 territories
+## Earlier C44 evidence
+
+The earlier work remains attributed to its issue reports and prepared packets.
+Their source access dates and unresolved statements belong to those reviews.
+[Initial reconnaissance][reconnaissance] · [Reviewed survey packet][packet] · [Prepared category reconciliation][reconciliation]
 
 | Territory | Evidence available for follow-up |
 | --- | --- |
-| APP-C44.01 Visual assistance and description | Historical visual assistance leads and the Envision lifecycle qualification are in the issue. Current eligibility and measured behavior remain Unknown for this pass. [Reconnaissance][reconnaissance] · [Envision follow-up][envision] |
-| APP-C44.02 Hearing and caption assistance | Earlier issue evidence scopes embedded Apple and Microsoft features. Current release-specific availability and conformance remain Unknown for this pass. [Captioning follow-up][captions] |
-| APP-C44.03 Augmentative communication | Earlier issue evidence distinguishes board authoring from personal voice synthesis. Plan and compatibility boundaries still need reconciliation. [Communication follow-up][communication] |
-| APP-C44.04 Reading and cognitive assistance | The earlier reconnaissance notes overlapping document assistance. Dedicated evidence remains Unknown. [Reconnaissance][reconnaissance] |
-| APP-C44.05 Motor access and alternative interaction | Dedicated evidence remains Unknown. [Reconnaissance][reconnaissance] |
-| APP-C44.06 Accessible authoring and remediation | Two embedded publisher workflows have a scoped comparison above. Artifact checks and exact channel, region and plan coverage remain open. |
+| APP-C44.01 Visual assistance and description | Historical issue evidence distinguishes Lookout and TalkBack, scopes Be My Eyes privacy by workflow and qualifies Envision's lifecycle. Current eligibility and measured behavior remain Unknown in this pass. [Visual assistance follow-up][visual-privacy] · [Envision follow-up][envision] |
+| APP-C44.02 Hearing and caption assistance | Historical issue evidence compares captioned calling and in-person captions, and scopes embedded Apple and Microsoft features. Current release-specific availability and conformance remain Unknown in this pass. [Captioned calling][captioned-calling] · [Embedded captioning][captions] |
+| APP-C44.03 Augmentative communication | Historical issue evidence covers board authoring, personal voice synthesis and speech recognition. Plan and compatibility boundaries still need reconciliation. [Board and voice follow-up][communication] · [Speech access follow-up][motor] |
+| APP-C44.04 Reading and cognitive assistance | Historical issue evidence covers Speechify's reader, release-scoped Read&Write features and the Immersive Reader feature boundary. Current entitlements and exercised behavior remain Unknown in this pass. [Reading assistance follow-up][reading] |
+| APP-C44.05 Motor access and alternative interaction | Historical issue evidence covers Cephable interaction modes, Voiceitt speech access and the Project Gameface component boundary. Current interoperability and exercised behavior remain Unknown in this pass. [Motor access follow-up][motor] · [Project Gameface lead][supplement] |
+| APP-C44.06 Accessible authoring and remediation | Current documentary comparison above extends earlier leads covering Equidox, Stark, Deque and Evinced. Artifact checks and exact channel, region and plan coverage remain open. [November 18 supplement][supplement] · [Remediation and source-use follow-up][remediation-rights] |
 
 ## Source use and handoff
 
@@ -86,7 +91,14 @@ pending. There is no consumer projection in this research pass.
 
 [issue]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59
 [reconnaissance]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-6964105266
-[packet]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7088502989
+[packet]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-6964638590
+[supplement]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-6977329957
+[reconciliation]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-6980450281
+[reading]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-6997757176
+[remediation-rights]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7029600908
+[motor]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7054328031
+[captioned-calling]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7073056317
+[visual-privacy]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7088502989
 [envision]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7101184148
 [communication]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7113356840
 [captions]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59#issuecomment-7152036911
