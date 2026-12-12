@@ -12,7 +12,7 @@ Include identifiable applications with a documented AI-assisted accounting, fina
 
 | Product | Operator | Feature and offering | Version or channel |
 | --- | --- | --- | --- |
-| Xero | Xero | JAX-powered automatic bank reconciliation is an embedded feature. The US product page lists Growing and above for this feature, with a subscriber or admin enabling it for each bank account. [Xero US] | The dated announcement documents a staged open beta in November 2025. The current US product page is undated. Current release channel, build and entitlement for specific accounts remain Unknown. [Xero launch], [Xero US] |
+| Xero | Xero | JAX-powered automatic bank reconciliation is an embedded feature. The US product page lists Growing and above for this feature, with a subscriber or admin enabling it for each bank account. [Xero US] | The dated announcement documents a staged beta rollout in November 2025. The current US product page is undated. Current release channel, build and entitlement for specific accounts remain Unknown. [Xero launch], [Xero US] |
 | QuickBooks Online (QBO) | Intuit | AI Powered Reconciliation and AI bank-feed suggestions are distinct features within QBO. Intuit lists Plus and Advanced for AI Powered Reconciliation in QBO. Its article also lists Intuit Enterprise Suite, outside this sample. Bank-feed suggestion options depend on the plan. [Intuit workflow], [Intuit bank feed] | Current build and account-level rollout remain Unknown. |
 
 Feature names and plan names do not add product identities to the sample. Underlying models, integration component identities and client-specific availability remain Unknown.
