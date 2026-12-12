@@ -1,0 +1,87 @@
+{
+  "schema_version": "0.1.0",
+  "category_id": "APP-C06",
+  "sightings": [
+    {
+      "id": "sighting:d01-otter-20261117",
+      "source_url": "https://help.otter.ai/hc/en-us/articles/360047733574-Import-an-audio-or-video-file",
+      "accessed_on": "2026-11-17",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Otter primary identity lead. Product/module/offering/operator reconciliation, rights and full comparison remain incomplete. See research/categories/meetings-communication.md.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:d01-fireflies-20261117",
+      "source_url": "https://guide.fireflies.ai/articles/6666374717-how-to-record-meetings-without-a-bot-on-the-fireflies-desktop-app",
+      "accessed_on": "2026-11-17",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Fireflies / Desktop Take Notes primary identity lead. Product/module/offering/operator reconciliation, rights and full comparison remain incomplete. See research/categories/meetings-communication.md.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:c06-google-meet-20261212",
+      "source_url": "https://support.google.com/meet/answer/14754931",
+      "accessed_on": "2026-12-12",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Google Meet notes lead. Workspace or Google AI eligibility and tenant policy need claim-level treatment.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:c06-microsoft-teams-20261212",
+      "source_url": "https://support.microsoft.com/en-us/teams/meetings/recap-in-microsoft-teams",
+      "accessed_on": "2026-12-12",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Teams intelligent recap lead. Standard recap, intelligent recap and meeting memory need distinct scopes within Teams.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:c06-gong-20261212",
+      "source_url": "https://help.gong.io/docs/answer-scorecard-questions-with-ai-call-reviewer",
+      "accessed_on": "2026-12-12",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Gong Enable call review lead. Scorecard eligibility and human versus automatic scoring need distinct scopes.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:c06-slack-20261212",
+      "source_url": "https://slack.com/features/huddles",
+      "accessed_on": "2026-12-12",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Slack huddle AI notes lead. Huddle notes and asynchronously delivered clips describe different workflows in Slack.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:c06-loom-20261212",
+      "source_url": "https://support.atlassian.com/loom/docs/loom-ai-features/",
+      "accessed_on": "2026-12-12",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Loom lead. AI video summaries and AI for Meetings need offering and access conditions within the Loom family.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:c06-zoom-meetings-20261212",
+      "source_url": "https://www.zoom.com/en/products/virtual-meetings/",
+      "accessed_on": "2026-12-12",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Zoom Meetings lead. The product and dated Zoom AI branding need separate lifecycle evidence.",
+      "synthetic": false
+    },
+    {
+      "id": "sighting:c06-webex-meetings-20261212",
+      "source_url": "https://help.webex.com/en-us/article/n5uf91x",
+      "accessed_on": "2026-12-12",
+      "product_id": null,
+      "disposition": "unresolved",
+      "reason": "Cisco Webex Meetings lead. The in-meeting Assistant module and Webex Calling have separate policy scopes.",
+      "synthetic": false
+    }
+  ]
+}
