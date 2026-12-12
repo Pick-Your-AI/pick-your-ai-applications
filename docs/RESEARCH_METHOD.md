@@ -1,5 +1,7 @@
 # Research method
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/applications-method)
+
 Version 1.0 (proposed) · Refs #67 (task #94) · Contract: [APPLICATION_CONTRACT.md](APPLICATION_CONTRACT.md) · Shared grades: research [#41](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/41)
 
 How application facts are found, checked and graded. Admission and publication are in [ADMISSION_POLICY.md](ADMISSION_POLICY.md).

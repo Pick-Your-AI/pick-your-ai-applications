@@ -1,5 +1,7 @@
 # Applications research workflow
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/applications-workflow)
+
 ## 1. Scope a real user decision
 
 Read the assigned issue, taxonomy inclusion/exclusion, overlap ownership and canonical source policies. Separate application, product family, feature, edition/plan, release, provider/operator and implementation component. A suite can have multiple application experiences; a branded feature is not automatically a standalone app. Document identity reasoning rather than maximizing counts.

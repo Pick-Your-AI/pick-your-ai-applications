@@ -1,16 +1,17 @@
-# Review gate for pick-your-ai-applications (vocab run #185,
-# Knowledge-Base#8/#10). The lead team holds the gate; @PossumXI is
-# its current member and the named lead for the vocabulary
-# foundation. @CompleteDotTech remains a reviewer as the
-# organization owner who bootstrapped this file.
-# CODEOWNERS routes review; it is not an access grant. Repository
-# access remains governed by organization teams, and enforcement
-# depends on branch protection requiring CODEOWNERS review.
+# Vocabulary review routing (#185, Knowledge-Base#8/#10).
+# The lead team and @PossumXI are named for the vocabulary foundation.
+# Repository access follows organization team grants. Required CODEOWNER
+# review is configured separately in branch protection.
 * @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
-/INDEX.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
-/GLOSSARY.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
-/ROADMAP.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
-/llms.txt @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
-/schemas/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
-/taxonomy/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI
+/INDEX.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/GLOSSARY.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/ROADMAP.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/llms.txt @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/schemas/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/taxonomy/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
 /.github/CODEOWNERS @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+
+# Brand-check exceptions need a review from this repository's lead maintainers
+# and the brand kit owners (pick-your-ai-brand-kit decision 0005). A kit owner without write
+# access here is added once they have it (brand-kit #18); until then GitHub would not assign them.
+/.brand-check.yml    @Pick-Your-AI/lead-maintainers-ai-applications @zabyxc01
