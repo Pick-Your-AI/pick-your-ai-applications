@@ -16,11 +16,13 @@ Follow the [application contract](../../docs/APPLICATION_CONTRACT.md),
 - [ ] Record a dated primary source with its publisher and claim locator. Keep
   primary documentation, vendor capability or performance claims, independent
   measurements, and estimates distinct. Document assumptions for estimates.
-- [ ] Use **Exercised** for the conditions and result an actual run observed,
-  **Documented** for scoped source evidence, **Unsupported** for an explicit,
-  scoped negative, and **Unknown** for silence, inconclusive results, or missing
-  evidence. Record conflicting evidence and when an observation needs recheck.
-  Independent verification requires its own evidence and receipt.
+- [ ] Apply the [feature-matrix states](../../docs/RESEARCH_METHOD.md#feature-matrix-states).
+  Use **Exercised** for the conditions and result an actual run observed,
+  **Documented** for an applicable statement checked in the vendor's own
+  material, **Unsupported** for checked, explicit negative evidence in scope,
+  and **Unknown** for silence, inconclusive results, or missing evidence. Record
+  conflicting evidence and when an observation needs recheck. Independent
+  verification requires its own evidence and receipt.
 
 ## Reproducible workflow evaluation
 
@@ -103,8 +105,8 @@ These fictional, offline cases illustrate the checklist decisions.
 
 | Evidence in the case | Checklist disposition |
 | --- | --- |
-| A vendor guide describes a report-export step. No run receipt is available. | Documented for the guide's scope. Independent verification is pending. |
-| A dated plan guide explicitly excludes mobile import for one plan. The other plans lack evidence. | Unsupported for the named plan and surface. Other plans remain Unknown. |
+| A reviewer checks a vendor guide that describes a report-export step. No run receipt is available. | Documented for the guide's scope. Independent verification is pending. |
+| A checked, dated plan guide explicitly excludes mobile import for one plan. The other plans lack evidence. | Unsupported for the named plan and surface. Other plans remain Unknown. |
 | A scoped run completes a report export. The other app has only a run from a different entitlement and latency is a deciding criterion. | The first result is Exercised. Withhold the latency ordering until equivalent access conditions are evidenced. |
 | Two scoped receipts support a comparison. Permission to display one required result is pending. | Withhold the affected field and any ordering that relies on it. |
 | A keyboard walkthrough covers one browser and locale. A screen reader and an offline mobile path were outside the protocol. | Retain the scoped keyboard result. Screen reader and offline mobile outcomes remain Unknown. |
