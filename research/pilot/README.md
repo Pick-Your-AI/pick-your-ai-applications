@@ -2,13 +2,11 @@
 
 ## Recovery boundary — 2026-12-08
 
-This restores the [published historical packet](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/134#issuecomment-6962540750)
-for review. The matrix's preparation dates, corpus observation, issue readback and
-offline results describe the original November revision, not today's default.
-The [separately dated current structural observation](validation.md#current-structural-observation-2026-12-08)
-records present files and missing prerequisites. A missing rights register is not
-a verified empty register. No real products are selected, and no owner, artifact
-or receipt slot is filled by this restoration.
+The December 8 restoration preserves the [published historical packet](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/134#issuecomment-6962540750)
+and its [dated structural observation](validation.md#current-structural-observation-2026-12-08).
+The matrix's preparation dates, corpus observation, issue readback and offline
+results describe the original November revision. See the eligibility readback
+below for the later base.
 
 ## Historical preparation context — 2026-11-17
 
@@ -20,12 +18,24 @@ merged or adopted by this contribution. Main at preparation was
 and real receiving inputs remain blocked. No remote write is part of this work.
 
 The question is whether a small eligible application subset can travel from
-real source research to an accepted consumer artifact. **No real pilot has run.**
-The [matrix](acceptance-matrix.json) has `selected_products: []`: the repository
-has zero real application/pricing records, an empty source-use register, and 12
-D01 sightings with unresolved disposition and null product IDs. Those sightings
-are discovery leads, not deduplicated, reviewed or rights-cleared pilot products.
-No fixture, generated receipt, empty projection or passing test fills that gap.
+real source research to an accepted consumer artifact. The November preparation
+revision had zero application/pricing records, an empty source-use register, and
+12 D01 sightings with unresolved disposition and null product IDs.
+
+## Eligibility readback — 2026-12-12
+
+The proposal is for offline preparation. The [matrix](acceptance-matrix.json)
+records zero selected products, a null coverage percentage and pending execution
+and receiving evidence. The following observations are pinned to
+[`9a1deaf3d2b14561979b129d72899b74f82024ed`](https://github.com/Pick-Your-AI/pick-your-ai-applications/tree/9a1deaf3d2b14561979b129d72899b74f82024ed)
+and the December 12 GitHub issue readback.
+
+| Prerequisite | Observed state and evidence still needed |
+| --- | --- |
+| Accountable ownership | [#134](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/134) is open and unassigned with no native blockers. The coordinator, research and rights reviewers, and receiving roles need accepted assignments and authority. |
+| Permission-screened candidates | `data/applications/` contains one notes-stage record and `data/pricing/` contains zero JSON records. The standalone `data/source-use-decisions.json` and `research/foundations/source-policy.md` are absent at the pinned revision. Each proposed product/stratum pair needs reconciled identity and reviewed per-field and per-use rights. |
+| Projection | The [versioned wire proposal](../../contracts/applications/v0/README.md), schema and [offline validator](../../scripts/validate_application_export.py) are present. A reviewed mapping from real intake and rights decisions to a real projection, and the exact projection and audit artifacts, are still needed. |
+| Receiving evidence | The [handoff ledger](../../planning/handoffs.json) records distinct pending H09 and H10 decisions. [#85](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/85) and [#86](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/86) are acceptance gates. Each receiving authority must review the exact projection and record its own decision and conditions. |
 
 ## Bound and selection order
 
@@ -38,9 +48,8 @@ actual selected product IDs, currently zero. No coverage percentage is meaningfu
 at zero; three successful cases would still establish no near-exhaustive coverage.
 
 1. An accepted pilot coordinator first confirms scope, live issue ownership,
-   receiving venues and accountable roles. The live #87/#134/#135 readback on
-   2026-11-17 found all open, unassigned and without comments. Roles below describe
-   responsibility needed; they assign nobody. Preserve subsequent live decisions.
+   receiving venues and accountable roles. Record actual role confirmations in
+   the matrix after acceptance.
 2. Before selection, identify each prospective source, exact material/revision,
    literal field paths and every proposed operation. Require independently
    reviewed, in-scope permission for the operations actually needed: manual
@@ -48,24 +57,21 @@ at zero; three successful cases would still establish no near-exhaustive coverag
    then export, display, caching, redistribution, API and commercial contexts as
    applicable. Unneeded operations must be expressly out of scope. Do not acquire
    material through an unapproved method while investigating its permission.
-3. Apply the proposed source-use policy (`research/foundations/source-policy.md`,
-   a missing prerequisite on current main that must be restored and reviewed)
-   separately to each
-   source/material/field/use tuple, including upstream dependencies and public
-   provenance/review metadata. Retain basis, exact terms/license revision, actual
-   inspection date, independent reviewer/authority, real decision receipt,
-   obligations, expiry and withdrawal conditions. A public URL, software MIT
-   license or another source's permission clears none of these automatically.
-   Unknown, unclear, denied, expired or withdrawn tuples block that field/use.
-4. From permission-screened prospects, select at most one per stratum in stable
-   canonical-product-ID order after resolving identity. Record each considered
-   prospect's disposition and evidence without copying restricted material. Do
-   not select a lead merely to fill a slot. If any stratum lacks an eligible
-   product, retain the gap; completing a smaller scope needs an explicit reviewed
-   scope disposition. Do not waive rights or fabricate a replacement.
-5. Freeze the selected IDs, inclusion reasons, exact fields/uses and producer
-   commit before executing the pilot. A later replacement, changed source or
-   wider use starts a new scoped review, with the earlier decision retained.
+3. Obtain the reviewed source-use policy and permission decisions specified
+   in the eligibility readback. Apply them separately to every source/material/
+   field/use tuple, including upstream dependencies and public provenance and
+   review metadata. Retain the basis, exact terms or license revision, actual
+   inspection date, independent reviewer and authority, decision receipt,
+   obligations, expiry and withdrawal conditions. Unknown, unclear, denied,
+   expired or withdrawn tuples block the affected field and use.
+4. Reconcile identity and apply the joint assignment below to the eligible
+   product/stratum pairs. Record each considered prospect's disposition using
+   permitted evidence. Retain every unfilled stratum and obtain a reviewed scope
+   disposition before accepting a smaller selection.
+5. After coordinator and non-author review, freeze the selected IDs, inclusion
+   reasons, exact fields and uses, and producer commit. A later replacement,
+   changed source or wider use triggers a new scoped review. Preserve the earlier
+   decision.
 
 Permission screening and identity work can be documented without admission. A
 selected product still needs complete real records and factual review before
@@ -93,11 +99,9 @@ B/A/C assignment fills three strata; hosted-first A can leave an avoidable gap.
 These letters are not actual candidates or a permission-screened input set.
 
 Record the reviewed eligible pair set, exact input revision, proposed assignment,
-fields/uses and any genuinely unfilled-stratum disposition. Re-run after material
-scope, identity or permission changes while preserving prior history. Freeze only
-after the actual coordinator and required reviewer accept the selection. The
-matrix retains its original preparation wording and empty selected_products;
-this proposed refinement changes no denominator, percentage or actual stage.
+fields and uses, and every unfilled-stratum disposition. Recompute the assignment
+after changes to scope, identity or permission. The matrix's `selection_bound`
+records the proposed rule and its `selected_products` remains empty.
 
 ## Research and factual review
 
@@ -136,21 +140,13 @@ where relevant. No wildcard path, mutable branch or expected filename is evidenc
 | `H10` | Separate actual website receiving decision on the public-directory requirements and projection, exact reviewed revisions, authority, tests and retained conditions |
 | `delivery` | Only if subsequently authorized: actual release identity and consumer-side observation/acknowledgement at exact revisions; website visibility needs its own observed evidence |
 
-There is no production exporter in this repository. Real projection construction
-requires a reviewed mapping/producer and receiving protocol; do not rename
-`tests/fixtures/application_export/valid.json`, edit its `synthetic` flag or treat
-its invented review/rights URLs as real receipts. The existing
-[wire proposal](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/89889a2ea7cd33bd74adf5587e2ec4377199ef95/contracts/applications/v0/README.md) and
-[consumer proposal](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/89889a2ea7cd33bd74adf5587e2ec4377199ef95/docs/CONSUMER_CONTRACT.md) in #194 make local shape review
-possible, not release or consumer delivery.
-
-These are future execution references, not integration dependencies for this
-documentation-only restoration. #194 is the export prototype at
-`89889a2ea7cd33bd74adf5587e2ec4377199ef95`; #195 is the separate publication-gate
-prototype at `9de7f3f3c9422fc931da883ef64ebff91a64e234`. Neither is consumed or
-executed by this three-file change. Before an actual pilot, integrate/requalify
-the required source-use/mapping, export and publication artifacts and obtain the
-actual rights and receiving decisions. A PR or synthetic check supplies none.
+The [wire proposal](../../contracts/applications/v0/README.md) and
+[consumer proposal](../../docs/CONSUMER_CONTRACT.md) support local structural
+checks with repository fixtures. Use those fixtures only for offline validation.
+A future real projection requires a reviewed producer and mapping, actual
+source-use decisions, and qualified publication and receiving procedures.
+[PR #195](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/195)
+is the separate open publication-gate proposal at the December 12 readback.
 
 H09 belongs to #84: the ledger's catalog-pipeline repository/issue is a candidate
 whose receiving responsibility remains unresolved. H10 belongs to #86: the
