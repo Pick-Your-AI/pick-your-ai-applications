@@ -94,7 +94,7 @@ Include AI-assisted grant discovery, drafting and operations for nonprofit staff
 [grants-submit]: https://www.grants.gov/help/manage-workspaces/submit-a-workspace-application
 [gov-terms]: https://www.gov.uk/help/terms-conditions
 [history-redbox]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/52#issuecomment-6964711220
-[history-leads]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/52#issuecomment-6971170708
+[history-leads]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/52#issuecomment-6971136272
 [history-supplement]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/52#issuecomment-6971170708
 [history-holds]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/52#issuecomment-6980449546
 [history-recovery]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/52#issuecomment-6985155892
