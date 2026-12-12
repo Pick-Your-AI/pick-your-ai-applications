@@ -108,3 +108,20 @@ The `validate` check comes from `.github/workflows/validate.yml`, delivered by t
 ## Receiving owners for this policy
 
 None required. This policy governs review inside this repository and changes no interface that another repository consumes. #66's only dependency is information-only (`planning/foundation-backlog.json`). A later change that alters a handoff routes through the decision-record row above.
+
+## APP-F01.03 acceptance synthesis
+
+Recorded 2026-11-17 for #66. Accepted and closed children [#92](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/92), [#93](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/93)
+provide the independently reviewable outcomes synthesized here. Their scoped
+deliverables are present at merged commit `1713315e932057821de122e76ab50b701a694ccb`
+(PR #161; [non-author exact-revision review](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/161#pullrequestreview-5946062757)
+of `7851bbcac0fbe361bc9cba71c5578dfb6b89a95d`).
+
+The role/disclosure definitions and controls were delivered in #143/#148, followed by the explicit local policy adoption in #161. The accepted child revisions are #143 head `a829be22789be42615f0bb6067cc161ac4f99176` ([actual review](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/143#pullrequestreview-5777752944)) and #148 head `1e4cc4d9e187154188b0268253993c1b74b6b107` ([actual review](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/148#pullrequestreview-5777765703)). Their dispositions are recorded in the [#92 closure receipt](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/92#issuecomment-6960097259) and [#93 closure receipt](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/93#issuecomment-6960098722). Together they preserve actual assignment, independent exact-revision review, evidence distinctions, conflict/recusal disclosure and correction history.
+
+This local policy changes no interface consumed by another repository. Scope-boundary decisions for #64/#89 and epic #10 remain separate.
+
+The bounded local specification is accepted when this synthesis is independently
+reviewed and merged. Passing offline checks is separate from source truth,
+independent product reproduction, permitted reuse and consumer acceptance.
+This record neither accepts an external handoff nor closes a broader epic.
