@@ -104,7 +104,9 @@ its explicitly recorded dependencies: source IDs, rights decision IDs, subject I
 and non-null `target.scope.offering_id`. Historical subject IDs must use the
 canonical namespace for their declared entity type. Historical offering scope must use the
 canonical `offering:` namespace; another ID namespace is rejected and cannot
-contribute an offering dependency. The same dependency set determines both
+contribute an offering dependency. For an offering subject, a non-null scoped
+offering ID must match the subject ID. Retiring a different offering cannot
+account for that claim. The same dependency set determines both
 removed-claim coverage and every affected historical projection. An offering
 retirement can therefore account for an omitted product- or feature-subject claim
 whose archived scope names that offering. Null offering scope adds no dependency;

@@ -237,6 +237,28 @@ class PublicationDecisions(unittest.TestCase):
                 errors = self.errors(candidate)
                 self.assertTrue(any('every affected consumer' in error for error in errors), errors)
 
+    def test_archived_offering_subject_must_match_explicit_scope(self):
+        candidate = self.offering_withdrawal()
+        target = candidate['history'][0]['bindings'][0]['target']
+        target['subject'] = {'id': 'offering:retired', 'entity_type': 'application_offering'}
+        self.assertEqual(self.errors(candidate), [])
+
+        target['scope']['offering_id'] = 'offering:other'
+        self.assertEqual(self.errors(candidate), [
+            'claim:old-name.scope.offering_id: historical offering subject and scope must agree',
+        ])
+
+        target['scope']['offering_id'] = 'offering:retired'
+        target['subject']['id'] = 'offering:other'
+        errors = self.errors(candidate)
+        for fragment in ('offering subject and scope must agree', 'removed claim claim:old-name',
+                         'every affected historical projection', 'every affected consumer'):
+            self.assertTrue(any(fragment in error for error in errors), errors)
+
+        target['subject']['id'] = 'offering:retired'
+        target['scope']['offering_id'] = None
+        self.assertEqual(self.errors(candidate), [])
+
     def test_unrelated_offering_cannot_clear_removed_historical_claim(self):
         candidate = self.offering_withdrawal()
         candidate['projection']['withdrawals'][0]['target_id'] = 'offering:unrelated'
