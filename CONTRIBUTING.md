@@ -5,7 +5,7 @@ The [organization policy](https://github.com/Pick-Your-AI/.github/blob/main/CONT
 ## Workflow
 
 1. Read the current issue, live ownership, comments, existing research and [workflow](docs/RESEARCH_WORKFLOW.md). Keep the specified deliverable path.
-2. Add candidates and unresolved findings to a research note using [the template](templates/research-note.md). Record the actual date and source of each checked assertion.
+2. Add candidates and unresolved findings to a research note using [the template](templates/research-note.md). Record the actual date and source of each checked assertion. Branded copies of all the templates: [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/templates/applications).
 3. Add complete structured research records only when the contract's required facts are available. Keep unknowns explicit. Every product/plan/version identity and claim needs appropriate provenance.
 4. Record evidence class, independent reproduction/corroboration and review separately. Record source/field/intended-use rights separately from all three.
 5. Run `python scripts/validate_applications.py`, `python scripts/validate_planning.py` and `python -m unittest discover -s tests -v`.
