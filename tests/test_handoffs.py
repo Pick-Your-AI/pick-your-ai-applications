@@ -13,7 +13,8 @@ ROOT = Path(__file__).resolve().parents[1]
 LEDGER = json.loads((ROOT / 'planning/handoffs.json').read_text(encoding='utf-8'))
 REPO = re.compile(r'Pick-Your-AI/[A-Za-z0-9_.-]+')
 COMMIT = re.compile(r'[0-9a-f]{40}')
-DATE = re.compile(r'\d{4}-\d{2}-\d{2}')
+DATE = re.compile(r'[0-9]{4}-[0-9]{2}-[0-9]{2}')
+DATE_TOKEN = re.compile(rf'(?<![\w-]){DATE.pattern}(?![\w-])')
 DECISIONS = ('pending', 'accepted', 'accepted_with_conditions', 'rejected')
 # A GitHub login: letters, digits and single hyphens, at most 39 characters.
 LOGIN = re.compile(r'[A-Za-z0-9](?:[A-Za-z0-9]|-(?=[A-Za-z0-9])){0,38}')
@@ -22,6 +23,22 @@ DECISION_URL = re.compile(
     r'https://github\.com/(Pick-Your-AI/[A-Za-z0-9_.-]+)/(?:'
     r'(?:issues|pull)/\d+(?:#(?:issuecomment|pullrequestreview|discussion_r)-?\d+)?'
     r'|blob/[0-9a-f]{40}/[^\s#?]+)')
+
+
+def is_readback_date(value, as_of):
+    if not isinstance(value, str) or not DATE.fullmatch(value):
+        return False
+    try:
+        parsed = dt.date.fromisoformat(value)
+    except ValueError:
+        return False
+    return parsed <= as_of
+
+
+def has_readback_date(value, as_of):
+    return isinstance(value, str) and any(
+        is_readback_date(match.group(), as_of) for match in DATE_TOKEN.finditer(value)
+    )
 
 
 def is_commit(value):
@@ -40,15 +57,23 @@ class HandoffLedgerTests(unittest.TestCase):
         self.assertEqual(ids, [f'H{n:02d}' for n in range(1, len(ids) + 1)])
 
     def test_one_consumer_per_entry_with_a_dated_readback(self):
+        today = dt.date.today()
         for entry in LEDGER['handoffs']:
             consumer = entry['consumer']
             self.assertRegex(consumer['repository'], REPO, entry['id'])
             self.assertIsInstance(consumer['issue'], int, entry['id'])
             self.assertIn(entry['consumer_status'], ('confirmed', 'unresolved'), entry['id'])
-            self.assertRegex(entry['consumer_evidence']['read_on'], DATE, entry['id'])
+            self.assertTrue(is_readback_date(entry['consumer_evidence']['read_on'], today), entry['id'])
             self.assertIn(entry['consumer_evidence']['state'], ('open', 'closed'), entry['id'])
             if entry['consumer_status'] == 'unresolved':
                 self.assertTrue(entry['unresolved_reason'], entry['id'])
+
+    def test_consumer_commit_is_null_or_a_full_commit_id(self):
+        for entry in LEDGER['handoffs']:
+            consumer = entry['consumer']
+            self.assertIn('commit', consumer, entry['id'])
+            commit = consumer['commit']
+            self.assertTrue(commit is None or is_commit(commit), entry['id'])
 
     def test_a_closed_issue_is_never_a_confirmed_consumer(self):
         for entry in LEDGER['handoffs']:
@@ -98,7 +123,7 @@ class HandoffLedgerTests(unittest.TestCase):
             self.assertIsInstance(entry['reviewer'], str, entry['id'])
             self.assertTrue(LOGIN.fullmatch(entry['reviewer']), entry['id'])
             self.assertIsInstance(entry['reviewer_authority'], str, entry['id'])
-            self.assertRegex(entry['reviewer_authority'], DATE, entry['id'])
+            self.assertTrue(has_readback_date(entry['reviewer_authority'], today), entry['id'])
             link = DECISION_URL.fullmatch(decision['url'] or '')
             self.assertTrue(link, entry['id'])
             self.assertEqual(link.group(1), entry['consumer']['repository'], entry['id'])
@@ -108,6 +133,25 @@ class HandoffLedgerTests(unittest.TestCase):
             artifact = entry['producer_artifact']
             self.assertEqual(artifact['status'], 'existing', entry['id'])
             self.assertTrue(is_commit(artifact['commit']), entry['id'])
+
+    def test_readback_date_requires_a_real_nonfuture_canonical_date(self):
+        cutoff = dt.date(2026, 11, 25)
+        for value in ('2024-02-29', '2026-11-25', '2026-11-03'):
+            self.assertTrue(is_readback_date(value, cutoff), repr(value))
+        for value in ('2026-02-30', '2025-02-29', '2026-13-01', '0000-01-01',
+                      '2026-11-26', 'x2026-11-03', '2026-11-03\n', '2026-11-030',
+                      '２０２６-１１-０３', '2026-11-03 suffix', ' 2026-11-03', None):
+            self.assertFalse(is_readback_date(value, cutoff), repr(value))
+
+    def test_authority_text_contains_a_real_nonfuture_date_token(self):
+        cutoff = dt.date(2026, 11, 25)
+        for value in ('read 2026-11-18).', 'checked 2026-11-19 by receiver',
+                      'checked 2024-02-29; follow-up 2026-12-01'):
+            self.assertTrue(has_readback_date(value, cutoff), repr(value))
+        for value in ('read 2026-02-30', 'read 2026-11-26', 'read x2026-11-03',
+                      'read 2026-11-03x', 'read 2026-11-030', 'read ２０２６-１１-０３',
+                      'read 2026-11-03-01', 'checked yesterday', None):
+            self.assertFalse(has_readback_date(value, cutoff), repr(value))
 
     def test_a_commit_is_exactly_forty_lower_case_hex_characters(self):
         good = 'a' * 40
