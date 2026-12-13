@@ -1,0 +1,539 @@
+{
+  "synthetic": true,
+  "as_of": "2026-10-24",
+  "scope": {
+    "product_id": "app:synthetic-intended-use-assessment",
+    "version": "3.2.0",
+    "channel": "stable",
+    "plan": "team",
+    "platform": "web",
+    "region": "US",
+    "locale": "en-US"
+  },
+  "sources": [
+    {
+      "id": "source:guide",
+      "url": "https://guide.example.invalid/manual/guide-r3",
+      "title": "Example Guide revision 3",
+      "publisher": "Example Guide",
+      "authority": "primary",
+      "accessed_on": "2026-10-21",
+      "state": "active"
+    },
+    {
+      "id": "source:listing",
+      "url": "https://market.example.invalid/listing/listing-r2",
+      "title": "Example Market listing revision 2",
+      "publisher": "Example Market",
+      "authority": "primary",
+      "accessed_on": "2026-10-21",
+      "state": "active"
+    },
+    {
+      "id": "source:benchmark",
+      "url": "https://benchmark.example.invalid/report/benchmark-r4",
+      "title": "Example Benchmark report revision 4",
+      "publisher": "Example Benchmark",
+      "authority": "primary",
+      "accessed_on": "2026-10-21",
+      "state": "active"
+    }
+  ],
+  "materials": [
+    {
+      "id": "guide-name",
+      "source_id": "source:guide",
+      "revision": "guide-r3",
+      "locator": "Product title heading",
+      "field": "identity.name",
+      "evidence_grade": "primary_documentation"
+    },
+    {
+      "id": "guide-capability",
+      "source_id": "source:guide",
+      "revision": "guide-r3",
+      "locator": "Document summary section",
+      "field": "capability.document_summary",
+      "evidence_grade": "primary_documentation"
+    },
+    {
+      "id": "listing-name",
+      "source_id": "source:listing",
+      "revision": "listing-r2",
+      "locator": "Listing title heading",
+      "field": "identity.name",
+      "evidence_grade": "vendor_claim"
+    },
+    {
+      "id": "listing-screenshot",
+      "source_id": "source:listing",
+      "revision": "listing-r2",
+      "locator": "First screenshot slot",
+      "field": "assets.screenshot",
+      "evidence_grade": "vendor_claim"
+    },
+    {
+      "id": "benchmark-result",
+      "source_id": "source:benchmark",
+      "revision": "benchmark-r4",
+      "locator": "Aggregate latency result cell",
+      "field": "benchmark.summary_latency",
+      "evidence_grade": "vendor_claim"
+    }
+  ],
+  "decisions": [
+    {
+      "id": "rights:guide-name-manual-retrieval",
+      "material_id": "guide-name",
+      "use": "manual_retrieval",
+      "decision": "allowed",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 1.1 permits a researcher to retrieve the guide's title heading manually for the scoped assessment.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "guide-r3",
+        "decision_url": "https://review.example.invalid/assessment/guide-name-manual-retrieval"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [
+          "Record Example Guide and https://guide.example.invalid/manual/guide-r3 in the access note."
+        ],
+        "notice": [
+          "Mark the access note as a manual check of publisher-authored documentation."
+        ],
+        "retention": [
+          "Retain the access note and heading locator without keeping a copy of the guide page."
+        ],
+        "withdrawal": [
+          "Pause further retrieval of the affected heading and record the change in the access note."
+        ]
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:guide-name-internal-research",
+      "material_id": "guide-name",
+      "use": "internal_research",
+      "decision": "allowed",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 1.2 permits use of the guide's heading as an internal working label during the assessment.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "guide-r3",
+        "decision_url": "https://review.example.invalid/assessment/guide-name-internal-research"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [
+          "Keep the Example Guide credit and guide revision with the working label."
+        ],
+        "notice": [
+          "Mark the working label for internal assessment only."
+        ],
+        "retention": [
+          "Delete working copies when the assessment ends and keep the decision record."
+        ],
+        "withdrawal": [
+          "Remove the heading from the affected internal workpapers and retain a sanitized decision note."
+        ]
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:guide-name-display",
+      "material_id": "guide-name",
+      "use": "display",
+      "decision": "allowed",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 2.1 permits displaying the normalized name from the guide heading beside its source credit.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "guide-r3",
+        "decision_url": "https://review.example.invalid/assessment/guide-name-display"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [
+          "Credit Example Guide and link to https://guide.example.invalid/manual/guide-r3 beside the displayed name."
+        ],
+        "notice": [
+          "Label the displayed name as publisher-authored guide material."
+        ],
+        "retention": [
+          "Keep the rights decision record with the attributed field while the name is displayed."
+        ],
+        "withdrawal": [
+          "Remove the affected guide-derived name from the display and retain a sanitized decision note."
+        ]
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:guide-name-cache",
+      "material_id": "guide-name",
+      "use": "cache",
+      "decision": "allowed",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 2.2 permits temporary caching of this guide-derived name through 2026-10-24.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "guide-r3",
+        "decision_url": "https://review.example.invalid/assessment/guide-name-cache"
+      },
+      "expires_on": "2026-10-24",
+      "obligations": {
+        "attribution": [
+          "Store the Example Guide credit and guide revision with the cached name."
+        ],
+        "notice": [
+          "Mark the cached name with its cache-only use and expiry date."
+        ],
+        "retention": [
+          "Delete the cache entry within 24 hours of caching and by the end of 2026-10-24 UTC."
+        ],
+        "withdrawal": [
+          "Invalidate and purge the affected cached name on withdrawal and retain a sanitized purge record."
+        ]
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:guide-name-export",
+      "material_id": "guide-name",
+      "use": "export",
+      "decision": "unknown",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 2.3 describes browser display and leaves downloadable files unaddressed.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_on": null,
+        "reviewed_revision": null,
+        "decision_url": null
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": [
+        {
+          "issue": 60,
+          "question": "Does the applicable grant cover including this guide-derived name in a downloadable file?",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "rights:guide-name-api",
+      "material_id": "guide-name",
+      "use": "api",
+      "decision": "denied",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 2.4 expressly prohibits serving the guide-derived name through an API.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "guide-r3",
+        "decision_url": "https://review.example.invalid/assessment/guide-name-api"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:guide-name-public-repository",
+      "material_id": "guide-name",
+      "use": "public_repository",
+      "decision": "unknown",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 2.5 addresses a private research workspace and leaves publication to a public repository unaddressed.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_on": null,
+        "reviewed_revision": null,
+        "decision_url": null
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": [
+        {
+          "issue": 60,
+          "question": "Does the applicable grant cover publishing this guide-derived name in a public repository?",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "rights:guide-capability-display",
+      "material_id": "guide-capability",
+      "use": "display",
+      "decision": "unknown",
+      "basis": {
+        "document_url": "https://guide.example.invalid/terms/guide-terms-r2",
+        "revision": "guide-terms-r2",
+        "clause": "Section 3.1 describes the release-specific source text. Permission to display a field derived from it remains open.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_on": null,
+        "reviewed_revision": null,
+        "decision_url": null
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": [
+        {
+          "issue": 41,
+          "question": "What evidence is required before the release-pinned document summary can support a current-state claim?",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "rights:listing-name-display",
+      "material_id": "listing-name",
+      "use": "display",
+      "decision": "unclear",
+      "basis": {
+        "document_url": "https://market.example.invalid/terms/listing-terms-r1",
+        "revision": "listing-terms-r1",
+        "clause": "Section 1.1 mentions displaying a listing title and leaves unclear whether it covers an independent directory.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_on": null,
+        "reviewed_revision": null,
+        "decision_url": null
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": [
+        {
+          "issue": 60,
+          "question": "Does the listing title display provision apply outside the original storefront?",
+          "status": "pending"
+        }
+      ]
+    },
+    {
+      "id": "rights:listing-name-export",
+      "material_id": "listing-name",
+      "use": "export",
+      "decision": "denied",
+      "basis": {
+        "document_url": "https://market.example.invalid/terms/listing-terms-r1",
+        "revision": "listing-terms-r1",
+        "clause": "Section 1.2 prohibits including the listing title in an exported directory file.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "listing-r2",
+        "decision_url": "https://review.example.invalid/assessment/listing-name-export"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:listing-screenshot-display",
+      "material_id": "listing-screenshot",
+      "use": "display",
+      "decision": "denied",
+      "basis": {
+        "document_url": "https://market.example.invalid/terms/listing-terms-r1",
+        "revision": "listing-terms-r1",
+        "clause": "Section 2.1 prohibits displaying the listed screenshot on another site.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "listing-r2",
+        "decision_url": "https://review.example.invalid/assessment/listing-screenshot-display"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:listing-screenshot-redistribution",
+      "material_id": "listing-screenshot",
+      "use": "redistribution",
+      "decision": "denied",
+      "basis": {
+        "document_url": "https://market.example.invalid/terms/listing-terms-r1",
+        "revision": "listing-terms-r1",
+        "clause": "Section 2.2 prohibits redistribution of the screenshot asset.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "listing-r2",
+        "decision_url": "https://review.example.invalid/assessment/listing-screenshot-redistribution"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:benchmark-result-internal-research",
+      "material_id": "benchmark-result",
+      "use": "internal_research",
+      "decision": "allowed",
+      "basis": {
+        "document_url": "https://benchmark.example.invalid/terms/benchmark-terms-r3",
+        "revision": "benchmark-terms-r3",
+        "clause": "Section 1.1 permits limited internal assessment of the scoped aggregate result.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-rights-reviewer",
+        "reviewed_on": "2026-10-22",
+        "reviewed_revision": "benchmark-r4",
+        "decision_url": "https://review.example.invalid/assessment/benchmark-result-internal-research"
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [
+          "Record Example Benchmark, report revision and aggregate result locator in the internal workpaper."
+        ],
+        "notice": [
+          "Label the result as supplier-reported and keep the applicable release and run conditions with it."
+        ],
+        "retention": [
+          "Remove the working result at the end of the assessment and keep the decision record."
+        ],
+        "withdrawal": [
+          "Remove the affected result from the assessment workpaper and record the withdrawal in its audit note."
+        ]
+      },
+      "pending_routes": []
+    },
+    {
+      "id": "rights:benchmark-result-commercial",
+      "material_id": "benchmark-result",
+      "use": "commercial",
+      "decision": "unknown",
+      "basis": {
+        "document_url": "https://benchmark.example.invalid/terms/benchmark-terms-r3",
+        "revision": "benchmark-terms-r3",
+        "clause": "Section 2.1 limits the example permission to internal assessment and leaves commercial reuse for separate consideration.",
+        "checked_on": "2026-10-21"
+      },
+      "review": {
+        "status": "pending",
+        "reviewer": null,
+        "reviewed_on": null,
+        "reviewed_revision": null,
+        "decision_url": null
+      },
+      "expires_on": null,
+      "obligations": {
+        "attribution": [],
+        "notice": [],
+        "retention": [],
+        "withdrawal": []
+      },
+      "pending_routes": [
+        {
+          "issue": 41,
+          "question": "What freshness and reproducibility evidence is required to cite the result for this exact product scope?",
+          "status": "pending"
+        },
+        {
+          "issue": 60,
+          "question": "Is commercial reuse of this exact aggregate result permitted, and which conditions apply?",
+          "status": "pending"
+        }
+      ]
+    }
+  ]
+}
