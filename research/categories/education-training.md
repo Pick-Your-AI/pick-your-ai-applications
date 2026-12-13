@@ -1,6 +1,6 @@
 # APP-C32 — Education, tutoring and training
 
-Partial category research for [issue #47](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/47).
+Partial category research for [issue #47](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/47). The [APP-C32 plan](../../planning/issue-bodies/APP-C32.md) defines the comparison fields and six territories.
 
 ## User decision
 
@@ -34,7 +34,7 @@ A software product or identifiable module needs a documented AI-assisted end-use
 | --- | --- |
 | Learner/educator workflow and age scope | Brisk documents educators generating and sharing AI-assisted Boost activities. Its November notice describes consent or authorization conditions where under-13 access is offered. MagicSchool’s March policy describes school or educator provision for children through school-approved single sign-on or a school-shared room code. The notice covers U.S. users under 13 and extends protections to some users under 18 as required by law or contract. Ages actually served by an offering, local permissions and independent evidence of age suitability are Unknown. [B1], [B5], [M3]. |
 | Curriculum and language coverage | Brisk’s activity editor documents grade, language and standards controls. Supported lists, localized curriculum mappings and output quality are Unknown for this sample. [B1]. |
-| Assessment and feedback limitations | Brisk describes an activity dashboard where teachers can inspect learner progress and adjust it. MagicSchool’s December announcement describes quiz results and room activity in Student Profiles. For work to appear there, an Enterprise district admin enables both rostering and rostering visibility, and the student signs in with single sign-on. School-shared room code access is a separate path in the student policy. Grading validity, moderation accuracy and display of work created before setup are Unknown. [B4], [M2], [M3]. |
+| Assessment and feedback limitations | Brisk describes an educator dashboard for monitoring learner progress and managing Boost activities. MagicSchool’s December announcement describes quiz results and room activity in Student Profiles. For work to appear there, an Enterprise district admin enables both rostering and rostering visibility, and the student signs in with single sign-on. School-shared room code access is a separate path in the student policy. Grading validity, moderation accuracy and display of work created before setup are Unknown. [B4], [M2], [M3]. |
 | Student-data and institutional controls | Brisk documents that a district can enforce available Boost activity types across its schools. Turning off a type removes it from future selection and leaves existing activities unaffected by that setting. Brisk describes separate controls for educators to pause an activity and for district admins to schedule Boost availability with School Hours. MagicSchool’s October release says a district daily pause window for Student Rooms also pauses sessions already underway. [B2], [B4], [B6], [M1]. |
 | Accessibility and efficacy evidence | MagicSchool describes keyboard and screen-reader improvements in its document editor. Learner-facing accessibility, conformance by workflow and measured learning outcomes for either family are Unknown. [M1]. |
 
@@ -46,7 +46,9 @@ Brisk’s October help article ties the student extension to a school or distric
 
 ## Evidence and handoff
 
-All sources were read on 2026-12-12. Publisher help and versioned policy wording are `primary_documentation` for the stated instructions and conditions. Release-note capability statements are `vendor_claim`. The workflow state for these described behaviors is **Documented**. Product behavior, legal compliance, accessibility and efficacy have no independent verification in this pass.
+The original survey recorded source access on 2026-12-12 UTC. The dates below identify the publisher updates, policy editions and release entries used in that survey. Locate Brisk School Hours by its topic and 2026-01-09 date in the paginated release feed. [B6].
+
+Publisher help and policy wording are `primary_documentation` for published instructions and stated terms. Statements about deployed product behavior, including release-note capabilities and described data handling, are `vendor_claim`. The workflow state for these described behaviors is **Documented**. Independent product verification, compliance assessment, accessibility testing and efficacy measurement remain outside the available evidence for this pass.
 
 | ID | Primary source and visible document date | Scope |
 | --- | --- | --- |
