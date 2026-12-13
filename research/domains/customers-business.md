@@ -21,10 +21,11 @@ locale only. The findings are publisher-documented and unexercised. [Application
 - **Sales and revenue operations.** HubSpot's prospecting agent configuration
   lists Sales Hub Starter, Professional and Enterprise among eligible
   subscriptions. It ties configuration to an authorized admin and generation
-  of personalized outreach to HubSpot Credits. Email review and automatic
-  sending are separate settings. The guide documents a preferred-contact-language
-  setting with a fallback, while exact language and country entitlements remain
-  Unknown. This guide was updated 2026-11-16. [HubSpot configuration guide][hubspot-sales]
+  of personalized outreach to HubSpot Credits. The play's email-review setting
+  selects either approval of each message or sending without review. The guide
+  documents a preferred-contact-language setting with a fallback. Exact language
+  and country entitlements remain Unknown. The guide was updated 2026-11-16.
+  [HubSpot configuration guide][hubspot-sales]
 - **Marketing and growth.** HubSpot documents saving an editable blog draft
   with Breeze Assistant on Marketing Hub or Content Hub Professional or
   Enterprise after the required AI settings are enabled. The guide was updated
@@ -49,13 +50,13 @@ locale only. The findings are publisher-documented and unexercised. [Application
   Desktop admin and mobile paths are documented separately. Staff-role,
   market and language conditions for specific catalog actions remain Unknown.
   The guides had no visible edit date. [Shopify Sidekick overview][shopify-overview], [Shopify setup guide][shopify-setup]
-- **Project, product and portfolio management.** Asana describes AI Studio
-  as a configured rules workflow in the Asana product and lists Starter,
-  Advanced, Enterprise and Enterprise+ customers. A rule can compose a task
-  comment when the action is configured, with access scoped to referenced
-  work objects and the rule's data settings. Exact workspace allowances,
-  approval authority, locale support and portfolio planning quality remain
-  Unknown. The help page had no visible edit date. [Asana Smart workflows guide][asana]
+- **Project, product and portfolio management.** Asana documents AI Studio as
+  a configurable rules add-on available to Starter, Advanced, Enterprise and
+  Enterprise+ customers. A rule can compose a task comment when the action is
+  configured, with access scoped to referenced work objects and the rule's data
+  settings. Exact workspace allowances, approval authority, locale support and
+  portfolio planning quality remain Unknown. The help page had no visible edit
+  date. [Asana Smart workflows guide][asana]
 
 ## Category decisions still to make
 
