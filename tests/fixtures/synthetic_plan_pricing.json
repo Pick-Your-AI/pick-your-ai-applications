@@ -1,0 +1,186 @@
+{
+  "synthetic": true,
+  "description": "Fictional plan observations and calculation cases. XTS is the test currency. Dates scope the invented scenarios.",
+  "application_id": "app:synthetic-pricing-notebook",
+  "reference_url": "https://pricing.example.invalid/notebook",
+  "cases": [
+    {
+      "id": "workspace-monthly",
+      "scope": {
+        "release": "synthetic-1.0",
+        "platform": "web",
+        "region": "US",
+        "scenario_on": "2026-01-01"
+      },
+      "price_observation": {
+        "offering_id": "offering:synthetic-notebook-workspace",
+        "plan_name": "Synthetic Notebook Workspace",
+        "amount_status": "known",
+        "amount": "20",
+        "currency": "XTS",
+        "regions": ["US"],
+        "billing_period": "month",
+        "meter": "named seat",
+        "commitment": "monthly workspace subscription",
+        "tax_treatment": "unknown",
+        "minimum_seats": 3,
+        "included_allowance": "500 requests per workspace per month",
+        "overage_terms": "0.02 XTS per additional workspace request in the same billing month",
+        "promotion_conditions": null,
+        "effective_on": "2026-01-01"
+      },
+      "assumptions": {
+        "payer": "workspace customer",
+        "biller": "application vendor",
+        "requested_seats": 3,
+        "billing_periods": 12,
+        "requests_per_period": 1000,
+        "included_workspace_requests_per_period": 500,
+        "overage_rate_per_request": "0.02"
+      },
+      "expected": {
+        "billable_seats": 3,
+        "base": "720",
+        "vendor_overage": "120",
+        "priced_subtotal": "840",
+        "unknown_costs": ["tax", "external_model_usage", "vendor_add_ons", "hosting"],
+        "renewal_price": null,
+        "cancellation": null,
+        "refund": null,
+        "full_total": null
+      }
+    },
+    {
+      "id": "annual-minimum",
+      "scope": {
+        "release": "synthetic-1.0",
+        "platform": "web",
+        "region": "US",
+        "scenario_on": "2026-01-01"
+      },
+      "price_observation": {
+        "offering_id": "offering:synthetic-notebook-annual",
+        "plan_name": "Synthetic Notebook Annual",
+        "amount_status": "known",
+        "amount": "216",
+        "currency": "XTS",
+        "regions": ["US"],
+        "billing_period": "year",
+        "meter": "named seat",
+        "commitment": "annual workspace subscription",
+        "tax_treatment": "unknown",
+        "minimum_seats": 5,
+        "included_allowance": null,
+        "overage_terms": null,
+        "promotion_conditions": null,
+        "effective_on": "2026-01-01"
+      },
+      "assumptions": {
+        "payer": "workspace customer",
+        "biller": "application vendor",
+        "requested_seats": 2,
+        "billing_periods": 1,
+        "months_in_term": 12,
+        "monthly_seat_equivalent": "18"
+      },
+      "expected": {
+        "billable_seats": 5,
+        "base": "1080",
+        "priced_subtotal": "1080",
+        "unknown_costs": ["tax", "vendor_usage", "external_model_usage"],
+        "renewal_price": null,
+        "cancellation": null,
+        "refund": null,
+        "full_total": null
+      }
+    },
+    {
+      "id": "trial-with-external-meter",
+      "scope": {
+        "release": "synthetic-1.0",
+        "platform": "web",
+        "region": "US",
+        "scenario_on": "2026-01-01"
+      },
+      "price_observation": {
+        "offering_id": "offering:synthetic-notebook-trial",
+        "plan_name": "Synthetic Notebook Trial",
+        "amount_status": "known",
+        "amount": "0",
+        "currency": "XTS",
+        "regions": ["US"],
+        "billing_period": "one_time",
+        "meter": "14-day app trial",
+        "commitment": "one trial per eligible new account",
+        "tax_treatment": "unknown",
+        "minimum_seats": null,
+        "included_allowance": "100 app credits during the trial",
+        "overage_terms": null,
+        "promotion_conditions": "new accounts during the first 14 days after trial activation",
+        "effective_on": "2026-01-01"
+      },
+      "assumptions": {
+        "app_trial": {
+          "payer": "trial customer",
+          "biller": "application vendor",
+          "included_credits": 100
+        },
+        "external_provider": {
+          "payer": "customer's separate provider account",
+          "biller": "external model provider",
+          "meter": "provider tokens in eligible web chat",
+          "rate": null
+        }
+      },
+      "expected": {
+        "app_trial_charge": "0",
+        "trial_to_paid": null,
+        "renewal_price": null,
+        "cancellation": null,
+        "refund": null,
+        "unused_credit_treatment": null,
+        "credit_to_request_conversion": null,
+        "external_provider_cost": null,
+        "full_total": null
+      }
+    },
+    {
+      "id": "enterprise-quote",
+      "scope": {
+        "release": "synthetic-1.0",
+        "platform": "web",
+        "region": "DE",
+        "scenario_on": "2026-01-01"
+      },
+      "price_observation": {
+        "offering_id": "offering:synthetic-notebook-enterprise",
+        "plan_name": "Synthetic Notebook Enterprise",
+        "amount_status": "contact_sales",
+        "amount": null,
+        "currency": null,
+        "regions": ["DE"],
+        "billing_period": null,
+        "meter": null,
+        "commitment": null,
+        "tax_treatment": "unknown",
+        "minimum_seats": null,
+        "included_allowance": null,
+        "overage_terms": null,
+        "promotion_conditions": null,
+        "effective_on": "2026-01-01"
+      },
+      "assumptions": {
+        "payer": "enterprise customer",
+        "biller": "application vendor",
+        "quote_received": false
+      },
+      "expected": {
+        "priced_subtotal": null,
+        "renewal_price": null,
+        "cancellation": null,
+        "refund": null,
+        "full_total": null
+      }
+    }
+  ]
+}
