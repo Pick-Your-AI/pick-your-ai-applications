@@ -1,5 +1,7 @@
 # Review and conflict policy
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/applications-review-policy)
+
 Version 1.1 · Adoption: effective when this revision is independently reviewed and merged · Refs #66 (tasks #92, #93) · Organization rules: [.github CONTRIBUTING](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md)
 
 This adoption covers the local review workflow and role definition only. It does not adopt product claims, grant source-use rights, accept external handoffs, or change GitHub rulesets. The required non-author approval and latest-push review still gate this policy change itself.
