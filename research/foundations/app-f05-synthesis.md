@@ -2,7 +2,7 @@
 
 Use this checklist to decide whether application evidence supports a workflow
 observation, a comparison for a stated user decision, or a suitability claim.
-This is the partial decision record for [issue #14](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/14).
+This checklist is a partial decision record for [issue #14](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/14).
 Follow the [application contract](../../docs/APPLICATION_CONTRACT.md),
 [research workflow](../../docs/RESEARCH_WORKFLOW.md), and
 [review policy](../../docs/REVIEW_POLICY.md) when recording a result.
@@ -13,9 +13,10 @@ Follow the [application contract](../../docs/APPLICATION_CONTRACT.md),
   Pin each claim to the exact app, product release or channel, plan and account
   entitlement, platform and version, region, locale, and observation date. Record
   relevant settings, dependencies and rollouts. Keep unknown conditions visible.
-- [ ] Record a dated primary source with its publisher and claim locator. Keep
-  primary documentation, vendor capability or performance claims, independent
-  measurements, and estimates distinct. Document assumptions for estimates.
+- [ ] Record each primary source's publisher, claim locator, and actual access
+  date and outcome. Keep primary documentation, vendor capability or
+  performance claims, independent measurements, and estimates distinct.
+  Document assumptions for estimates.
 - [ ] Apply the [feature-matrix states](../../docs/RESEARCH_METHOD.md#feature-matrix-states).
   Use **Exercised** for the conditions and result an actual run observed,
   **Documented** for an applicable statement checked in the vendor's own
@@ -27,10 +28,11 @@ Follow the [application contract](../../docs/APPLICATION_CONTRACT.md),
 ## Reproducible workflow evaluation
 
 - [ ] Before a run, pin the protocol, input or fixture revisions, setup, steps,
-  output and success criteria, measures and units, and the planned repetitions.
-  Include ordinary success, failure and recovery cases. Use approved access and
-  benign, reproducible inputs. Record any variable service or model behavior
-  that affects reproduction, and capture artifacts permitted for the intended use.
+  expected outputs, success criteria, measures and units, and planned
+  repetitions. Document known limitations and include ordinary success, failure
+  and recovery cases. Use approved access and benign, reproducible inputs.
+  Record any variable service or model behavior that affects reproduction, and
+  capture artifacts permitted for the intended use.
 - [ ] Record run IDs, observation times, actual conditions and deviations,
   outputs, failures, trial counts, variability, and sanitized artifact locators.
   Link each conclusion to the relevant run. For independent verification, record
@@ -55,49 +57,62 @@ Follow the [application contract](../../docs/APPLICATION_CONTRACT.md),
   missing, leave the affected option unranked for that decision. Show only
   evidence-matched dimensions with eligible source use in a narrower comparison.
 - [ ] Scope any ordering to the user decision, matched evidence and stated
-  preferences. Exclude marketing completeness from quality and security scores.
-  Preserve evidence class, date, source and caveats beside each displayed claim
-  and in any derivative or recommendation.
+  preferences. Keep sponsorship and affiliate arrangements out of inclusion,
+  field values, weights and ordering. Exclude marketing completeness from
+  quality and security scores. Preserve evidence class, date, source and
+  caveats beside each displayed claim and in any derivative or recommendation.
 
 ## Accessibility, language and platform
 
 - [ ] Separate advertised accessibility or language support from observed use.
   Specify the app surface, task, OS/browser/device, input mode and assistive
   technology version. Record which checks were manual, automated, or observed
-  with participants, along with the sample, conditions and barriers observed.
-- [ ] Record UI locale, input and output languages, and the language(s) of any
-  accessibility features separately. Account for relevant plan, regional and
-  low-connectivity or offline limits. Keep untested combinations Unknown and
-  scope each finding to the exercised workflow and version.
+  with participants, along with the sample, conditions and observed barriers.
+  Include relevant keyboard, screen-reader, caption and cognitive-access checks
+  for the scoped workflow.
+- [ ] Record UI locale, accepted input languages, output languages and observed
+  quality, documentation language, and language support for accessibility
+  features separately. Account for relevant plan, regional and low-connectivity
+  or offline limits. Keep untested combinations Unknown and scope each finding
+  to the exercised workflow and version.
 
 ## Consequential-use suitability
 
 - [ ] Identify the proposed decision, jurisdiction, affected people and the
   app's role. Separate assistance, recommendations and actions with effects.
-  Identify input sensitivity, foreseeable errors, and the consequences of
-  relying on the result under those exact conditions.
+  Record the supplier's intended use and restrictions, scoped performance
+  evidence, input sensitivity, foreseeable errors and consequences of relying
+  on the result under those exact conditions.
 - [ ] For any claim about permission, standards, or controls, record dated,
   authoritative evidence and scoped review. Identify interpretations awaiting
   review separately. Record who checks the output, who authorizes an action,
   and what evidence supports oversight, correction or escalation. Keep
   suitability pending while required domain, privacy, safety or authorization
-  evidence is missing. Professional advice and regulatory authorization require
-  their own evidence and accountable decisions.
+  evidence is missing. Use directory entries to describe scoped evidence and
+  limitations. Reserve professional advice, regulatory authorization and suitability
+  decisions for the qualified, accountable parties.
 
 ## Review, use and receiving evidence
 
-- [ ] Record the exact reviewed revision, reviewer and scope. Record retrieval,
-  research, display, caching, export and redistribution permissions for each
-  affected source, field and intended use. Withhold fields whose permissions
-  are missing or restricted. Record source checking, independent verification,
-  research review, source-use eligibility and consumer delivery separately.
+- [ ] Record the date, exact revision, non-author reviewer, scope and decision
+  receipt. Record retrieval, research, display, caching, export and
+  redistribution permissions for each affected source, field and intended use.
+  Withhold fields whose permissions are missing or restricted. Record source
+  checking, independent verification, research review, source-use eligibility
+  and consumer delivery separately.
+- [ ] In public Git, use original summaries, permitted public citations and
+  sanitized artifact locators. Keep restricted material and private locators in
+  approved access-controlled evidence locations. [Source-use rules](../../THIRD_PARTY_RIGHTS.md)
 - [ ] When a proposed change affects a receiving owner, record the actual
-  decision and its link, reviewer and authority, producer and consumer
-  revisions, date, scope and retained conditions. [H08 and H18](../../planning/handoffs.json)
-  provide evaluation context as informational links. Consult the
+  decision and its link, reviewer and authority, producer revision and any
+  applicable consumer revision, date, scope and retained conditions. Consult the
   [handoff policy](../../docs/OWNERSHIP_HANDOFFS.md) and
   [parent closure criteria](../../docs/ADMISSION_POLICY.md#parent-closure-task-95)
   before closing the epic.
+
+This checklist guides evidence decisions within the Applications repository.
+[H08 and H18](../../planning/handoffs.json) provide evaluation context as
+informational links.
 
 ## Worked examples
 
@@ -112,21 +127,24 @@ These fictional, offline cases illustrate the checklist decisions.
 | A keyboard walkthrough covers one browser and locale. A screen reader and an offline mobile path were outside the protocol. | Retain the scoped keyboard result. Screen reader and offline mobile outcomes remain Unknown. |
 | An app can draft a schedule. The proposed use would automatically change a person's assignment, and authority and oversight have yet to be evidenced. | Keep the draft observation in scope. The proposed use's suitability is pending. |
 
-## Open acceptance for issue #14
+## Acceptance for issue #14
 
 At the 2026-12-12 readback of `main` (`9a1deaf3d2b14561979b129d72899b74f82024ed`),
 all four native work packages were open. The
 [earlier synthesis packet](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/70#issuecomment-6964026588)
 records review and offline structural results for a local candidate on a
-different base. Use the native work packages for scoped disposition.
+different base. Use the linked native work packages for current status, scoped
+decisions and accepted revisions.
 
-| Native work package | Evidence still pending |
+| Native work package | Evidence required for acceptance |
 | --- | --- |
 | [#80 — workflow evaluation](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/80) | Accepted protocol and evidence specification, plus actual scoped run artifacts for any exercised claim. |
 | [#81 — comparison and ranking](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/81) | Accepted eligibility and caveat methods, plus comparable evidence and applicable decisions for any proposed comparison. |
 | [#82 — accessibility, language and platform](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/82) | Accepted assessment method and actual scoped accessibility, language or platform evidence for any observed claim. |
 | [#83 — consequential use](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/83) | Accepted limits and presentation criteria, plus authoritative evidence and applicable decisions for any specific use. |
 
-Record accepted child revisions, independent reviews, and actual required
-receiving decisions before closing issue #14. The worked examples supply
-documentary evidence of how to apply this checklist.
+Synthesize accepted child outcomes, preserved evidence rules and limitations
+in this record. Link the exact child revisions, their review decisions and any
+reviewed scope dispositions. Record the required receiving decisions, obtain
+a non-author review of the exact parent revision, and merge the reviewed
+synthesis before closing issue #14.
