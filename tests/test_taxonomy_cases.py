@@ -99,8 +99,14 @@ class TaxonomyCaseTests(unittest.TestCase):
         self.add_classification_claim(record, "facets.audience", "educator")
         self.add_classification_claim(record, "facets.access_surface", "web")
         language = self.add_classification_claim(record, "facets.language_coverage", None)
-        language.update(value_status="unknown", source_status="unchecked", source_ids=[],
-                        checked_on=None, as_of=None)
+        language.update(
+            value_status="unknown",
+            source_status="unchecked",
+            source_ids=[],
+            checked_on=None,
+            as_of=None,
+            method_and_limitations="No source was checked for this synthetic language-coverage claim.",
+        )
         language["scope"]["locale"] = "fr-CA"
         language["review"].update(
             status="pending", reviewer=None, reviewed_on=None, decision_url=None,
