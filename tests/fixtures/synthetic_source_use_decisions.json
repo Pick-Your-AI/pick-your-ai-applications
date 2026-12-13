@@ -1,0 +1,167 @@
+{
+  "schema_version": "0.1.0",
+  "record_id": "app:synthetic-glassfern-notes",
+  "entity_type": "application_product",
+  "synthetic": true,
+  "identity": {
+    "product_id": "app:synthetic-glassfern-notes",
+    "name": "Glassfern Notes",
+    "canonical_url": "https://glassfern.example.invalid/",
+    "vendor_id": "vendor:synthetic-cinderline-workshop",
+    "vendor_name": "Cinderline Workshop (fictional)",
+    "family_id": null,
+    "aliases": [],
+    "lifecycle": "unknown"
+  },
+  "classification": {
+    "category_ids": [],
+    "facet_notes": [],
+    "classification_claim_ids": []
+  },
+  "entities": [],
+  "sources": [
+    {
+      "id": "source:guide-heading",
+      "url": "https://docs.glassfern.example.invalid/en-us/releases/1.2.0#glassfern-notes",
+      "title": "Glassfern Notes (release 1.2.0 guide heading)",
+      "publisher": "Cinderline Workshop (fictional)",
+      "authority": "primary",
+      "accessed_on": "2026-10-21",
+      "state": "active"
+    },
+    {
+      "id": "source:listing-title",
+      "url": "https://slateberry-store.example.invalid/us/en-us/apps/glassfern-notes",
+      "title": "Glassfern Notes",
+      "publisher": "Slateberry App Store (fictional)",
+      "authority": "primary",
+      "accessed_on": "2026-10-21",
+      "state": "active"
+    }
+  ],
+  "claims": [
+    {
+      "id": "claim:display-name",
+      "subject": {
+        "id": "app:synthetic-glassfern-notes",
+        "entity_type": "application_product"
+      },
+      "field": "identity.name",
+      "fact_type": "identity",
+      "value_status": "known",
+      "value": "Glassfern Notes",
+      "source_status": "checked",
+      "verification_status": "unverified",
+      "evidence_grade": "primary_documentation",
+      "source_ids": [
+        "source:guide-heading"
+      ],
+      "checked_on": "2026-10-21",
+      "temporal_scope": "version_pinned",
+      "version": "1.2.0",
+      "as_of": null,
+      "scope": {
+        "offering_id": null,
+        "region": "US",
+        "locale": "en-US",
+        "platform": "web",
+        "conditions": [
+          "Applies to the display name in the simulated English-language US guide for the web application at release 1.2.0."
+        ]
+      },
+      "evidence_state": "active",
+      "explicit_negative_evidence": false,
+      "researcher": "synthetic-mira-reed",
+      "review": {
+        "status": "approved",
+        "reviewer": "synthetic-niko-wren",
+        "reviewed_on": "2026-10-22",
+        "decision_url": "https://review.example.invalid/claims/glassfern-display-name"
+      },
+      "verification": null,
+      "method_and_limitations": "The simulated check compares the display name with the pinned guide heading. The app-store title is recorded separately and supplies no evidence for this claim."
+    }
+  ],
+  "rights_decisions": [
+    {
+      "id": "rights:guide-display",
+      "source_id": "source:guide-heading",
+      "fields": [
+        "identity.name"
+      ],
+      "uses": [
+        "display"
+      ],
+      "decision": "allowed",
+      "reviewer": "synthetic-tess-finch",
+      "decided_on": "2026-10-22",
+      "expires_on": "2026-10-22",
+      "decision_url": "https://review.example.invalid/rights/glassfern-guide-display",
+      "conditions": [
+        "Simulated display permission through 2026-10-22 inclusive. Credit Cinderline Workshop next to the display name and link to the pinned release guide heading.",
+        "Remove the field from display if this decision is withdrawn or expires, or if the cited heading is withdrawn."
+      ]
+    },
+    {
+      "id": "rights:guide-export",
+      "source_id": "source:guide-heading",
+      "fields": [
+        "identity.name"
+      ],
+      "uses": [
+        "export"
+      ],
+      "decision": "unknown",
+      "reviewer": null,
+      "decided_on": "2026-10-22",
+      "expires_on": null,
+      "decision_url": null,
+      "conditions": [
+        "The simulated guide decision covers display. Export remains withheld pending a separate export decision."
+      ]
+    },
+    {
+      "id": "rights:listing-display",
+      "source_id": "source:listing-title",
+      "fields": [
+        "identity.name"
+      ],
+      "uses": [
+        "display"
+      ],
+      "decision": "unknown",
+      "reviewer": null,
+      "decided_on": "2026-10-22",
+      "expires_on": null,
+      "decision_url": null,
+      "conditions": [
+        "The simulated public listing has no recorded permission to display its title elsewhere. Withhold listing-derived display pending a source-specific decision."
+      ]
+    }
+  ],
+  "relationships": [],
+  "publication": {
+    "state": "eligible",
+    "fields": [
+      {
+        "claim_id": "claim:display-name",
+        "uses": [
+          "display"
+        ],
+        "rights_decision_ids": [
+          "rights:guide-display"
+        ],
+        "display_verification_status": "unverified",
+        "display_evidence_grade": "primary_documentation"
+      }
+    ],
+    "release_url": null,
+    "consumer_acceptance_url": null
+  },
+  "known_unknowns": [
+    "Guide export and listing-derived display permission remain unknown in the simulation."
+  ],
+  "research_notes": [
+    "Product, publisher, store, people, sources, permissions, receipts, checks and dates are simulated for this fixture."
+  ]
+}
