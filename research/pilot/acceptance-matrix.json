@@ -118,7 +118,7 @@
       ],
       "accountable_role": "source_use_reviewer",
       "actual_owner": null,
-      "missing": "Real independently reviewed source/material/literal-field/use permissions, obligations, safe public metadata and applicable receiving decisions.",
+      "missing": "Independently reviewed permission for each source/material/literal-field/intended-use tuple, including public provenance and review metadata, with applicable obligations, expiry and withdrawal conditions recorded.",
       "actual_evidence": []
     },
     {
