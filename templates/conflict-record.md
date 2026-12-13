@@ -37,7 +37,7 @@ Map one row for **each actual claim/field/source**; one source may appear in mul
 | Source as-of/effective window vs actual check dates | | | unknown | |
 | Source authority, genre, permission and access | | | unknown | |
 
-If the scopes do not match, state that both claims may be true in different conditions. Do not declare a conflict from spelling, market snippets, unsourced prices or absent documentation.
+When evidence establishes different applicable plans, regions, versions or effective windows, keep both positions within their documented scopes. If a relevant scope condition is missing or unconfirmed, leave the comparison unresolved and record the specific evidence needed to establish applicability. Do not declare a conflict from spelling, market snippets, unsourced prices or absent documentation.
 
 ## Proposed disposition and rationale
 
