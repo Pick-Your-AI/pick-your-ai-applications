@@ -1,0 +1,61 @@
+{
+  "schema_version": "1.0.0",
+  "checks": {
+    "coverage": [
+      {
+        "action": "Declare the source sets, languages, regions, deployment forms, inclusion and exclusion rules, and cutoff. Publish a percentage only for an enumerated survey frame with matching member IDs. Keep the size of the overall population Unknown.",
+        "sources": ["docs/COVERAGE.md", "coverage/README.md"]
+      },
+      {
+        "action": "Reconcile candidate sighting IDs, distinct products, product-qualified offerings, primary-sourced, reviewed, independently measured, eligible and published products with actual records and receipts. Use the union of IDs across categories and exclude synthetic fixtures.",
+        "sources": ["docs/COVERAGE.md", "coverage/README.md"]
+      },
+      {
+        "action": "Report the ledger snapshot date, actual source checks, unexamined populations, evidence depth and next action. Distinguish a zero count in the corpus from an Unknown market population.",
+        "sources": ["docs/COVERAGE.md", "coverage/README.md"]
+      }
+    ],
+    "discovery": [
+      {
+        "action": "Plan a bounded search and stopping or expansion rule. Select relevant vendor, app store, open source, enterprise, specialist and local-language frames, including non-generative workflows. Log actual queries, access dates, outcomes and visible bounds.",
+        "sources": ["docs/DISCOVERY_PLAYBOOK.md", "templates/discovery-log.md"]
+      },
+      {
+        "action": "Retain each lead and its disposition. For product claims, capture the dated primary source and exact product, release or channel, plan, platform, region and other applicable scope. Record vendor statements, independent measurements and estimates separately. Keep failed checks and unclear conditions unresolved.",
+        "sources": ["docs/DISCOVERY_PLAYBOOK.md", "docs/RESEARCH_WORKFLOW.md"]
+      },
+      {
+        "action": "Check stable IDs, operator, offering, distribution and release history before reconciling aliases, rebrands, modules or suspected duplicates. Keep ambiguous matches as unresolved leads and retain the independently reviewed identity decision at its exact revision.",
+        "sources": ["docs/DISCOVERY_PLAYBOOK.md", "research/foundations/application-identity.md"]
+      }
+    ],
+    "maintenance": [
+      {
+        "action": "Keep version-pinned release facts and dated current-state claims distinct. Record actual last-check and effective dates as applicable. Prioritize rechecks by claim risk and change signals such as source, plan, availability, acquisition, shutdown and rights changes.",
+        "sources": ["docs/ORGANIZATION_ALIGNMENT.md", "docs/RESEARCH_WORKFLOW.md", "planning/issue-bodies/APP-F04.03.md"]
+      },
+      {
+        "action": "Triage a correction against the exact claim and evidence. Keep its value and provenance while reviewing the report. Pause affected publication for a plausible correction, and retain the reason, recheck and reviewer decision at the reviewed revision.",
+        "sources": ["docs/REVIEW_POLICY.md", "docs/ADMISSION_POLICY.md"]
+      },
+      {
+        "action": "Retain historical claims, aliases and retired identities. Record the exact scopes withdrawn or superseded and affected uses or projections. Record consumer correction or withdrawal only when the version and receiving receipt identify the actual outcome.",
+        "sources": ["docs/ADMISSION_POLICY.md", "docs/OWNERSHIP_HANDOFFS.md"]
+      }
+    ],
+    "intake": [
+      {
+        "action": "Distinguish candidate nominations, vendor corrections, evidence contributions and disputes. Capture affected IDs, proposed changes, dated public evidence, explicit unknowns and possible downstream impact. Keep private attachments out of public issues.",
+        "sources": ["planning/issue-bodies/APP-F04.04.md", ".github/ISSUE_TEMPLATE/correction.yml"]
+      },
+      {
+        "action": "Record the rationale for duplicate, spam or disputed submissions. Link the canonical item for a duplicate, preserve opposing evidence and disclose material affiliations. Route affected evidence to an unaffiliated reviewer.",
+        "sources": ["planning/issue-bodies/APP-F04.04.md", "docs/REVIEW_POLICY.md"]
+      },
+      {
+        "action": "Retain the vendor evidence grade for vendor statements. Record independent review and any independent verification separately, and require a scoped source-use decision before including fields in an eligible projection.",
+        "sources": ["docs/REVIEW_POLICY.md", "docs/RESEARCH_WORKFLOW.md", "docs/ADMISSION_POLICY.md"]
+      }
+    ]
+  }
+}
