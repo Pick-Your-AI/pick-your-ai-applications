@@ -79,6 +79,20 @@ Localization separates UI, input, output and documentation languages. Test the s
 
 Security and privacy cases require treating source strings as data, safely handling public URLs, and avoiding personal data, token-bearing URLs or private evidence in rendered pages, logs and correction submissions. This is a consumer requirement, not proof that sanitization or access controls have been implemented. No live accounts, network service mutation, credentialed product API, paid service or third-party message is authorized by this specification.
 
+### Synthetic acceptance examples for #133
+
+The `synthetic_examples` in the case file use the [local export fixture](../tests/fixtures/application_export/valid.json)
+for stable IDs, names and evidence metadata. Retirement, withdrawal and focus
+changes are hypothetical test setup. Each example lists steps and expected
+observations. The case status stays `not_run` until the website owner records
+observations at the accepted consumer revision.
+
+| Case | What to observe in the synthetic consumer test |
+| --- | --- |
+| `APP-WEB-013` · Rename and retirement | Open the same stable identity before and after a rename and count one application. Check active discovery and permitted history immediately before and on the synthetic retirement date. If the retirement is scoped to one offering, the otherwise eligible application stays active. |
+| `APP-WEB-012` · Withdrawal and replay | Withdraw the alias field, replay the older candidate and check every affected surface, including the index and cache where separately permitted by the test setup. The current name and stable identity stay available. |
+| `APP-WEB-015` · Evidence and focus | Check that the source class, checked date, review and verification status are visible as text and available to assistive technology. After a focused evidence row is removed, check that the next task step is reachable and that any announcement uses permitted text. |
+
 ## Receiving packet and decision
 
 Provide the actual reviewer with producer repository/commit, application/export/taxonomy versions, exact allowed fields and uses, evidence conditions, unresolved rights and withheld reasons, correction semantics, all proposed case IDs, and the consumer revision to be assessed. Link the applicable rights decisions rather than copy restricted source material into the packet.

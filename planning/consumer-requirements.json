@@ -186,6 +186,23 @@
         "withdrawals",
         "correction_receipts"
       ],
+      "synthetic_examples": [
+        {
+          "id": "withdrawn-alias-replay",
+          "synthetic": true,
+          "fixture": "tests/fixtures/application_export/valid.json",
+          "given": "Candidate export:synthetic/2 includes claim:aliases with value Synthetic Old Name. The test setup separately permits indexing and caching this alias in the older view. Hypothetical candidate export:synthetic/3 follows export:synthetic/2 and carries a rights_withdrawn tombstone for claim:aliases.",
+          "steps": [
+            "Load the older candidate and exercise search, detail, comparison and cache lookup with the alias.",
+            "Apply the newer candidate and repeat those checks. Replay the older candidate and check again, including stale navigation state and an alias-only query.",
+            "Repeat with an unresolved revision order or current rights decision."
+          ],
+          "expected": [
+            "The withdrawn alias is absent from affected current pages, index matches, snippets, suggestions, cache results and status announcements. An alias-only query contributes zero matches.",
+            "Older replay and unresolved ordering both keep the affected use withheld. The eligible current name and stable application ID remain available. Any retained history exposes only currently permitted content."
+          ]
+        }
+      ],
       "status": "not_run",
       "evidence_url": null,
       "tested_consumer_commit": null
@@ -198,6 +215,36 @@
       "input_concepts": [
         "lifecycle",
         "aliases"
+      ],
+      "synthetic_examples": [
+        {
+          "id": "renamed-application",
+          "synthetic": true,
+          "fixture": "tests/fixtures/application_export/valid.json",
+          "given": "A stable route opened app:synthetic-not-a-product before its rename. The fixture admits Synthetic Renamed Product and the alias Synthetic Old Name for the same product ID, with dated alias evidence and claim:old-name superseded.",
+          "steps": [
+            "Open the original stable route and inspect the product detail, history and distinct-product count.",
+            "Try alias navigation with two permitted matches, then with alias display permission removed."
+          ],
+          "expected": [
+            "The same route opens the same product ID with the current name. The rename adds zero products. Any permitted dated alias retains its provenance.",
+            "Ambiguous alias lookup offers permitted disambiguation or leaves the match unresolved. Withheld alias text stays absent from display and suggestions."
+          ]
+        },
+        {
+          "id": "scoped-retirement",
+          "synthetic": true,
+          "fixture": "tests/fixtures/application_export/valid.json",
+          "given": "The test setup retires app:synthetic-not-a-product effective 2026-10-23, leaves successor identity unknown and permits scoped history display. In a second run only offering:synthetic is retired and the application is otherwise eligible.",
+          "steps": [
+            "Inspect active browse results and the stable detail route on 2026-10-22 and again on 2026-10-23.",
+            "Repeat for the offering-only retirement."
+          ],
+          "expected": [
+            "The product remains active before the date. Starting on that date it leaves active results and counts, and the stable route shows permitted retired history under the original ID. Its successor remains unknown.",
+            "The offering-only retirement removes the affected offering from active availability on that date. The otherwise eligible product remains active."
+          ]
+        }
       ],
       "status": "not_run",
       "evidence_url": null,
@@ -226,6 +273,22 @@
         "labels",
         "navigation",
         "test_environment"
+      ],
+      "synthetic_examples": [
+        {
+          "id": "evidence-label-after-update",
+          "synthetic": true,
+          "fixture": "tests/fixtures/application_export/valid.json",
+          "given": "The fixture's claim:name is scoped to web. It records primary documentation checked on 2026-10-21, an approved review and an unverified verification status.",
+          "steps": [
+            "Use the keyboard to open evidence for Synthetic Renamed Product. Check its visible text without depending on color and inspect the evidence control with the selected assistive technology.",
+            "Refresh asynchronously with the same claim, then remove a focused alias evidence row using APP-WEB-012."
+          ],
+          "expected": [
+            "The claim's evidence control has a meaningful name. Primary documentation, Source checked 2026-10-21, Reviewed and Unverified are visible as text and programmatically available with their web scope before and after the refresh.",
+            "After the focused row disappears, focus lands on a meaningful evidence or correction control and the keyboard user can continue. Any update announcement uses permitted text, such as Evidence updated."
+          ]
+        }
       ],
       "status": "not_run",
       "evidence_url": null,
