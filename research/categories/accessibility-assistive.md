@@ -28,8 +28,10 @@ models are separate entities. Acrobat is the host application for PDF
 remediation. Its cloud and local taggers are processing paths within the
 desktop workflow. Acrobat Services APIs belong to a separate API workflow and
 would need their own evidence for entitlements and behavior. Manual editing and
-automated checking can accompany either workflow. AI involvement is documented
-for the Microsoft generator and Adobe's AI-powered tagging.
+automated checking can accompany either workflow. Microsoft documents its
+generator as AI-based. Adobe describes auto-tagging as AI-powered and identifies
+the local fallback as its existing tagging method. The implementation of that
+fallback is Unknown. [Cloud tagging help][adobe-tagging]
 [Microsoft feature FAQ][microsoft-faq] · [Adobe accessibility overview][adobe-overview]
 
 ## APP-C44.06 comparison
@@ -41,8 +43,8 @@ this survey are Unknown.
 
 | Comparison field | Microsoft 365 Word and PowerPoint | Adobe Acrobat desktop |
 | --- | --- | --- |
-| Access need and supported workflow | Drafts alternative text for static images. The publisher's Windows Insider posts describe the on-demand update for Microsoft 365 Version 2511, build 19426.20168 or later, and the automatic insertion-time update for Copilot+ PCs at Version 2512, build 19530.20006 or later. These are the conditions documented for the respective updates. The author can review and edit the suggestion or identify decorative content. [Feature FAQ][microsoft-faq] · [On-demand release][microsoft-on-demand] · [Copilot+ release][microsoft-local] | The accessibility tool can apply structural PDF tags, including for headings, lists, tables and reading order. Adobe describes a cloud setting and checks document suitability before using it. The help shows Windows and macOS preferences. The precise cloud-feature minimum build, track and entitlement are Unknown in these sources. [Accessibility overview][adobe-overview] · [Cloud tagging help][adobe-tagging] |
-| Assistive technology interoperability | Alternative text is intended for screen-reader users. Actual interoperability depends on how the saved or exported artifact represents the image and its description. No screen-reader, viewer or export combination was checked here. [Alt text guide][microsoft-alt] · [W3C PDF1][w3c-alt] | Tags provide structure that PDF assistive technology can use. Document order, keyboard focus and the availability of meaningful image alternatives still need to be checked on the delivered artifact. No Acrobat/viewer/assistive-technology combination was checked here. [Acrobat Pro checker help][adobe-checker] · [W3C PDF3][w3c-order] · [W3C PDF1][w3c-alt] |
+| Access need and supported workflow | Drafts alternative text for static images. The Microsoft 365 Insider Blog describes two Word and PowerPoint updates for Windows users with a Microsoft 365 subscription. The on-demand update starts at Version 2511, build 19426.20168. The insertion-time update on Copilot+ PCs starts at Version 2512, build 19530.20006. Current rollout channels are Unknown. The author can review and edit the suggestion or identify decorative content. [Feature FAQ][microsoft-faq] · [On-demand release][microsoft-on-demand] · [Copilot+ release][microsoft-local] | The accessibility tool can apply structural PDF tags, including for headings, lists, tables and reading order. Adobe describes a cloud setting and checks document suitability before using it. The help shows Windows and macOS preferences. The precise cloud-feature minimum build, track and entitlement are Unknown in these sources. [Accessibility overview][adobe-overview] · [Cloud tagging help][adobe-tagging] |
+| Assistive technology interoperability | Alternative text is intended for screen-reader users. Actual interoperability depends on how the saved or exported artifact represents the image and its description. W3C PDF1 applies when the delivered artifact is a tagged PDF. No screen-reader, viewer or export combination was checked here. [Alt text guide][microsoft-alt] · [W3C PDF1][w3c-alt] | Tags provide structure that PDF assistive technology can use. Document order, keyboard focus and the availability of meaningful image alternatives still need to be checked on the delivered artifact. No Acrobat/viewer/assistive-technology combination was checked here. [Acrobat Pro checker help][adobe-checker] · [W3C PDF3][w3c-order] · [W3C PDF1][w3c-alt] |
 | User testing and conformance evidence | Microsoft describes human and automated model evaluation and warns that individual suggestions may be incomplete or inaccurate. The publisher's account provides no conformance result for an authored document. [Feature FAQ][microsoft-faq] | Adobe's checker can flag cases for manual review. Its Pro guide specifically calls for manually verifying logical reading order. An auto-tagging success message and a checker's reported results are inputs to document review. Artifact-level WCAG and PDF/UA conformance remain Unknown. [Cloud tagging help][adobe-tagging] · [Acrobat Pro checker help][adobe-checker] · [W3C PDF3][w3c-order] |
 | Offline, latency and failure behavior | Microsoft describes local generation on eligible Copilot+ PCs and a requested generation path that sends the image to its cloud model on other devices. The local statement covers that generation path. First-time provisioning, failure behavior and latency were unmeasured. [Feature FAQ][microsoft-faq] | With cloud tagging enabled, Adobe documents local tagging for PDFs that Acrobat finds unsuitable for the cloud path. The help leaves network-outage behavior, fallback tag quality and latency Unknown. [Cloud tagging help][adobe-tagging] |
 | Privacy, language and affordability | Microsoft describes on-device processing for the Copilot+ path and says image content sent for requested generation is neither retained nor used for model training. The local generation path is currently documented as English only. The online language list is separate. The FAQ requires a Microsoft 365 subscription and says a separate Copilot license is unnecessary. Actual price, tenant eligibility and regional activation are Unknown. [Feature FAQ][microsoft-faq] | Adobe says the cloud tagging feature does not save the PDF in the cloud. Processing retention, training use, data residency and language coverage remain Unknown from that statement. Current plan prices, trial treatment and regional access are Unknown. [Cloud tagging help][adobe-tagging] |
@@ -55,12 +57,14 @@ describe ways to check the artifact. They supply no product-specific test result
 
 ## Evidence needed for artifact acceptance
 
-These are proposed checks for synthetic fixtures. Execution and results are pending.
+Use synthetic fixtures with fabricated content and reserved example domains for
+links. Record the expected text, reading sequence and keyboard focus sequence
+before running a workflow. Product execution and results are pending.
 
 | Case | Evidence to record |
 | --- | --- |
-| A chart where its conclusion matters to the surrounding document | Check that the alternative conveys the relevant meaning in context, then verify that assistive technology exposes the intended alternative in the exact exported artifact. Record authoring build, format, viewer and assistive technology. [W3C PDF1][w3c-alt] |
-| A two-column PDF with a table and a focusable link | Compare logical reading order and keyboard focus order with the intended sequence after tagging and correction. Record file revision, tagging path, any manual repairs and the tool or assistive technology used. [W3C PDF3][w3c-order] |
+| A tagged PDF export of a chart whose conclusion matters in context | Check the figure's `/Alt` text for the intended meaning and confirm that a screen reader exposes it in the exact export. Use a synthetic variant with missing or misleading alternative text to confirm the check catches the defect. Record artifact revision, authoring build, export format, viewer and assistive technology. [W3C PDF1][w3c-alt] |
+| A single-page, two-column tagged PDF with a table and a focusable link in each column | Compare logical reading order and keyboard focus order separately with their expected sequences after tagging and after correction. Include a synthetic variant with the two links in reversed tab order. Record artifact revision, tagging path, manual repairs, viewer and assistive technology. [W3C PDF3][w3c-order] |
 | A local generation path versus a cloud-dependent path | Record the actual build, language, prerequisites and connectivity for each path. Distinguish an explicit cloud-eligibility fallback from failure when the network is unavailable. [Microsoft feature FAQ][microsoft-faq] · [Adobe tagging help][adobe-tagging] |
 
 ## Earlier C44 evidence
@@ -84,9 +88,10 @@ This note contains original summaries and links. Permission to reuse individual
 source fields, copied materials and assets for display, caching, export or
 redistribution is unresolved. The vendor terms and WAI permissions are review
 inputs. Product and pricing intake still require reconciled candidate identities
-and category coverage, including the historical issue packet. Independent
-review of this note and any applicable source-use and receiving decisions are
-pending. There is no consumer projection in this research pass.
+and category coverage, including the historical issue packet. Record independent
+documentary review against the exact revision in the pull request. Applicable
+source-use and receiving decisions remain open. There is no consumer projection
+in this research pass.
 [Microsoft site terms][microsoft-terms] · [Adobe terms index][adobe-terms] · [WAI material permissions][wai-rights]
 
 [issue]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/59
