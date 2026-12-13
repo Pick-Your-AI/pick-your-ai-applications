@@ -17,7 +17,7 @@ two named features, AI Deal Predictor and AI Revenue Predictor. The features
 belong to one offering and each provides a material AI-assisted forecasting
 workflow. Contact lists and enrichment data alone are source inputs outside the
 application scope. The denominator is this one offering, with
-seven public, English-language Gong Help pages and the linked terms as the
+eight public, English-language Gong Help pages and the linked terms as the
 source frame. The cutoff is the source check date. Discovery stopped when
 official pages covered score meaning, required CRM inputs, projection
 components, and submission authority. The documented scope is Gong's hosted
@@ -60,17 +60,22 @@ matrix state **Documented** and verification **unverified**.
   period, and an estimate from newly created or rescheduled deals expected
   to close. The projection applies to the selected forecast board, period,
   and team or rep. A user can change the historical comparison period and
-  inspect the components in the projection panel. Whether the per-deal
-  percentile feeds that estimate, the exact model revision, and independent
-  forecast error are Unknown. [AI Revenue Predictor][revenue-agent],
+  inspect the components in the projection panel. In its reliability
+  guidance, Gong cites at least 400 created opportunities, including at
+  least 150 closed-won deals, across four or more quarters. The minimum
+  history needed to display a projection, whether the per-deal percentile
+  feeds the estimate, the exact model revision, and independently measured
+  forecast error remain Unknown. [AI Revenue Predictor][revenue-agent],
   [Projection calculation and breakdown][projection]
-- **Forecast submission.** Gong documents a separate board operation that
-  requires Forecast page access and forecast edit permissions. Business
-  admins configure which columns accept submissions. The same guide
-  describes admin-configured columns that submit a number automatically
-  and show the last submission and its timestamp. Whether any specific
-  column auto-submits the AI Revenue Predictor value is Unknown. [Forecast
-  submission guide][submission]
+- **Forecast submission.** For manual board entry, Gong requires Forecast
+  page access and permission to edit the relevant submissions. On
+  configurable boards, business admins with board management permissions
+  can set a column to submit a metric snapshot or a calculated quarterly
+  total automatically. The auto-submitted number is read-only. The panel
+  shows the last submission and its timestamp and lets users add a note.
+  Whether the AI Revenue Predictor estimate can be selected for
+  auto-submission is Unknown. [Forecast submission guide][submission],
+  [Submission column setup][submission-config]
 
 ## Other comparison fields
 
@@ -112,6 +117,7 @@ remain unverified.
 | [Projection calculation and breakdown][projection] | 2026-06-25 |
 | [Forecast access][access] | 2026-10-28 |
 | [Forecast submission guide][submission] | 2026-11-25 |
+| [Submission column setup][submission-config] | 2026-10-28 |
 | [Gong customer terms][terms] | June 2026 |
 
 This note uses original paraphrases and links to the public pages. The help
@@ -136,5 +142,6 @@ revision in the pull request.
 [projection]: https://help.gong.io/docs/analyze-see-forecast-projection
 [access]: https://help.gong.io/docs/set-up-access-to-gong-forecast
 [submission]: https://help.gong.io/docs/submit-your-forecast-number-on-a-forecast-board
+[submission-config]: https://help.gong.io/docs/create-a-submission-column-for-a-forecast-board
 [terms]: https://www.gong.io/legal/terms-and-conditions
 [rights]: ../../THIRD_PARTY_RIGHTS.md
