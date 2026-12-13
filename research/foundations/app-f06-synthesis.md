@@ -1,6 +1,6 @@
 # APP-F06 synthesis: consumer contracts and publication handoff
 
-Refs [#15](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/15),
+Refs [APP-F06 parent #15](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/15),
 under the [applications program](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/1)
 and [research #509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509).
 This readback was recorded on 2026-12-12 against
@@ -53,7 +53,7 @@ listed in its matrix.
 All four native work packages remain open. Their issue histories are the records
 for the scoped outcomes, exact revisions, reviews and unresolved questions.
 
-Before closing #15, verify each native child against its scoped criteria and
+Before closing APP-F06, verify each native child against its scoped criteria and
 independent review, record the exact receiving decisions and retained conditions,
 and merge a non-author-reviewed parent decision record through the protected
 process. Updated synthesis revisions should cite the accepted child revisions
