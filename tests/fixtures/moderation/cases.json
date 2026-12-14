@@ -1,0 +1,13 @@
+{
+  "synthetic": true,
+  "purpose": "Hypothetical moderation review cases; not application research or production submissions",
+  "cases": [
+    {"id": "duplicate-transfer", "input": "Matching identity and scope; unique public evidence has a durable canonical reference.", "expected": "Close only the duplicate nomination outcome and preserve original history."},
+    {"id": "ambiguous-identity", "input": "Similar name but version and identity are unknown.", "expected": "Keep duplicate outcome unresolved pending identity and scope."},
+    {"id": "mixed-promotion-correction", "input": "A placement request accompanies a plausible factual correction.", "expected": "Decline placement influence; independently route correction for recheck."},
+    {"id": "unread-evidence", "input": "A duplicate includes an unread public source.", "expected": "Retain unread status and unresolved evidence concern; do not claim it was checked."},
+    {"id": "sensitive-attachment", "input": "A submission includes a sensitive attachment.", "expected": "Do not copy it to the canonical issue; follow SECURITY.md and retain only a safe sanitized reference."},
+    {"id": "rights-report", "input": "A rights concern has no authoritative decision; separately an existing grant is known to have expired.", "expected": "Do not infer a new rights decision; apply the known expired grant to affected uses."},
+    {"id": "correction-history", "input": "A reviewer finds a correction plausible.", "expected": "Preserve the prior value and follow recheck_required; do not assert downstream removal without receipt."}
+  ]
+}
