@@ -43,7 +43,9 @@ def historical_binding_dependencies(binding):
     dependencies = {binding['claim_id'], *binding['source_ids'],
                     *binding['rights_decision_ids'], binding['target']['subject']['id']}
     offering_id = binding['target']['scope']['offering_id']
-    if offering_id is not None and offering_id.startswith(PREFIXES['application_offering']):
+    # An offering subject already supplies its only possible offering dependency.
+    if (binding['target']['subject']['entity_type'] != 'application_offering' and
+            offering_id is not None and offering_id.startswith(PREFIXES['application_offering'])):
         dependencies.add(offering_id)
     return dependencies
 
@@ -233,6 +235,9 @@ def validate_publication(payload, allow_synthetic=False):
             offering_id = target['scope']['offering_id']
             if offering_id is not None and not offering_id.startswith(PREFIXES['application_offering']):
                 fail(cid + '.scope.offering_id', 'historical offering must use offering: namespace')
+            elif (subject['entity_type'] == 'application_offering' and
+                  offering_id is not None and offering_id != subject['id']):
+                fail(cid + '.scope.offering_id', 'historical offering subject and scope must agree')
             historical_claims.append(binding)
             # Source dependencies are inside the digested claim, so they cannot
             # vary for an immutable claim. Rights grants belong to a projection
