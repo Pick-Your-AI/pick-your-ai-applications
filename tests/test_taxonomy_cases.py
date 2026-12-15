@@ -129,3 +129,19 @@ class TaxonomyCaseTests(unittest.TestCase):
                 record = self.product("document-translator", category)
                 self.add_classification_claim(record, "facets.access_surface", surface)
                 self.assertEqual([f"classification: {message}"], self.errors(record))
+
+    def test_unknown_facet_values_still_require_canonical_facet_names(self):
+        for field, expected in (
+            ("facets.language_coverage", []),
+            ("facets.language_coverag", [
+                "classification: facet is not in the current taxonomy: language_coverag",
+            ]),
+        ):
+            with self.subTest(field=field):
+                record = self.product("video-localizer", TRANSLATION)
+                claim = self.add_classification_claim(record, field, None)
+                claim.update(value_status="unknown", source_status="unchecked",
+                             source_ids=[], checked_on=None, as_of=None)
+                claim["review"].update(status="pending", reviewer=None,
+                                       reviewed_on=None, decision_url=None)
+                self.assertEqual(expected, self.errors(record))

@@ -495,12 +495,12 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
             if cid not in category_ids:
                 fail(errors, "classification", "category ID is not in the current taxonomy: " + cid)
         for claim in record["claims"]:
-            if claim["field"].startswith("facets.") and claim["value_status"] == "known":
+            if claim["field"].startswith("facets."):
                 name = claim["field"].split(".", 1)[1]
                 vocabulary = taxonomy["facets"].get(name)
                 if vocabulary is None:
                     fail(errors, "classification", "facet is not in the current taxonomy: " + name)
-                elif isinstance(vocabulary, list):
+                elif claim["value_status"] == "known" and isinstance(vocabulary, list):
                     values = claim["value"] if isinstance(claim["value"], list) else [claim["value"]]
                     if any(v not in vocabulary for v in values):
                         fail(errors, "classification", "facet value is not in the current taxonomy: " + name)
