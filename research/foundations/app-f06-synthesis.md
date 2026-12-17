@@ -61,4 +61,4 @@ and decision receipts. [Parent closure policy](../../docs/ADMISSION_POLICY.md#pa
 and [receiving receipt requirements](../../docs/OWNERSHIP_HANDOFFS.md#receiving-receipt-task-91)
 define the evidence to retain.
 
-OpenAI model assistance was used to prepare this synthesis.
+OpenAI model assistance was used to prepare this synthesis. Anthropic model assistance was used for the 2026-12-17 refresh of the readback pin and the [#85](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/85) row.
