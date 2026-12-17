@@ -1,8 +1,8 @@
 {
   "schema_version": "0.1.0",
-  "snapshot_date": "2026-12-01",
+  "snapshot_date": "2026-12-12",
   "status": "initial_planning_baseline",
-  "count_semantics": "All zero counts mean zero products recorded by this new repository baseline, not no products exist. This ledger contains no product records and claims no global market census.",
+  "count_semantics": "Counts describe actual local candidate and record memberships within each declared survey and evidence stage. Aggregate distinct product IDs across memberships.",
   "rows": [
     {
       "category_id": "APP-C01",
@@ -258,20 +258,29 @@
       "category_id": "APP-C06",
       "category_slug": "meetings-communication",
       "scope_version": "0.1.0",
-      "research_status": "not_started",
+      "research_status": "in_progress",
       "inclusion_rule": "Include an identifiable software product, independently discoverable product module, or software-delivered service that offers an AI-assisted end-user workflow within this definition; record the evidence for AI involvement.",
       "exclusion_rules": [
         "ASR and diarization models remain T1 components.",
         "Speaker attribution and consent handling require their own evidence; recording availability proves neither."
       ],
       "survey_scope": {
-        "languages": [],
-        "regions": [],
-        "source_sets": [],
-        "cutoff_date": null,
-        "denominator_definition": "No source universe has been selected yet. No market coverage percentage may be computed."
+        "languages": [
+          "English-language documentation"
+        ],
+        "regions": [
+          "Public global web presentation with deployment regions unverified"
+        ],
+        "source_sets": [
+          "Publisher help",
+          "Publisher administrator guidance",
+          "Publisher release notes",
+          "Publisher product documentation"
+        ],
+        "cutoff_date": "2026-12-12",
+        "denominator_definition": "Nine candidate families enumerated in issue #21 history and followed up in the C06 decision record. Provisional sample only."
       },
-      "candidate_sightings_count": 0,
+      "candidate_sightings_count": 9,
       "deduplicated_product_count": 0,
       "offering_count": 0,
       "primary_sourced_product_count": 0,
@@ -292,16 +301,16 @@
         "known_unknowns"
       ],
       "known_unknowns": [
-        "No candidate-discovery pass has been completed for this category.",
-        "The open-world total of eligible products is unknown.",
-        "No source-use, product-capability or publication eligibility decision follows from taxonomy creation."
+        "Canonical product and contracting operator identities, cross-category reconciliation, editions and deployment regions remain unresolved.",
+        "Independent speaker, timing, language, consent and action-export evidence is missing for the sampled workflows.",
+        "Source/material/field/use rights and receiving acceptance remain unresolved. Open-world eligible product total is unknown."
       ],
-      "last_source_check": null,
+      "last_source_check": "2026-12-12",
       "freshness_policy": "Use claim dates and event-triggered rechecks for current-state facts; no universal time-to-live is adopted.",
       "source_use_decision": "not_assessed",
       "owner": null,
       "reviewer": null,
-      "next_action": "Define a bounded source/language/region survey and research research/categories/meetings-communication.md.",
+      "next_action": "Review the exact C06 comparison note and candidate identities, resolve field/use rights, and sample regional, multilingual and retention/export gaps before structured intake.",
       "acceptance_receipts": []
     },
     {

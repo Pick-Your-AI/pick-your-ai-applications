@@ -1,0 +1,133 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://pickyour.ai/schemas/applications/publication/proposal-0.1.0/publication-decision.schema.json",
+  "title": "Proposed offline publication gate bundle",
+  "description": "Standalone offline proposal. validate_publication.py delegates the projection to validate_export from the integrated export prototype #194. Source-use permission and receiving acceptance require their own decisions.",
+  "type": "object",
+  "properties": {
+    "schema_version": {"const": "proposal-0.1.0"},
+    "synthetic": {"type": "boolean"},
+    "projection": {"type": "object"},
+    "decisions": {"type": "array", "items": {"$ref": "#/$defs/decision"}, "minItems": 0, "uniqueItems": true},
+    "history": {"type": "array", "items": {"$ref": "#/$defs/history"}, "minItems": 0, "uniqueItems": true},
+    "events": {"type": "array", "items": {"$ref": "#/$defs/event"}, "minItems": 0, "uniqueItems": true}
+  },
+  "required": ["schema_version", "synthetic", "projection", "decisions", "history", "events"],
+  "additionalProperties": false,
+  "$defs": {
+    "subject": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "entity_type": {"enum": ["application_product", "product_family", "application_release", "application_offering", "application_feature", "integration", "model", "vendor"]}
+      },
+      "required": ["id", "entity_type"],
+      "additionalProperties": false
+    },
+    "target": {
+      "type": "object",
+      "properties": {
+        "subject": {"$ref": "#/$defs/subject"},
+        "field": {"type": "string", "pattern": "^[a-z][a-z0-9_.-]*$"},
+        "version": {"type": ["string", "null"], "minLength": 1},
+        "scope": {"type": "object", "properties": {"offering_id": {"type": ["string", "null"], "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"}, "region": {"type": ["string", "null"], "minLength": 1}, "locale": {"type": ["string", "null"], "minLength": 1}, "platform": {"type": ["string", "null"], "minLength": 1}, "conditions": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 0, "uniqueItems": true}}, "required": ["offering_id", "region", "locale", "platform", "conditions"], "additionalProperties": false}
+      },
+      "required": ["subject", "field", "version", "scope"],
+      "additionalProperties": false
+    },
+    "review": {
+      "type": "object",
+      "properties": {
+        "status": {"enum": ["pending", "approved", "rejected"]},
+        "reviewer": {"type": ["string", "null"], "minLength": 1},
+        "reviewed_on": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"},
+        "decision_url": {"type": ["string", "null"], "minLength": 1},
+        "input_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "conditions": {"type": "array", "items": {"type": "string", "minLength": 1}, "minItems": 0, "uniqueItems": true}
+      },
+      "required": ["status", "reviewer", "reviewed_on", "decision_url", "input_revision", "conditions"],
+      "additionalProperties": false
+    },
+    "decision": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "claim_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "claim_sha256": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[0-9a-f]{64}$"}]},
+        "target": {"$ref": "#/$defs/target"},
+        "source_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "material": {"enum": ["ordinary_metadata", "logo", "screenshot", "user_review", "benchmark"]},
+        "material_url": {"type": "string", "minLength": 1},
+        "use": {"enum": ["display", "cache", "export", "api", "commercial"]},
+        "input_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "rights_decision_id": {"anyOf": [{"type": "null"}, {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"}]},
+        "decision": {"enum": ["allowed", "denied", "unknown", "unclear", "withdrawn"]},
+        "terms_basis": {"type": "object", "properties": {"kind": {"enum": ["permission", "license", "legal_review", "unresolved"]}, "url": {"type": ["string", "null"], "minLength": 1}, "checked_on": {"type": ["string", "null"], "pattern": "^\\d{4}-\\d{2}-\\d{2}$"}, "state": {"enum": ["active", "changed", "withdrawn", "unknown"]}, "description": {"type": "string", "minLength": 1}}, "required": ["kind", "url", "checked_on", "state", "description"], "additionalProperties": false},
+        "proposer": {"type": "string", "minLength": 1},
+        "review": {"$ref": "#/$defs/review"},
+        "obligations": {"type": "array", "items": {"$ref": "#/$defs/notice"}, "minItems": 0, "uniqueItems": true},
+        "retained_notices": {"type": "array", "items": {"$ref": "#/$defs/notice"}, "minItems": 0, "uniqueItems": true},
+        "withheld_reason": {"type": ["string", "null"], "minLength": 1}
+      },
+      "required": ["id", "claim_id", "claim_sha256", "target", "source_id", "material", "material_url", "use", "input_revision", "rights_decision_id", "decision", "terms_basis", "proposer", "review", "obligations", "retained_notices", "withheld_reason"],
+      "additionalProperties": false
+    },
+    "notice": {
+      "type": "object",
+      "properties": {
+        "kind": {"enum": ["attribution", "license", "notice", "link", "modification"]},
+        "text": {"type": "string", "minLength": 1},
+        "url": {"type": ["string", "null"], "minLength": 1}
+      },
+      "required": ["kind", "text", "url"],
+      "additionalProperties": false
+    },
+    "binding": {
+      "type": "object",
+      "properties": {
+        "claim_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "claim_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "target": {"$ref": "#/$defs/target"},
+        "source_ids": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"}, "minItems": 1, "uniqueItems": true},
+        "rights_decision_ids": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"}, "minItems": 1, "uniqueItems": true}
+      },
+      "required": ["claim_id", "claim_sha256", "target", "source_ids", "rights_decision_ids"],
+      "additionalProperties": false
+    },
+    "consumer": {
+      "type": "object",
+      "properties": {
+        "id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "repository_url": {"type": "string", "minLength": 1}
+      },
+      "required": ["id", "repository_url"],
+      "additionalProperties": false
+    },
+    "history": {
+      "type": "object",
+      "properties": {
+        "release_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "input_revision": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "archive_url": {"type": "string", "minLength": 1},
+        "bindings": {"type": "array", "items": {"$ref": "#/$defs/binding"}, "minItems": 0, "uniqueItems": true},
+        "consumers": {"type": "array", "items": {"$ref": "#/$defs/consumer"}, "minItems": 0, "uniqueItems": true}
+      },
+      "required": ["release_id", "input_revision", "archive_url", "bindings", "consumers"],
+      "additionalProperties": false
+    },
+    "event": {
+      "type": "object",
+      "properties": {
+        "withdrawal_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "target_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"},
+        "affected_release_ids": {"type": "array", "items": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"}, "minItems": 1, "uniqueItems": true},
+        "reason": {"type": "string", "minLength": 1},
+        "proposer": {"type": "string", "minLength": 1},
+        "review": {"$ref": "#/$defs/review"},
+        "consumer_dispositions": {"type": "array", "items": {"type": "object", "properties": {"consumer_id": {"type": "string", "pattern": "^[a-z][a-z0-9_-]*:[a-z0-9][a-z0-9._/-]*$"}, "status": {"enum": ["pending", "acknowledged"]}, "receipt_url": {"type": ["string", "null"], "minLength": 1}}, "required": ["consumer_id", "status", "receipt_url"], "additionalProperties": false}, "minItems": 0, "uniqueItems": true}
+      },
+      "required": ["withdrawal_id", "target_id", "affected_release_ids", "reason", "proposer", "review", "consumer_dispositions"],
+      "additionalProperties": false
+    }
+  }
+}

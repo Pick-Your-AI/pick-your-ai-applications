@@ -1,0 +1,385 @@
+{
+  "synthetic": true,
+  "purpose": "Invented comparison cases for local documentation and fixture review. Expected states describe hypothetical inputs and award no actual research evidence or verification.",
+  "task": {
+    "description": "Open the prefilled local note, append a synthetic phrase, save and reopen it.",
+    "initial_text": "Sample note about a blue tile.",
+    "appended_text": "Café bleu",
+    "completion": "The reopened local note contains the original text and appended phrase.",
+    "boundary": "Local fictional content only, with no sending, publishing or real account or participant."
+  },
+  "scopes": {
+    "desktop-keyboard": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "en-US",
+      "access_setup": "Desktop browser with keyboard only; screen reader off",
+      "connectivity": "Offline simulation; fixture loaded"
+    },
+    "desktop-visual": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "en-US",
+      "access_setup": "Pointer and visual display",
+      "connectivity": "Offline simulation; fixture loaded"
+    },
+    "desktop-french": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "fr-FR",
+      "access_setup": "Desktop browser with keyboard only; screen reader off",
+      "connectivity": "Offline simulation; fixture loaded"
+    },
+    "desktop-french-title": {
+      "product": "Fictional Desk Note",
+      "feature": "Suggest a title for the edited note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "fr-FR",
+      "access_setup": "Desktop browser with keyboard only; screen reader off",
+      "connectivity": "Offline simulation; fixture loaded"
+    },
+    "mobile": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Mobile web",
+      "region": "Fixture region A",
+      "locale": "fr-FR",
+      "access_setup": "Touch route; environment unavailable",
+      "connectivity": "Untested"
+    },
+    "desktop-reader": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "en-US",
+      "access_setup": "Keyboard with screen reader; environment unavailable",
+      "connectivity": "Untested"
+    },
+    "desktop-region-b": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region B",
+      "locale": "en-US",
+      "access_setup": "Desktop browser with keyboard only; screen reader off",
+      "connectivity": "Untested"
+    },
+    "desktop-cached": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "en-US",
+      "access_setup": "Desktop browser with keyboard only; screen reader off",
+      "connectivity": "Offline; note cached before disconnect"
+    },
+    "desktop-cold": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "en-US",
+      "access_setup": "Desktop browser with keyboard only; screen reader off",
+      "connectivity": "Offline; fresh session with empty cache"
+    },
+    "desktop-reconnect": {
+      "product": "Fictional Desk Note",
+      "feature": "Local note",
+      "build": "fixture-1",
+      "plan": "Sample",
+      "channel": "local fixture",
+      "platform": "Desktop web",
+      "region": "Fixture region A",
+      "locale": "en-US",
+      "access_setup": "Desktop browser with keyboard only; screen reader off",
+      "connectivity": "Warm cache; disconnected then reconnected"
+    }
+  },
+  "documentary_statements": [
+    {
+      "id": "vendor-keyboard-help",
+      "scope_id": "desktop-keyboard",
+      "example_url": "https://desk-note.example/en/keyboard",
+      "statement": "The invented keyboard help describes an accommodation: use Tab and Enter to open, edit and save a local note."
+    },
+    {
+      "id": "vendor-pointer-help",
+      "scope_id": "desktop-visual",
+      "example_url": "https://desk-note.example/en/pointer",
+      "statement": "The invented pointer help describes selecting Save with a pointer and reopening the local note."
+    },
+    {
+      "id": "vendor-english-help",
+      "scope_id": "desktop-french",
+      "example_url": "https://desk-note.example/en/note-help",
+      "statement": "The example note-help page is in English."
+    },
+    {
+      "id": "vendor-region-exclusion",
+      "scope_id": "desktop-region-b",
+      "example_url": "https://desk-note.example/en/sample-plan-regions",
+      "statement": "The invented availability notice explicitly excludes Fixture region B from the Sample plan for desktop web at fixture-1."
+    }
+  ],
+  "simulated_observations": [
+    {
+      "id": "keyboard-focus-stall",
+      "scope_id": "desktop-keyboard",
+      "description": "In the scenario Tab reaches the editor but never reaches its Save control. The change stays in the editor."
+    },
+    {
+      "id": "pointer-save",
+      "scope_id": "desktop-visual",
+      "description": "In the scenario the pointer selects Save and reopening the local note shows both the original text and the appended phrase."
+    },
+    {
+      "id": "french-interface",
+      "scope_id": "desktop-french",
+      "description": "In the scenario the editor labels display « Ouvrir » and « Enregistrer »."
+    },
+    {
+      "id": "french-input",
+      "scope_id": "desktop-french",
+      "description": "In the scenario the editor accepts and retains the sample text « Café bleu »."
+    },
+    {
+      "id": "french-title-sample",
+      "scope_id": "desktop-french-title",
+      "description": "In the scenario the optional title suggestion displays « Le carreau bleu ». No rubric or qualified language review was supplied."
+    },
+    {
+      "id": "cached-note-open",
+      "scope_id": "desktop-cached",
+      "description": "In the scenario the previously cached note opens and its existing text is readable while disconnected."
+    }
+  ],
+  "cases": [
+    {
+      "id": "keyboard-documentation",
+      "dimension": "Documented keyboard accommodation",
+      "scope_id": "desktop-keyboard",
+      "documentary_statement_ids": [
+        "vendor-keyboard-help"
+      ],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Documented",
+        "finding": "The scenario contains a vendor statement describing keyboard operation.",
+        "scope_limit": "Sample plan desktop-web route in Fixture region A, en-US; operation requires separate evidence."
+      }
+    },
+    {
+      "id": "keyboard-blocked-route",
+      "dimension": "Keyboard navigation and focus",
+      "scope_id": "desktop-keyboard",
+      "documentary_statement_ids": [
+        "vendor-keyboard-help"
+      ],
+      "simulated_observation_ids": [
+        "keyboard-focus-stall"
+      ],
+      "expected_assessment": {
+        "state": "Exercised",
+        "route_outcome": "blocked",
+        "finding": "The hypothetical keyboard route stops before saving. The scenario retains both the vendor statement and the simulated focus stall.",
+        "scope_limit": "Tab-to-Save in this editor and setup only; other controls and assistive routes remain unknown."
+      }
+    },
+    {
+      "id": "alternate-route",
+      "dimension": "Pointer alternative",
+      "scope_id": "desktop-visual",
+      "documentary_statement_ids": [
+        "vendor-pointer-help"
+      ],
+      "simulated_observation_ids": [
+        "pointer-save"
+      ],
+      "expected_assessment": {
+        "state": "Exercised",
+        "route_outcome": "completed",
+        "finding": "The hypothetical pointer route satisfies the save-and-reopen goal.",
+        "scope_limit": "Desktop pointer route only; keyboard route retains its blocked outcome."
+      }
+    },
+    {
+      "id": "ui-locale",
+      "dimension": "UI localization",
+      "scope_id": "desktop-french",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [
+        "french-interface"
+      ],
+      "expected_assessment": {
+        "state": "Exercised",
+        "finding": "Two hypothetical editor labels appear in French.",
+        "scope_limit": "Those two controls at fr-FR; other views and fallback behavior remain unknown."
+      }
+    },
+    {
+      "id": "input-acceptance",
+      "dimension": "Input language and script",
+      "scope_id": "desktop-french",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [
+        "french-input"
+      ],
+      "expected_assessment": {
+        "state": "Exercised",
+        "finding": "The hypothetical editor accepts one French Latin-script text sample.",
+        "scope_limit": "One typed string; other scripts, input methods and generated output remain unknown."
+      }
+    },
+    {
+      "id": "output-quality",
+      "dimension": "Output-language quality",
+      "scope_id": "desktop-french-title",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [
+        "french-title-sample"
+      ],
+      "expected_assessment": {
+        "state": "Unknown",
+        "finding": "The scenario supplies a title sample with no task rubric or qualified language review.",
+        "scope_limit": "French title suggestion for this sample note only; title quality and other generated-output tasks remain unknown."
+      }
+    },
+    {
+      "id": "documentation-language",
+      "dimension": "Documentation language",
+      "scope_id": "desktop-french",
+      "documentary_statement_ids": [
+        "vendor-english-help"
+      ],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Documented",
+        "finding": "The example note-help page is in English.",
+        "scope_limit": "The linked note-help page only; French help availability remains unknown."
+      }
+    },
+    {
+      "id": "mobile-parity",
+      "dimension": "Desktop and mobile task parity",
+      "scope_id": "mobile",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Unknown",
+        "finding": "The mobile environment is unavailable in the scenario.",
+        "scope_limit": "Mobile web touch route in Fixture region A, fr-FR; desktop outcomes stay scoped to desktop."
+      }
+    },
+    {
+      "id": "assistive-route",
+      "dimension": "Screen-reader route",
+      "scope_id": "desktop-reader",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Unknown",
+        "finding": "The screen-reader environment is unavailable in the scenario.",
+        "scope_limit": "Desktop web screen-reader route in Fixture region A, en-US; accessibility semantics remain unexamined."
+      }
+    },
+    {
+      "id": "region-availability",
+      "dimension": "Plan availability by region",
+      "scope_id": "desktop-region-b",
+      "documentary_statement_ids": [
+        "vendor-region-exclusion"
+      ],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Unsupported",
+        "finding": "The invented notice explicitly excludes this region from the scoped offering.",
+        "scope_limit": "Sample plan on desktop web at fixture-1 in Fixture region B only; store, other plan and other region availability remain unknown."
+      }
+    },
+    {
+      "id": "cached-read",
+      "dimension": "Offline cached read",
+      "scope_id": "desktop-cached",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [
+        "cached-note-open"
+      ],
+      "expected_assessment": {
+        "state": "Exercised",
+        "finding": "The hypothetical offline session displays a previously cached note.",
+        "scope_limit": "Disconnected desktop web session with a warm cache; read only."
+      }
+    },
+    {
+      "id": "offline-cold-start",
+      "dimension": "Offline cold start",
+      "scope_id": "desktop-cold",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Unknown",
+        "finding": "The scenario supplies no empty-cache startup outcome.",
+        "scope_limit": "Fresh desktop web session with empty cache while disconnected."
+      }
+    },
+    {
+      "id": "offline-edit",
+      "dimension": "Offline editing and local persistence",
+      "scope_id": "desktop-cached",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Unknown",
+        "finding": "The scenario supplies no disconnected edit, save or reopen outcome.",
+        "scope_limit": "Warm-cache desktop web session while disconnected; cached reading alone leaves editing open."
+      }
+    },
+    {
+      "id": "offline-sync",
+      "dimension": "Reconnection and synchronization",
+      "scope_id": "desktop-reconnect",
+      "documentary_statement_ids": [],
+      "simulated_observation_ids": [],
+      "expected_assessment": {
+        "state": "Unknown",
+        "finding": "The scenario supplies no outcome after reconnection.",
+        "scope_limit": "Sync of an offline desktop web edit after reconnecting; cached read leaves sync open."
+      }
+    }
+  ]
+}

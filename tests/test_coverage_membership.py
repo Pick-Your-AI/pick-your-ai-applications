@@ -61,16 +61,11 @@ class CoverageMembershipTests(unittest.TestCase):
         return reconcile(self.ledger, [self.record], self.surveys, as_of=AS_OF,
                          taxonomy=self.taxonomy, allow_synthetic=True)
 
-    def test_zero_real_corpus_reconciles_without_manufacturing_records(self):
-        # First-real-record era: the corpus now holds exactly one real record
-        # (app:immaculate-sdk-agent-builder, accessed 2026-12-01). The test
-        # keeps its original intent -- reconciled totals must equal exactly the
-        # ledger's computed membership, with nothing manufactured -- but asserts
-        # those exact counts instead of all-zero. The module-level AS_OF stays
-        # 2026-10-22: other tests pin synthetic provenance to it.
+    def test_real_corpus_reconciles_without_manufacturing_records(self):
+        # Nine unresolved C06 leads join two sightings for the admitted record.
         ledger = load_json(ROOT / "coverage/ledger.json")
         expected = {
-            "candidate_sightings_count": 2,
+            "candidate_sightings_count": 11,
             "deduplicated_product_count": 1,
             "offering_count": 1,
             "primary_sourced_product_count": 1,
@@ -81,7 +76,7 @@ class CoverageMembershipTests(unittest.TestCase):
         }
         self.assertEqual(expected,
                          reconcile_repository(ROOT, ledger, self.taxonomy,
-                                              as_of=dt.date(2026, 12, 1)))
+                                              as_of=dt.date.fromisoformat(ledger["snapshot_date"])))
 
     def test_empty_repository_reconciles_without_manufacturing_records(self):
         with tempfile.TemporaryDirectory() as directory:
