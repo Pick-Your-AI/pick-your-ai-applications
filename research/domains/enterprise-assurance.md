@@ -22,7 +22,8 @@ comments record additional documentary leads outside that six-sighting sample.
 The current ledger at `9a1deaf3d2b14561979b129d72899b74f82024ed` has six APP-D05 rows
 marked `not_started`, each with zero recorded sightings and zero products,
 offerings, primary-sourced, reviewed, independently measured, publication-eligible
-and published products. These are corpus counts. The prepared sightings and later
+and published products. The 2026-12-12 ledger snapshot at `main` `9cd439b`,
+read on 2026-12-17, still shows those six rows unchanged. These are corpus counts. The prepared sightings and later
 comments remain outside that ledger, and the survey has no market denominator.
 [APP-C26–C28 packet](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/41#issuecomment-6964412317) · [APP-C29–C31 packet](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/44#issuecomment-6964588865) · [Coverage ledger](../../coverage/ledger.json)
 
@@ -40,6 +41,15 @@ at that point. Each lead still needs an identity and offering decision.
 | APP-C29 Procurement, sourcing and supplier management | The ERPNext Procurement AI custom app described document creation and optional review for Frappe v15. Separate offering identity, mandatory authorization and supplier-data provenance need evidence. | [#44](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/44) · [Custom-app README](https://github.com/Meltingplot/Automated-purchase-process/blob/main/README.md) |
 | APP-C30 Cybersecurity, identity and fraud operations | The Wazuh AI Assistant integration documented queries and some actions that require confirmation. Conflicting prerequisite versions, integration identity, least privilege and rollback remain unresolved. | [#45](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/45) · [Integration README](https://github.com/wazuh/integrations/blob/main/integrations/AI_assistant/README.md) |
 | APP-C31 Governance, risk, compliance and assurance | VerifyWise described governance inventory, framework mapping and edition-conditioned event logs on its development branch. Exact framework versions, control assessment and the scope of the source-available license remain unresolved. | [#46](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/46) · [VerifyWise README](https://github.com/verifywise-ai/verifywise/blob/develop/README.md) |
+
+After this readback, `main` gained partial category notes for five of the six
+categories: [APP-C26 finance](../categories/finance-accounting.md) (#224),
+[APP-C27 people operations](../categories/people-hr.md) (#225),
+[APP-C28 legal](../categories/legal-contracts.md) (#223),
+[APP-C29 procurement](../categories/procurement-suppliers.md) (#221) and
+[APP-C31 governance](../categories/governance-risk-compliance.md) (#230).
+Each is review pending and leaves its category decision open. APP-C30 has no
+category note on `main` yet.
 
 ## Comparison priorities from the November 21–22 follow-ups
 
@@ -99,13 +109,14 @@ product total. These examples contribute zero to the repository ledger.
   fields where the intended use is unresolved. Product approval and downstream
   delivery have separate evidence. [Research workflow](../../docs/RESEARCH_WORKFLOW.md)
 - H01 has a conditional G12 scope receipt for the two producer files at
-  `63d8ada68c3dbf807d94b94f53ffa26c6bb8b214`. The Applications handoff ledger at the
-  base still records H01 as pending. H14 records conditional compatibility with the
+  `63d8ada68c3dbf807d94b94f53ffa26c6bb8b214`. The Applications handoff ledger now
+  records that receipt too: #256 added H01 as accepted with conditions on
+  2026-12-16, as shown at `main` `9cd439b`. H14 records conditional compatibility with the
   market program's NARROW decision. Both apply to their pinned scope. H09
   pipeline release and H10 public directory acceptance remain pending for an
   eligible projection. Existing T1, T4 and market records remain canonical for
   their own evidence. This note contains no consumer artifact awaiting receipt.
-  [H01 receipt](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509#issuecomment-7014669653) · [H14 receipt](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/47#issuecomment-6967194913) · [Handoff ledger](../../planning/handoffs.json)
+  [H01 receipt](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509#issuecomment-7014669653) · [H14 receipt](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/47#issuecomment-6967194913) · [Handoff ledger at 9cd439b](https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/9cd439b06636a4dad3ec762febe966d4ac8c96c6/planning/handoffs.json)
 
 Each native child still needs a reviewed bounded decision with explicit gaps,
 exact identity and evidence scope, and any applicable source-use or receiving
