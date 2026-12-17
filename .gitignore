@@ -9,3 +9,11 @@ dist/
 *.log
 .bootstrap-state.json.lock
 .bootstrap-started.json
+
+# Local secrets / environment (never commit)
+.env
+.env.*
+!.env.example
+*.keystore
+*.p12
+*.pem
