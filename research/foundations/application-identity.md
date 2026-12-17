@@ -35,6 +35,41 @@ This record applies the existing rules; it does not replace them. Entity kinds a
 
 Every `merged` and `split` decision needs a researcher, a different reviewer, a real past review date and a stable public decision URL, the same review metadata as `distinct_products`. A decision is a reviewed identity fact, not a cleanup step.
 
+## Organization and distribution identity (T01.S01)
+
+An evidenced publisher or responsible business has a durable `vendor:` ID.
+Operator is a role scoped to a product or offering and a period. A publisher
+rename retains its vendor ID when evidence shows the same organization. After
+an acquisition, merger or spinout, record any evidenced change in operator
+along with the predecessor and successor roles and their effective dates.
+Keep the `app:` ID where evidence establishes product continuity. Give a
+distinct successor or independent fork its own ID and link it to its
+predecessor when the relationship is evidenced.
+An organization transaction alone leaves product continuity unknown.
+
+Group separate related products under `family:` where supported. A hosted
+service and an open-source distribution can be separate `offering:` entries
+for one product when the publisher documents them as distributions of that
+product. Keep their operator, terms and availability scoped to each offering.
+A `release:` identifies a pinned version. A channel can move between versions,
+so retain the applicable channel, platform and observation date in the evidence.
+
+Record a third-party store ID as a distribution alias. Preserve the issuer,
+its namespace when applicable, the exact identifier as issued, the associated
+product and offering where known, and any applicable platform or territory.
+Keep the source, access date and known effective dates. An access date alone
+leaves the effective date unknown. Use the issuer's documented matching rules.
+Equal strings from different stores identify different aliases. If a store
+reassigns an identifier, keep both historical bindings and their evidence.
+When timing or scope leaves several possible matches, preserve the uncertainty
+and leave the match unresolved.
+
+In intake 0.1.0, `identity.aliases` holds product names, including retired
+names. Structured store IDs and dated operator history belong in research
+notes until a versioned contract can represent them. The synthetic tests
+exercise before-and-after product records, distinct offerings and a pinned
+release, and the boundary between store identifiers and product-name aliases.
+
 ## Invariants the validator checks (T02)
 
 | Invariant | Where | Subtask |
@@ -71,13 +106,13 @@ Every `merged` and `split` decision needs a researcher, a different reviewer, a 
 
 - Open boundary questions U1 (operating-system assistants) and U4 (customer-configured enterprise platforms) in [application-scope.md](application-scope.md) stay open with their consulted owners. The tests above apply to them, but this record does not classify either.
 - `schemas/application.schema.json` is unchanged and the contract stays 0.1.0. Identity changes live in `data/identity-resolutions.json`, not in product records, so no record field was needed.
-- How a consumer (catalog pipeline, website) shows a retired or split ID is a receiving decision for those owners ([docs/HANDOFFS.md](../../docs/HANDOFFS.md): "alias redirects", "retirement history").
-- No real record, merge or split exists yet; the intake is empty.
+- Catalog-pipeline and website owners still need to decide retired-ID lookup, split choices, scoped alias presentation and migration at exact revisions. Record those decisions with their scope and conditions under the [receiving receipt](../../docs/HANDOFFS.md#receiving-receipt). A shared-contract adoption would also need scoped review from [research #40](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/40).
+- Real identity decisions require their own scoped evidence and review receipts.
 
 ## Acceptance
 
 | Criterion (#96, #97) | State |
 | --- | --- |
 | Named outputs committed with scope, evidence references and retained unknowns | This record, the schema, the validator change and the tests |
-| Reviewer assesses the exact revision | pending |
+| Independent review of the child outcomes | [#155 review](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/155#pullrequestreview-5945917072) at `06d766fec8358380e03025293ed83855e84555ad`, integrated as [`d4a185c`](https://github.com/Pick-Your-AI/pick-your-ai-applications/commit/d4a185cf7969f58d0df6a4940241106bd74effc2) |
 | Structural validation reported separately from factual acceptance | Validation is structure only; no product fact is asserted |
