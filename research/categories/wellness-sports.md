@@ -1,12 +1,12 @@
 # Personal wellness, fitness and sports
 
-Refs #60 · APP-C45 · Partial research note for repository review · 2026-12-12 UTC
+Refs #60 · APP-C45 · Partial research note for repository review · 2026-12-12 UTC, receipts refreshed 2026-12-17 UTC
 
 ## User decision and scope
 
 Identify end-user software for nonclinical wellbeing, fitness, coaching and sports analysis where an identifiable AI feature materially assists a workflow. Clinical care routes to APP-C33. Devices and sensors are separate assets. Model providers and integration packages are related components outside the end-user product count.
 
-This pass asks whether public publisher documentation can establish an AI-assisted outdoor planning workflow inside a single product family. The [issue history](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/60) made APP-C45.06 the priority for this pass. Its historical AllTrails record was a single link-only lead with open questions about integration routing and Trip Assistant's AI qualification. [Historical discovery](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/60#issuecomment-6972283197), [historical reconciliation](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/60#issuecomment-6980450927).
+This pass asks whether public publisher documentation can establish an AI-assisted outdoor planning workflow inside a single product family. Focusing on APP-C45.06 is this pass's own scoping choice. No comment in the [issue history](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/60) names a priority territory. APP-C45.06 was picked because it is the only territory with no dated follow-up read after the November 18 discovery and reconciliation comments, while later comments add reads for APP-C45.01 to APP-C45.05. Its historical AllTrails record was a single link-only lead with open questions about integration routing and Trip Assistant's AI qualification. [Historical discovery](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/60#issuecomment-6972283197), [historical reconciliation](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/60#issuecomment-6980450927).
 
 | Territory | Prior leads and gap for this pass |
 | --- | --- |
@@ -27,7 +27,7 @@ The public reader used for the 2026-12-12 preflight reported a robots block at t
 
 ## Evidence across the five comparison axes
 
-Both sources are Trail Tracker publisher documents checked on 2026-12-12 UTC. The earlier search index showed terms dated 2026-10-21. A fresh public-reader view of the terms URL showed a 2026-12-08 revision, and a direct read from the review workspace returned HTTP 403. The comparison uses the public reader's 2026-12-08 terms revision and the privacy notice dated 2026-12-08. **Documented** applies to the publisher statements below. The terms and privacy notice are primary documentation for the operator's stated conditions. Descriptions of product behavior remain unverified vendor claims. Scope is the Trail Tracker service as described, with channel, feature and account conditions noted where the sources give them. Exact releases, regions and plan-specific entitlements remain **Unknown** unless specified.
+Both sources are Trail Tracker publisher documents first checked on 2026-12-12 UTC. The earlier search index showed terms dated 2026-10-21. A fresh public-reader view of the terms URL showed a 2026-12-08 revision, and a direct read from the review workspace returned HTTP 403. The comparison was built from the public reader's 2026-12-08 terms revision and the privacy notice dated 2026-12-08. On 2026-12-17 UTC a public web reader showed both documents marked "Last updated: December 14, 2026". Each cited statement was re-read in that revision and still holds under the same section numbers, so the findings below apply to the December 14 revision. **Documented** applies to the publisher statements below. The terms and privacy notice are primary documentation for the operator's stated conditions. Descriptions of product behavior remain unverified vendor claims. Scope is the Trail Tracker service as described, with channel, feature and account conditions noted where the sources give them. Exact releases, regions and plan-specific entitlements remain **Unknown** unless specified.
 
 | Comparison axis | Scoped finding and source | Evidence gap |
 | --- | --- | --- |
@@ -44,6 +44,7 @@ Trail Tracker's terms describe automatic renewal and separate cancellation for m
 | Source and exact material | Use and disposition |
 | --- | --- |
 | Trail Tracker terms §§1–3 and 6–10, for service identity, channels, AI planning scope, location, support, minimum age and billing | Public reading, citation links and original paraphrase in this repository review note. Permission to reuse the terms text or republish these fields to consumers is unresolved. |
+| Trail Tracker terms §4 (Acceptable Use), which bars using automated tools to scrape or extract data from the service | Read for source-use review only. No product facts are drawn from it. It is the publisher's stated condition on automated retrieval, so any automated retrieval, caching, export or API delivery of Trail Tracker material stays withheld until a source-use decision addresses it. |
 | Trail Tracker privacy notice §§2–7, for location and chat handling, provider roles, moderation and retention representations | Public reading, citation links and original paraphrase in this repository review note. Permission to reuse the policy text or republish these fields to consumers is unresolved. |
 | Trail Tracker home, issue comments and AllTrails terms locator | Identity link, historical provenance links and failed-access receipt for repository review. No AllTrails product facts were imported. |
 | Trail Tracker source bodies, copied data or maps, screenshots and user content | Withheld. Caching, copying, redistribution, export, API delivery and consumer publication remain unresolved for the affected sources and fields. |
@@ -54,4 +55,4 @@ One newly reviewed operator-family lead, one historical C45.06 lead preserved ou
 
 The next source pass should check the released planning feature's platform, plan and region against public publisher release or help documentation. Category and source-use reviewers can then decide candidate identity and eligible fields before a structured proposal. Any material catalog, pipeline or website receiving decision remains pending.
 
-The contribution used OpenAI model assistance. No material affiliation was identified for this contribution. Exact-revision review receipts belong on the pull request.
+The contribution used OpenAI model assistance. The 2026-12-17 revision used Anthropic model assistance; Anthropic is also the upstream model provider for Trail Tracker's planning feature, which this note describes but does not rate. No other material affiliation was identified for this contribution. Exact-revision review receipts belong on the pull request.
