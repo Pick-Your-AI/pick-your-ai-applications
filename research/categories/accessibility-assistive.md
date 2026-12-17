@@ -31,8 +31,8 @@ would need their own evidence for entitlements and behavior. Manual editing and
 automated checking can accompany either workflow. Microsoft documents its
 generator as AI-based. Adobe describes auto-tagging as AI-powered and identifies
 the local fallback as its existing tagging method. The implementation of that
-fallback is Unknown. [Cloud tagging help][adobe-tagging]
-[Microsoft feature FAQ][microsoft-faq] · [Adobe accessibility overview][adobe-overview]
+fallback is Unknown.
+[Cloud tagging help][adobe-tagging] · [Microsoft feature FAQ][microsoft-faq] · [Adobe accessibility overview][adobe-overview]
 
 ## APP-C44.06 comparison
 
