@@ -66,14 +66,46 @@
         "planned_by": null
       },
       "decision": {
-        "value": "pending",
-        "url": null,
-        "date": null
+        "value": "accepted_with_conditions",
+        "url": "https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509#issuecomment-7014669653",
+        "date": "2026-11-19"
       },
-      "reviewer": null,
-      "reviewer_authority": null,
-      "conditions": [],
-      "follow_ups": []
+      "reviewer": "CompleteDotTech",
+      "reviewer_authority": "Repository owner-delegated scope/design receiving decision in Pick-Your-AI/pick-your-ai-research#524, expressly cited and checked 2026-11-19 by the H01 receiving reviewer in research #509 comment 7014669653; not an inferred team/assignee approval.",
+      "conditions": [
+        "Decision accepts only G12 application scope boundaries in the two pinned producer files, version 1.1. Application identities remain distinct from models, providers, hardware, runtimes, datasets, papers and integration components. Four inclusion tests require evidence; Unknown is not admission or exclusion.",
+        "Preserve the evidenced historical/lifecycle identity exception without counting waitlisted or historical identities as currently usable. Separately evidence software and human steps in software-delivered services; plans, languages, platforms, regions and product surfaces do not create additional identities or permit double counting.",
+        "Where the short scope and detailed B3b module rule differ, require all three for separate module admission: an independent entry point, name AND offering. Cases meeting only looser discoverability/material-difference criteria remain unresolved until producer normative and detailed rules are reconciled under a new exact-revision receiving review.",
+        "Broad G12 stays outside this repository's Stage 0 implementation and is separate from research #47 NARROW product validation; preserve H14, source attribution, no bulk copying and affected-owner review of later demand/pricing/launch claims. No builder contracts/v1 changes or demand/runtime-fit/pricing/exclusivity/launch decisions are accepted.",
+        "No source/material/field/intended-use redistribution rights, display/cache/export/API/commercial grants, product admission, downstream consumer implementation or publishing approval result from this text-level receipt. Separate T4 product-versus-interface receiving gate remains open. Changed producer scope requires a fresh receiving decision."
+      ],
+      "follow_ups": [
+        {
+          "item": "Reconcile the stricter independent entry point + name + offering module test with the detailed B3b wording; obtain new revision-specific receiving review if the normative producer scope changes.",
+          "owner": "APP-F01.01 (#64)",
+          "when": "Next revision of either pinned scope file; no silent scope changes."
+        },
+        {
+          "item": "U1 OS-level assistant: distinguish a separately admitted application from an embedded feature using evidenced workflow and identity; bundling/branding is insufficient.",
+          "owner": "APP-F02.01 (#68)",
+          "when": "Relevant identity review; remains unresolved."
+        },
+        {
+          "item": "U2 hardware companion application: separately evidence the software workflow and all four inclusion tests; keep physical hardware outside app counts.",
+          "owner": "APP-D08 (#9), with research T2 consultation for hardware claims",
+          "when": "Relevant case review; conditional eligibility is not product acceptance."
+        },
+        {
+          "item": "U3 unmaintained open source: distinguish code availability from current usability; preserve lifecycle state and observation cutoff without treating an unperformed check as negative.",
+          "owner": "APP-F04 (#13)",
+          "when": "Relevant coverage review; remains unresolved."
+        },
+        {
+          "item": "U4 configurable suite/modules: apply strict separate-module identity and no suite+module aggregate double count.",
+          "owner": "APP-F02.01 (#68) and APP-F04.01 (#76)",
+          "when": "Relevant identity/counting review; remains unresolved."
+        }
+      ]
     },
     {
       "id": "H02",
