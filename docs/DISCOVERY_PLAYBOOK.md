@@ -1,5 +1,7 @@
 # APP-F04.02 — Bounded application discovery and deduplication playbook (proposal)
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/applications-discovery-playbook)
+
 Refs #77, #114 and #115. This is a repeatable **candidate discovery** method for the 48 authored categories in [taxonomy v0.1.0](../taxonomy/README.md), not an assertion of market completeness or a list of verified products. The first actual campaign must be logged with its own real dates, inspected sources and non-author review before any coverage count or product claim changes.
 
 ## 1. Declare a reproducible campaign before searching

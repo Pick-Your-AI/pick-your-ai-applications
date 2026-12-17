@@ -1,5 +1,7 @@
 # Admission and publication policy
 
+**Branded copies:** [PDF, Word and web page](https://github.com/Pick-Your-AI/Knowledge-Base/tree/main/documents/research-methods/applications-admission-policy)
+
 Version 1.1 (proposed) · Refs #67 (tasks #94, #95) · Method: [RESEARCH_METHOD.md](RESEARCH_METHOD.md) · Contract: [APPLICATION_CONTRACT.md](APPLICATION_CONTRACT.md)
 
 Which evidence changes allow a claim or record to move forward, back, or out. Every transition names the evidence it needs and who is accountable. Nothing advances automatically: merging a PR or passing tests changes no state.
