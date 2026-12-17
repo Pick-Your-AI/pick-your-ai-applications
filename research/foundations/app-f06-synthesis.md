@@ -3,8 +3,8 @@
 Refs [APP-F06 parent #15](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/15),
 under the [applications program](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/1)
 and [research #509](https://github.com/Pick-Your-AI/pick-your-ai-research/issues/509).
-This readback was recorded on 2026-12-12 against
-[`main` at `9a1deaf`](https://github.com/Pick-Your-AI/pick-your-ai-applications/commit/9a1deaf3d2b14561979b129d72899b74f82024ed).
+This readback was refreshed on 2026-12-17 against
+[`main` at `9cd439b`](https://github.com/Pick-Your-AI/pick-your-ai-applications/commit/9cd439b06636a4dad3ec762febe966d4ac8c96c6).
 CompleteDotTech's [November 17 synthesis packet](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/70#issuecomment-6964026588)
 records independent offline review of the earlier local revision `3a7bb02`.
 That review applies to the historical revision. This readback records the
@@ -15,7 +15,7 @@ partial artifacts and outstanding acceptance evidence visible now.
 | Work package | Available outcome | Remaining acceptance |
 | --- | --- | --- |
 | [#84](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/84), versioned export | [#194](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/194) merged the standalone [export 0.1.0 proposal](../../contracts/applications/v0/README.md), [consumer contract](../../docs/CONSUMER_CONTRACT.md), offline validator and synthetic producer fixtures. #128 and #129 are open. | Accept the exact format and fixtures, review the real producer and intake binding, and record H09 receiving acceptance and receiver-side transition evidence. |
-| [#85](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/85), publication and withdrawal | [#195](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/195) contains the open field/source/use decision, offline validator and synthetic projection proposal. Its `docs/PUBLICATION_GATES.md` is absent from the pinned default revision. #130 and #131 are open. | Integrate and accept the projection policy. Record actual rights at the exact scope, release and archive provenance, and evidence that affected consumers applied withdrawals. |
+| [#85](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/85), publication and withdrawal | [#195](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/195) merged on 2026-12-16 the offline [publication gates proposal 0.1.0](../../docs/PUBLICATION_GATES.md), its decision schema, offline validator and synthetic fixtures. The proposal says it still needs requalification on current `main` before separate integration. #130 and #131 are open. | Integrate and accept the projection policy. Record actual rights at the exact scope, release and archive provenance, and evidence that affected consumers applied withdrawals. |
 | [#86](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/86), directory and correction | [#193](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/193) merged the [website handoff](../../docs/WEBSITE_HANDOFF.md) and [18 proposed consumer cases](../../planning/consumer-requirements.json), all `not_run`. #132 and #133 are open. | Record a scoped H10 decision at exact producer and consumer revisions and obtain observed results for the accepted cases. |
 | [#87](https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/87), end-to-end pilot | [#196](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/196) merged the [pilot protocol](../pilot/README.md) and [acceptance matrix](../pilot/acceptance-matrix.json). The proposed bound is three eligible products and the selection is empty. #134 and #135 are open. | Establish eligible real product, evidence and rights inputs and accountable reviewers. Record the actual stage results, producer and consumer revisions, and both receiving receipts for the same projection. |
 
