@@ -65,7 +65,7 @@ locale only. The findings are publisher-documented and unexercised. [Application
 | APP-C21 Sales, CRM and revenue operations. Sales rep and revenue-operations admin. | Compare prospecting and outreach (.01–.02) by source traceability, send approval, sender role, language fallback and credit unit. For forecasts, record the forecast period and estimate method before comparing error. | CRM hygiene, conversation and deal intelligence, proposal workflows and forecasting (.03–.06) need separate source and offer checks. Find country-specific entitlement and distinguish CRM changes from outbound sends. [#36][sales] |
 | APP-C22 Marketing, advertising and growth. Editor and campaign operator. | Track draft, approval and campaign publication as separate events. For ad creative (.03), compare landing-page language, asset review and advertiser eligibility. Compare campaign results only with a defined attribution window and baseline. | Campaign planning, SEO, social publishing/listening, audience analytics and lifecycle marketing (.01–.02, .04–.06) need scoped sources. Verify region and channel eligibility separately from documentation language. [#37][marketing] |
 | APP-C23 Customer support and contact centers. Agent and contact-center manager. | Compare chat and ticket handoff (.01, .04) by first-responder ownership, queue and transcript continuity. Record a resolved case, abandoned contact and human transfer distinctly when defining any rate. | Voice, agent assist, help-center self-service and analytics (.02–.03, .05–.06) require their own evidence. Check hours, locale, entitlement and channel-specific routing or fallback. [#38][support] |
-| APP-C24 Commerce, retail and merchandising. Merchant and catalog operator. | For catalog work (.02), compare which product fields are drafted, who can approve changes and when changes become visible. Keep merchant controls distinct from shopper outcomes. | The [APP-C24 category note][commerce-note] (#222, merged 2026-12-15, review pending) now holds one documented operator sample per territory: Etsy (.01), Shopify (.02, .04), Constructor (.03, .04), Walmart Marketplace Seller Center (.05) and Google Try-On (.06). Each still needs review at its own revision, wider sampling and market-specific plans and limits for both sides of the merchant/shopper workflow. [#39][commerce] |
+| APP-C24 Commerce, retail and merchandising. Merchant and catalog operator. | For catalog work (.02), compare which product fields are drafted, who can approve changes and when changes become visible. Keep merchant controls distinct from shopper outcomes. | The [APP-C24 category note][commerce-note] (#222, merged 2026-12-16 UTC, review pending) now holds one documented operator sample per territory: Etsy (.01), Shopify (.02, .04), Constructor (.03, .04), Walmart Marketplace Seller Center (.05) and Google Try-On (.06). Each still needs review at its own revision, wider sampling and market-specific plans and limits for both sides of the merchant/shopper workflow. [#39][commerce] |
 | APP-C25 Project, product and portfolio management. Project lead and workspace admin. | For task coordination (.01), compare rule triggers, allowed work objects, edit authority and task history. A generated comment is limited evidence for collaboration (.05). | Requirements, roadmaps, feedback, status reporting and delivery/resource planning (.02–.06) need separate comparisons. Check workspace tier, language support, export and dated assumptions for any forecast. [#40][projects] |
 
 ## Identity and coverage accounting
@@ -91,7 +91,7 @@ later-stage counts. The earlier partial synthesis reported six unresolved
 sightings in a separate prepared packet. Keep those observations at that
 packet's source dates and revision. Future accounting must use exact merged
 category manifests and deduplicate by canonical product ID across memberships.
-The 2026-12-12 ledger snapshot at `main` `9cd439b`, read on 2026-12-17, still
+The 2026-12-12 ledger snapshot at `main` `9cd439b` ([ledger at 9cd439b][ledger-now]), read on 2026-12-17, still
 shows the same five rows unchanged. The five provisional groups establish a comparison sample only. [Pinned ledger][ledger], [Prior synthesis and review][history]
 
 ## Review and receiving decisions
@@ -127,6 +127,7 @@ use. [Research #509][research], [Handoff ledger][handoffs]
 [shopify-setup]: https://help.shopify.com/en/manual/ai-powered-tools/sidekick/set-up
 [asana]: https://help.asana.com/s/article/ai-studio-smart-workflows
 [ledger]: https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/9a1deaf3d2b14561979b129d72899b74f82024ed/coverage/ledger.json
+[ledger-now]: https://github.com/Pick-Your-AI/pick-your-ai-applications/blob/9cd439b06636a4dad3ec762febe966d4ac8c96c6/coverage/ledger.json
 [history]: https://github.com/Pick-Your-AI/pick-your-ai-applications/issues/5#issuecomment-6964822468
 [contract]: ../../docs/APPLICATION_CONTRACT.md
 [rights]: ../../THIRD_PARTY_RIGHTS.md
