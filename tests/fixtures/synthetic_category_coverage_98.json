@@ -1,0 +1,51 @@
+{
+  "synthetic": true,
+  "purpose": "Illustrate category overlap, exclusion and set-union counting for issue 98. This is not product research, taxonomy adoption, a market survey, a consumer handoff or a ledger update.",
+  "basis": {
+    "taxonomy": "taxonomy/taxonomy.json",
+    "taxonomy_revision": "432bc90f0b46137bdcb7cf39c259ae8c2df3be1c",
+    "method": "docs/TAXONOMY_AND_COVERAGE.md",
+    "limitations": "The primary and secondary labels below are exercise assumptions; the structured contract does not establish a primary-category field. The current taxonomy has no industry facet. No real source, release, plan, region or access was checked."
+  },
+  "candidates": [
+    {
+      "id": "A",
+      "workflow": "An application drafts campaign text and supports campaign planning and evaluation; marketing is its stipulated main task.",
+      "included": true,
+      "primary_category": "APP-C22",
+      "secondary_categories": ["APP-C03"],
+      "facets": {"audience": "small_business", "access_surface": "web", "ai_role": "generative"},
+      "unknowns": ["industry", "language", "geography", "release", "plan"]
+    },
+    {
+      "id": "B",
+      "workflow": "An analytics application uses a predictive model to forecast an operational metric in a user-facing decision workflow.",
+      "included": true,
+      "primary_category": "APP-C13",
+      "secondary_categories": [],
+      "facets": {"audience": "enterprise", "access_surface": "web", "ai_role": "predictive"},
+      "unknowns": ["industry", "language", "geography", "release", "plan"]
+    },
+    {
+      "id": "X",
+      "workflow": "A standalone prediction model and dataset without an identifiable user-facing application workflow.",
+      "included": false,
+      "exclusion": "A component or discovery lead, not an admitted application product; use inside an application remains unknown."
+    }
+  ],
+  "sightings": [
+    {"id": "s1", "candidate": "A", "category": "APP-C03"},
+    {"id": "s2", "candidate": "A", "category": "APP-C22"},
+    {"id": "s3", "candidate": "B", "category": "APP-C13"},
+    {"id": "s4", "candidate": "X", "category": "APP-C13"}
+  ],
+  "expected": {
+    "sightings": 4,
+    "excluded_sightings": 1,
+    "admitted_products_by_category": {"APP-C03": ["A"], "APP-C22": ["A"], "APP-C13": ["B"]},
+    "category_memberships": 3,
+    "distinct_admitted_products": ["A", "B"],
+    "offerings_established": 0,
+    "note": "These are fixture calculations, not coverage counters or proof of a deployed browse interface."
+  }
+}
