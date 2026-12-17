@@ -2,8 +2,10 @@
 
 > Recovery boundary (2026-12-08): the November execution record below is preserved
 > from the published donor. It was not rerun at that historical source pin during
-> this restoration. Current structural checks are separately dated below; neither
-> record is real pilot, permission or consumer-acceptance evidence.
+> this restoration. Structural checks are separately dated below, most recently
+> the 2026-12-17 boundary note. The 2026-12-08 section is a dated historical
+> observation, not current state. No record here is real pilot, permission or
+> consumer-acceptance evidence.
 
 Refs #87, #134, #135. Actual offline execution on 2026-11-17, Python 3.12.14,
 at clean code revision `7761ff612be585e23cfe0329eb14853d9096bec4`, before adding
@@ -146,6 +148,37 @@ The matrix remains identical to the donor. Actual pilot artifact slots and
 receiving receipts remain empty; no real export/publication or consumer command
 was run. The absent historical standalone taxonomy/export/publication commands
 are not reported as passing current checks.
+
+### Boundary note: 2026-12-17
+
+The 2026-12-08 observation above is preserved as dated history, and two of its
+statements no longer hold:
+
+- `acceptance-matrix.json` is no longer byte-identical to the November donor.
+  [PR #246](https://github.com/Pick-Your-AI/pick-your-ai-applications/pull/246)
+  changes only `selection_bound.order` (the proposed injective joint-assignment
+  rule, pending coordinator and non-author review) and the `missing` text of
+  `stages[0..2]` (timeless prerequisite wording). The November historical pins,
+  empty `selected_products`, null coverage percentage and empty artifact and
+  receipt slots are unchanged.
+- The export contract and validator described above as absent are present: the
+  [wire proposal](../../contracts/applications/v0/README.md),
+  [export schema](../../schemas/application-export.schema.json) and
+  [offline validator](../../scripts/validate_application_export.py) exist at the
+  README's 2026-12-12 readback pin `9a1deaf` and on main at `d5b3e3d`.
+  `data/source-use-decisions.json` and `research/foundations/source-policy.md`
+  are still absent.
+
+| Check performed on 2026-12-17, PR #246 branch with main `d5b3e3d` merged, Python 3.13 | Result | Evidence limit |
+| --- | --- | --- |
+| `python3 scripts/validate_applications.py` | Exit 0 | Structural intake validation only |
+| `python3 scripts/validate_planning.py` | Exit 0 | Taxonomy, planning and record-backed coverage integrity only |
+| `python3 -m unittest discover -s tests -v` | 344 tests, exit 0 | Existing offline repository tests, not real pilot execution |
+| `python3 scripts/validate_application_export.py` on `tests/fixtures/application_export/` | `valid.json` accepted only with `--allow-synthetic`; the three `invalid-*` fixtures rejected with and without it | Synthetic fixture behavior only; no real projection produced |
+
+These are offline structure and synthetic-fixture checks only. Actual
+capability, rights, selection, consumer acceptance and delivery remain
+unverified, and #134 stays open for its remaining acceptance criteria.
 
 ### Proposed pilot-only projection pin
 
