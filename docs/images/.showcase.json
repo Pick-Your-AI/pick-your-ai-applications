@@ -3,7 +3,7 @@
  "evidence": {
   "config_sha256": "300b5450ece5975a6c6b35a7550fd3e8921fad5cd5d31a727fdd69af2f4db4e1",
   "inputs": {
-   "description": "Source-linked research and delivery backlog for a comprehensive directory of end-user and enterprise AI applications, products, and services.",
+   "description": "Coordinate source-linked research and schemas for an evidence-backed directory of AI applications, tools and services.",
    "icon_sha256": "9e5698735942d7ea5ec1b26b6b3faee7b8fa294159b897520c375935d6a5a097",
    "language": "Python",
    "license": "MIT",
@@ -25,12 +25,7 @@
    "type": "workspace",
    "visibility": "public"
   },
-  "missing": [
-   "generation:docs/images/banner.png",
-   "generation:docs/images/card.svg",
-   "staged:docs/images/banner.png",
-   "staged:docs/images/card.svg"
-  ],
+  "missing": [],
   "outputs": {
    "README.md": {
     "sha256": "e473c4a078ade65dd5864456959634b97c5178206690c67229de1ebbd6985a3f"
@@ -46,9 +41,9 @@
   "scope": "recorded-outputs",
   "version": 1
  },
- "fingerprint": "a7f7e518eb980ff4f737280198709499c924bba5034a563afeb09f53a01aace4",
+ "fingerprint": "f297e7ece29b803160a53ea88c5bd689d09ebc78beaa936560917bc8d76589e3",
  "inputs": {
-  "description": "Source-linked research and delivery backlog for a comprehensive directory of end-user and enterprise AI applications, products, and services.",
+  "description": "Coordinate source-linked research and schemas for an evidence-backed directory of AI applications, tools and services.",
   "icon_sha256": "9e5698735942d7ea5ec1b26b6b3faee7b8fa294159b897520c375935d6a5a097",
   "language": "Python",
   "license": "MIT",
@@ -116,32 +111,22 @@
    ],
    "repository_id": 1430403712,
    "scale": 2,
-   "sha256": "1fc312f92151d28fbd7eb7219dca38e443a9f8a9a6b25a3b7950e4808059e33a",
-   "staged_description": {
-    "live_description_sha256": "e90bb2497745b9987907a5ff96c0dab771d14af970a776144a1f181d5c7ec3e8",
-    "sha256": "3a985bf88296194c65952abaf92991c5ddde122785070f6412a0b449f96be419",
-    "text": "Coordinate source-linked research and schemas for an evidence-backed directory of AI applications, tools and services."
-   }
+   "sha256": "1fc312f92151d28fbd7eb7219dca38e443a9f8a9a6b25a3b7950e4808059e33a"
   },
   "card.svg": {
    "bytes": 25260,
    "fingerprint": "f297e7ece29b803160a53ea88c5bd689d09ebc78beaa936560917bc8d76589e3",
    "repository_id": 1430403712,
-   "sha256": "72245c969d3b5aee3768011a9080cda08d671a5648380a88fff847833948e740",
-   "staged_description": {
-    "live_description_sha256": "e90bb2497745b9987907a5ff96c0dab771d14af970a776144a1f181d5c7ec3e8",
-    "sha256": "3a985bf88296194c65952abaf92991c5ddde122785070f6412a0b449f96be419",
-    "text": "Coordinate source-linked research and schemas for an evidence-backed directory of AI applications, tools and services."
-   }
+   "sha256": "72245c969d3b5aee3768011a9080cda08d671a5648380a88fff847833948e740"
   }
  },
  "provenance": {
-  "fingerprint": "a7f7e518eb980ff4f737280198709499c924bba5034a563afeb09f53a01aace4",
+  "fingerprint": "f297e7ece29b803160a53ea88c5bd689d09ebc78beaa936560917bc8d76589e3",
   "first_run_at": "2026-12-18T02:06:41Z",
-  "last_changed_at": "2026-12-18T02:08:37Z",
-  "last_run_at": "2026-12-18T02:08:37Z",
+  "last_changed_at": "2026-12-18T20:19:48Z",
+  "last_run_at": "2026-12-18T20:19:48Z",
   "publisher": "CompleteTech LLC",
-  "run_count": 2,
+  "run_count": 3,
   "skill": "github-showcase-skill",
   "skill_url": "https://github.com/CompleteTech-Skills/github-showcase-skill",
   "skill_version": "1.0.0",
