@@ -102,7 +102,10 @@ admitted claims has an empty `bindings` list; its archive manifest remains requi
 Every historical claim omitted now needs an event targeting that claim or one of
 its explicitly recorded dependencies: source IDs, rights decision IDs, subject ID
 and non-null `target.scope.offering_id`. Historical subject IDs must use the
-canonical namespace for their declared entity type. Historical offering scope must use the
+canonical namespace for their declared entity type. Each archived application
+release subject needs a concrete version. Its exact version must match every
+other binding for that release ID and the current release handle, if retained.
+Historical offering scope must use the
 canonical `offering:` namespace; another ID namespace is rejected and cannot
 contribute an offering dependency. For an offering subject, a non-null scoped
 offering ID must match the subject ID. Retiring a different offering cannot

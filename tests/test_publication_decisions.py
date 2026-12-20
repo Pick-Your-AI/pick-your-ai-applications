@@ -237,6 +237,49 @@ class PublicationDecisions(unittest.TestCase):
                 errors = self.errors(candidate)
                 self.assertTrue(any('every affected consumer' in error for error in errors), errors)
 
+    def test_retired_release_needs_a_concrete_archived_version(self):
+        target = self.payload['history'][0]['bindings'][0]['target']
+        target['subject'] = {'id': 'release:retired', 'entity_type': 'application_release'}
+        self.payload['projection']['withdrawals'][0]['target_id'] = 'release:retired'
+        self.payload['events'][0]['target_id'] = 'release:retired'
+        target['version'] = '1.0'
+        self.assertEqual(self.errors(), [])
+        for version in (None, ' ', '\u200b'):
+            with self.subTest(version=version):
+                target['version'] = version
+                self.rejected('historical release requires a concrete version')
+
+    def test_one_release_withdrawal_cannot_cover_conflicting_archived_versions(self):
+        history = self.payload['history']
+        target = history[0]['bindings'][0]['target']
+        target.update(subject={'id': 'release:retired', 'entity_type': 'application_release'},
+                      version='1.0')
+        self.payload['projection']['withdrawals'][0]['target_id'] = 'release:retired'
+        self.payload['events'][0]['target_id'] = 'release:retired'
+        prior = copy.deepcopy(history[0])
+        prior['release_id'] = 'export:synthetic/0'
+        prior['bindings'][0].update(claim_id='claim:earlier', claim_sha256='f' * 64)
+        history.insert(0, prior)
+        self.payload['events'][0]['affected_release_ids'].insert(0, prior['release_id'])
+        self.assertEqual(self.errors(), [])
+        target['version'] = '2.0'
+        self.rejected('conflicting versions for the same application release ID')
+
+    def test_archived_version_must_match_a_retained_release_handle_exactly(self):
+        target = self.payload['history'][0]['bindings'][0]['target']
+        subject = {'id': 'release:retained', 'entity_type': 'application_release'}
+        self.payload['projection']['entities'].append({
+            **subject, 'product_id': target['subject']['id'], 'version': '版本 2.1',
+        })
+        target.update(subject=subject, version='版本 2.1')
+        self.assertEqual(self.errors(), [])
+        target['version'] = '版本 2.1 '
+        self.assertEqual(self.errors(), [
+            'claim:old-name.target.version: conflicting versions for the same application release ID',
+        ])
+        target['subject'] = dict(subject, id='release:other')
+        self.assertEqual(self.errors(), [])
+
     def test_archived_offering_subject_must_match_explicit_scope(self):
         candidate = self.offering_withdrawal()
         target = candidate['history'][0]['bindings'][0]['target']

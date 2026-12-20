@@ -206,6 +206,8 @@ def validate_publication(payload, allow_synthetic=False):
     affected = {}
     historical_claims = []
     historical_identities = {}
+    release_versions = {item['id']: item['version'] for item in projection['entities']
+                        if item['entity_type'] == 'application_release'}
     consumer_identities = {}
     for rid, entry in history.items():
         if not rid.startswith('export:') or rid == release['id']:
@@ -232,6 +234,12 @@ def validate_publication(payload, allow_synthetic=False):
             if not subject['id'].startswith(PREFIXES[subject['entity_type']]):
                 fail(cid + '.target.subject.id', 'historical subject namespace must match entity type')
                 continue
+            if subject['entity_type'] == 'application_release':
+                version = target['version']
+                if not normalize_identity(version):
+                    fail(cid + '.target.version', 'historical release requires a concrete version')
+                elif release_versions.setdefault(subject['id'], version) != version:
+                    fail(cid + '.target.version', 'conflicting versions for the same application release ID')
             offering_id = target['scope']['offering_id']
             if offering_id is not None and not offering_id.startswith(PREFIXES['application_offering']):
                 fail(cid + '.scope.offering_id', 'historical offering must use offering: namespace')
