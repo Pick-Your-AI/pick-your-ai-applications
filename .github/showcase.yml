@@ -1,6 +1,9 @@
+# Showcase overrides (content only; colours and fonts come from the skill's brand data).
+for: Pick-Your-AI/pick-your-ai-applications
+icon: assets/icon.png
 chips:
   key:
     - AI directory
   attrs:
-    - Source-linked
-    - Research backlog
+    - Python
+    - MIT
