@@ -10,11 +10,11 @@ import sys
 from pathlib import Path
 
 try:
-    from .validate_applications import (PREFIXES, check_schema_vocabulary, date_value,
+    from .validate_applications import (PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
         load_json, normalize_identity, url_errors)
     from .application_export_json import json_value_errors, load_export_json, schema_errors
 except ImportError:
-    from validate_applications import (PREFIXES, check_schema_vocabulary, date_value,
+    from validate_applications import (PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
         load_json, normalize_identity, url_errors)
     from application_export_json import json_value_errors, load_export_json, schema_errors
 
@@ -172,6 +172,8 @@ def validate_export(payload, allow_synthetic=False) -> list[str]:
                     sid = verification['source_id']
                     if sid not in claim['source_ids'] or sources.get(sid, {}).get('authority') != 'independent' or normalize_identity(sources.get(sid, {}).get('publisher')) in primary_publishers:
                         fail(cid, 'second-source verification requires a cited independent publisher')
+                    elif sources[sid]['url'] in cited_primary_urls(claim, sources):
+                        fail(cid, 'independent second source must not reuse a cited primary source URL')
         elif verification is not None:
             fail(cid, 'unverified must not carry a verification receipt')
         if claim['evidence_grade'] == 'independent_measurement' and claim['verification_status'] != 'verified':
