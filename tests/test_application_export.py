@@ -332,6 +332,25 @@ class ApplicationExportTests(unittest.TestCase):
         claim['verification']['verified_on'] = '2026-10-23'
         self.rejected('predates candidate evidence or decision metadata')
 
+    def test_second_source_cannot_reuse_a_primary_url(self):
+        claim = self.payload['claims'][0]
+        field = self.payload['fields'][0]
+        second = dict(self.payload['sources'][0], id='source:lab', authority='independent',
+                      publisher='Synthetic Independent Lab')
+        self.payload['sources'].append(second)
+        claim['source_ids'].append(second['id'])
+        claim['verification_status'] = field['display_verification_status'] = 'verified'
+        claim['verification'] = dict(method='independent_second_source', independent=True,
+            verifier='synthetic-verifier', verified_on='2026-10-22', protocol_version=None,
+            receipt_url='https://review.example.invalid/test/1', source_id=second['id'],
+            limitations='Synthetic check only.')
+        self.payload['rights_decisions'].append(dict(self.payload['rights_decisions'][0],
+                                                    id='rights:lab', source_id=second['id']))
+        field['rights_decision_ids'].append('rights:lab')
+        self.rejected('must not reuse a cited primary source URL')
+        second['url'] = 'https://lab.example.invalid/report'
+        self.assertEqual([], self.errors())
+
     def test_pricing_field_cannot_be_retyped_or_replaced_with_scalar(self):
         for fact_type in ['pricing', 'identity']:
             for value in [0, False, None, [], {'amount': '0'}]:

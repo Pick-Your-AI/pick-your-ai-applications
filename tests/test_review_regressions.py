@@ -127,6 +127,24 @@ class ClaimIntegrityTests(unittest.TestCase):
         record['publication']['fields'][0]['display_verification_status'] = 'verified'
         return record
 
+    def test_reproduced_test_source_must_be_cited_and_cleared_for_display(self):
+        record = self.verified()
+        claim = record['claims'][0]
+        self.assertEqual([], self.check(record))  # No separate source ID is required.
+        claim['verification']['source_id'] = 'source:artifact'
+        self.rejected(record, 'verification source must resolve')
+        artifact = dict(record['sources'][0], id='source:artifact', url='https://lab.example.invalid/test')
+        record['sources'].append(artifact)
+        self.rejected(record, 'verification source must resolve')
+        claim['source_ids'].append(artifact['id'])
+        self.rejected(record, 'no current field-specific display rights')
+        record['rights_decisions'].append(dict(record['rights_decisions'][0],
+                                             id='rights:artifact', source_id=artifact['id']))
+        record['publication']['fields'][0]['rights_decision_ids'].append('rights:artifact')
+        self.assertEqual([], self.check(record))
+        artifact['state'] = 'withdrawn'
+        self.rejected(record, 'inactive source')
+
     def test_verifier_identity_is_normalized_against_researcher_and_vendor(self):
         for verifier in (' SYNTHETIC-RESEARCHER ', '@synthetic-researcher', ' SYNTHETIC VENDOR ', '  '):
             with self.subTest(verifier=verifier):
@@ -233,7 +251,10 @@ class ClaimIntegrityTests(unittest.TestCase):
         claim['verification'].update(method='independent_second_source', source_id=source['id'])
         record['publication'].update(state='notes', fields=[])
         self.rejected(record, 'independent source publisher')
-        source['publisher'] = 'Synthetic Independent Lab'; self.assertEqual([], self.check(record))
+        source['publisher'] = 'Synthetic Independent Lab'
+        self.rejected(record, 'must not reuse a cited primary source URL')
+        source['url'] = 'https://lab.example.invalid/report'
+        self.assertEqual([], self.check(record))
 
     def test_null_pending_review_date_remains_valid(self):
         record = fixture(); record['publication']['state'] = 'notes'; record['publication']['fields'] = []

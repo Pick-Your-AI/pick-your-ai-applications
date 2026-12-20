@@ -261,6 +261,12 @@ def unique_map(items, key, path, errors):
     return result
 
 
+def cited_primary_urls(claim, sources):
+    """Compare exact locators on this claim without fetching or rewriting evidence."""
+    return {sources[sid]["url"] for sid in claim["source_ids"]
+            if sid in sources and sources[sid]["authority"] == "primary"}
+
+
 def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None):
     as_of = as_of or dt.datetime.now(dt.timezone.utc).date()
     schema = load_json(SCHEMA_DIR / "application.schema.json")
@@ -404,14 +410,19 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
                 url_errors(verification["receipt_url"], path + ".receipt_url", errors, synthetic)
                 if not has_substantive_content(verification["limitations"]):
                     fail(errors, path, "verification receipts require their limitations")
-                if verification["method"] == "reproduced_test" and not has_substantive_content(verification["protocol_version"]):
-                    fail(errors, path, "reproduced tests require a pinned protocol version")
-                if verification["method"] == "independent_second_source":
-                    vs = verification["source_id"]
+                vs = verification["source_id"]
+                if verification["method"] == "reproduced_test":
+                    if not has_substantive_content(verification["protocol_version"]):
+                        fail(errors, path, "reproduced tests require a pinned protocol version")
+                    if vs is not None and (vs not in sources or vs not in claim["source_ids"]):
+                        fail(errors, path, "verification source must resolve to evidence cited by this claim")
+                elif verification["method"] == "independent_second_source":
                     if vs not in sources or sources.get(vs, {}).get("authority") != "independent" or vs not in claim["source_ids"]:
                         fail(errors, path, "second-source verification needs a cited independent source")
                     elif normalize_identity(sources[vs]["publisher"]) in {normalize_identity(identity["vendor_name"]), *(normalize_identity(sources[s]["publisher"]) for s in claim["source_ids"] if s in sources and sources[s]["authority"] == "primary")}:
                         fail(errors, path, "independent source publisher cannot be the product vendor or primary publisher")
+                    elif sources[vs]["url"] in cited_primary_urls(claim, sources):
+                        fail(errors, path, "independent second source must not reuse a cited primary source URL")
         elif verification is not None:
             fail(errors, path, "unverified claims must not carry a verification receipt")
         if claim["evidence_grade"] == "independent_measurement":
