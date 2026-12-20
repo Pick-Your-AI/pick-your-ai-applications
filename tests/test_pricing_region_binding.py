@@ -64,6 +64,22 @@ class PricingRegionBindingTests(unittest.TestCase):
                         else:
                             self.assertEqual([], result)
 
+    def test_known_price_requires_substantive_regions_meter_and_commitment(self):
+        for blank in (' ', '\t', '\u00a0', '\u200b', '\ufeff', ' \u2060\t'):
+            for patch in ({'regions': [blank]}, {'regions': ['US', blank]},
+                          {'meter': blank}, {'commitment': blank}):
+                with self.subTest(patch=patch):
+                    self.app, self.price = price_fixture()
+                    for claim in (self.app['claims'][0], self.price['claim']):
+                        claim['value'].update(patch)
+                    for errors in self.check_both():
+                        self.assertTrue(any('known price needs currency, region' in e for e in errors), errors)
+
+    def test_known_price_preserves_nonblank_terms(self):
+        for claim in (self.app['claims'][0], self.price['claim']):
+            claim['value'].update(regions=['US', 'CA'], meter=' seat-month ', commitment='monthly')
+        self.assertEqual(([], []), self.check_both())
+
     def test_unrelated_claim_values_do_not_gain_pricing_semantics(self):
         record = fixture()
         record['claims'][0]['scope']['region'] = 'DE'

@@ -173,6 +173,16 @@ def has_substantive_content(value):
     return bool(normalize_identity(value))
 
 
+def has_known_price_context(price):
+    """Check a schema-valid price without changing the recorded terms."""
+    return (
+        bool(price["currency"] and price["billing_period"] and price["regions"])
+        and all(has_substantive_content(region) for region in price["regions"])
+        and has_substantive_content(price["meter"])
+        and has_substantive_content(price["commitment"])
+    )
+
+
 def load_json(path):
     """Reject ambiguous object keys and non-JSON numbers before applying gates."""
     def unique_pairs(pairs):
@@ -461,7 +471,7 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
                 fail(errors, path, "pricing is current-state, never timeless")
             if value["amount_status"] == "known" and value["amount"] is None:
                 fail(errors, path, "known price requires a decimal amount, including sourced zero")
-            if value["amount_status"] == "known" and (not value["currency"] or not value["regions"] or not value["billing_period"] or not value["meter"] or not value["commitment"]):
+            if value["amount_status"] == "known" and not has_known_price_context(value):
                 fail(errors, path, "known price needs currency, region, meter, period and commitment")
             if value["amount_status"] != "known" and value["amount"] is not None:
                 fail(errors, path, "unknown/contact-sales/custom price must not invent an amount")

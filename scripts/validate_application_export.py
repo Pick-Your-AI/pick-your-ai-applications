@@ -11,11 +11,11 @@ from pathlib import Path
 
 try:
     from .validate_applications import (PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
-        load_json, normalize_identity, url_errors)
+        has_known_price_context, load_json, normalize_identity, url_errors)
     from .application_export_json import json_value_errors, load_export_json, schema_errors
 except ImportError:
     from validate_applications import (PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
-        load_json, normalize_identity, url_errors)
+        has_known_price_context, load_json, normalize_identity, url_errors)
     from application_export_json import json_value_errors, load_export_json, schema_errors
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -197,7 +197,7 @@ def validate_export(payload, allow_synthetic=False) -> list[str]:
                 if region is not None and price['regions'] and region not in price['regions']:
                     fail(cid, 'explicit claim region contradicts the price regions')
                 if price['amount_status'] == 'known':
-                    if price['amount'] is None or any(not price[k] for k in ['currency','regions','billing_period','meter','commitment']):
+                    if price['amount'] is None or not has_known_price_context(price):
                         fail(cid, 'known price requires decimal amount, currency, region, period, meter and commitment')
                 elif price['amount'] is not None:
                     fail(cid, 'unknown/custom/contact-sales amount must remain null')

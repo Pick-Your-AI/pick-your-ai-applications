@@ -362,6 +362,15 @@ class ApplicationExportTests(unittest.TestCase):
         self.payload['claims'][2]['fact_type'] = 'identity'
         self.rejected('pricing.observation requires pricing fact_type')
 
+    def test_known_export_price_rejects_blank_context(self):
+        claim = self.payload['claims'][2]
+        price = dict(claim['value'], amount_status='known', amount='0', currency='EUR',
+                     regions=['DE'], billing_period='month', meter='seat', commitment='monthly')
+        for patch in ({'regions': ['DE', '\u200b']}, {'meter': ' '}, {'commitment': '\ufeff'}):
+            with self.subTest(patch=patch):
+                claim['value'] = {**price, **patch}
+                self.rejected('known price requires decimal amount')
+
     def test_explicit_price_regions_cannot_contradict_claim_scope(self):
         claim = self.payload['claims'][2]
         claim['value'].update(amount_status='known', amount='0', currency='EUR', regions=['DE'],
