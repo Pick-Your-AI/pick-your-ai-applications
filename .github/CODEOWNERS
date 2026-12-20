@@ -1,7 +1,15 @@
-# Bootstrap review routing; repository access remains governed by organization teams.
-# The currently authenticated organization owner's login is confirmed; this file is
-# not evidence of a non-author approval or an enforced branch ruleset.
-* @CompleteDotTech
+# Vocabulary review routing (#185, Knowledge-Base#8/#10).
+# The lead team and @PossumXI are named for the vocabulary foundation.
+# Repository access follows organization team grants. Branch protection
+# separately determines whether CODEOWNER review is required.
+* @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/INDEX.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/GLOSSARY.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/ROADMAP.md @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/llms.txt @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/schemas/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/taxonomy/ @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
+/.github/CODEOWNERS @Pick-Your-AI/lead-maintainers-ai-applications @PossumXI @CompleteDotTech
 
 # Brand-check exceptions need a review from this repository's lead maintainers
 # and the brand kit owners (pick-your-ai-brand-kit decision 0005). A kit owner without write
