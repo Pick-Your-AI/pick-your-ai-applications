@@ -54,7 +54,9 @@ Separate `data/pricing/*.json` records use [the pricing-record envelope](../sche
 
 If a pricing claim has an explicit non-null scope region and a nonempty price-region list, that region must be an exact member of the list. No case folding, aliases, wildcard interpretation or geographic containment is inferred. A null scope or empty region list remains subject to the existing unknown/known-amount gates.
 
-A known numeric amount requires a decimal string, currency, region, billing period, meter and commitment. Decimal strings avoid binary floating-point ambiguity. A sourced free price may be `"0"`; an undisclosed, custom or contact-sales price has `amount: null` with its appropriate `amount_status`. Missing currency, quotas, tax treatment, included allowances or overage details remain explicitly unknown. Promotional conditions, minimum seats, term commitments and tax status are not silently omitted from comparisons. A price observation is dated and does not establish a full total-cost estimate.
+A known numeric amount requires a decimal string, currency, region, billing period, meter and commitment. For these amounts, intake and export reject any region, meter or commitment containing only whitespace or invisible formatting characters.
+
+Decimal strings avoid binary floating-point ambiguity. A sourced free price may be `"0"`. An undisclosed, custom or contact-sales price has `amount: null` with its appropriate `amount_status`. Missing currency, quotas, tax treatment, included allowances or overage details remain explicitly unknown. Promotional conditions, minimum seats, term commitments and tax status are not silently omitted from comparisons. A price observation is dated and does not establish a full total-cost estimate.
 
 ## Source use and publication
 
