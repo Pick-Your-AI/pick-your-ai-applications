@@ -451,11 +451,15 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
             control_state = claim["value"]["state"]
             if control_state.get("documented_status") == "explicitly_unavailable" and "configuration_status" in control_state:
                 fail(errors, path + ".value.state", "explicitly_unavailable cannot also carry configuration_status; omit configuration_status or record separately scoped claims")
-        if claim["fact_type"] == "pricing" and claim["value_status"] == "known":
+        if claim["field"] == "pricing.observation" and claim["fact_type"] != "pricing":
+            fail(errors, path, "pricing.observation requires pricing fact_type")
+        # Both statuses can reach export, where a price must be an observation object.
+        if claim["fact_type"] == "pricing" and claim["value_status"] in {"known", "unsupported"}:
             value = claim["value"]
             price_schema = load_json(SCHEMA_DIR / "pricing.schema.json")
-            errors.extend(schema_errors(value, price_schema, path + ".value"))
-            if not isinstance(value, dict) or schema_errors(value, price_schema):
+            price_errors = schema_errors(value, price_schema, path + ".value")
+            if price_errors:
+                errors.extend(price_errors)
                 continue
             date_value(value["effective_on"], path + ".value.effective_on", errors, as_of)
             if refs.get(value["offering_id"]) != "application_offering":
