@@ -48,7 +48,7 @@ The validator rejects future check/access/review dates and impossible dates. It 
 
 ## Pricing and business terms
 
-Pricing observations use the separate [pricing schema](../schemas/pricing.schema.json) within a pricing claim's value. They reference an exact application offering. This application contract is separate from the frozen component Pricebook v1 and does not extend its units or billing semantics.
+Pricing observations use the separate [pricing schema](../schemas/pricing.schema.json) within a pricing claim's value. They reference an exact application offering. The reserved field `pricing.observation` requires `fact_type: pricing` at intake and export. A price cannot be recorded as the boolean `false`. This application contract is separate from the frozen component Pricebook v1 and does not extend its units or billing semantics.
 
 Separate `data/pricing/*.json` records use [the pricing-record envelope](../schemas/pricing-record.schema.json): an immutable observation ID, canonical application ID, offering ID, one pricing claim, its source evidence, rights decisions and publication manifest. The canonical application must exist and declare that exact offering. Standalone price evidence uses the same claim/review/rights validation as embedded claims; a price file cannot bypass those gates. Do not duplicate the same observation in both locations. A published standalone price also requires an admitted parent application.
 

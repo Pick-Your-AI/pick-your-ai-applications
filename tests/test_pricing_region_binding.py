@@ -80,6 +80,28 @@ class PricingRegionBindingTests(unittest.TestCase):
             claim['value'].update(regions=['US', 'CA'], meter=' seat-month ', commitment='monthly')
         self.assertEqual(([], []), self.check_both())
 
+    def test_reserved_price_cannot_skip_validation_by_changing_fact_type(self):
+        claim = self.app['claims'][0]
+        claim['field'] = 'pricing.observation'
+        self.app['rights_decisions'][0]['fields'] = [claim['field']]
+        claim['scope']['offering_id'] = claim['subject']['id']
+        self.assertEqual([], v.validate_record(self.app, as_of=AS_OF, allow_synthetic=True))
+        claim['value'].update(amount_status='contact_sales', amount=None)
+        self.assertEqual([], v.validate_record(self.app, as_of=AS_OF, allow_synthetic=True))
+
+        claim['fact_type'] = 'identity'
+        for amount in (None, '0'):
+            with self.subTest(amount=amount):
+                claim['value']['amount'] = amount
+                errors = v.validate_record(self.app, as_of=AS_OF, allow_synthetic=True)
+                self.assertTrue(any('pricing.observation requires pricing fact_type' in e for e in errors), errors)
+
+    def test_explicit_negative_cannot_stand_in_for_a_price(self):
+        for claim in (self.app['claims'][0], self.price['claim']):
+            claim.update(value_status='unsupported', value=False, explicit_negative_evidence=True)
+        for errors in self.check_both():
+            self.assertTrue(any('.value: expected type object' in e for e in errors), errors)
+
     def test_unrelated_claim_values_do_not_gain_pricing_semantics(self):
         record = fixture()
         record['claims'][0]['scope']['region'] = 'DE'
