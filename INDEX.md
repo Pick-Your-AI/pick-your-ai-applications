@@ -78,7 +78,8 @@ record); the pricing directory still holds no records.
 | Path | What it defines |
 | --- | --- |
 | `templates/` | Conflict record, discovery log, research note, trust assessment templates |
-| `.github/ISSUE_TEMPLATE/` | Correction and research issue forms |
+| `.github/ISSUE_TEMPLATE/` | Application candidate, correction and research issue forms |
+| `docs/CONTRIBUTOR_INTAKE.md` | Which form to use for nominations, evidence and corrections, and what each one needs |
 | `.github/pull_request_template.md` | Pull request checklist |
 | `scripts/validate_applications.py`, `scripts/validate_planning.py`, `scripts/validate_application_export.py` | Validators that enforce the schema/policy vocabulary |
 | `scripts/coverage_membership.py`, `scripts/coverage_dates.py`, `scripts/application_export_json.py`, `scripts/render_backlog.py`, `scripts/provision_github.py` | Coverage, export, backlog rendering and provisioning helpers |

@@ -1,0 +1,44 @@
+name: Application candidate or public evidence
+description: Nominate a product or contribute scoped public evidence; unknowns are welcome.
+title: "[Candidate] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        A nomination is a discovery lead, not verification or guaranteed inclusion.
+        Use public links and original descriptions. Do not include secrets, personal
+        contact details, private attachments, recordings or copied source material.
+        For sensitive evidence, follow SECURITY.md. Write Unknown when a fact is unresolved.
+  - type: input
+    id: canonical_url
+    attributes:
+      label: Product name and canonical public URL
+      description: If identity is unresolved, say Unknown and link the public discovery source. Do not include authenticated or token-bearing URLs.
+    validations:
+      required: true
+  - type: textarea
+    id: product_distinction
+    attributes:
+      label: Product distinction and proposed category
+      description: Explain the end-user workflow and whether this is a product, suite, feature, offering or component. Link an existing record or duplicate issue if known; Unknown is acceptable.
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Scoped claims, public sources and actual access dates
+      description: For each claim, give its primary URL, actual access date and product/version/plan/platform/region/language conditions, or Unknown. Distinguish vendor statements, documentation and independent tests. Unread links are leads; failed access is not a negative finding.
+    validations:
+      required: true
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: Material affiliation and model assistance
+      description: State none, the relationship kind and affected public product IDs, or that disclosure is unresolved/declined. Include model assistance if used. Do not include personal contact details, contract terms or amounts.
+    validations:
+      required: true
+  - type: textarea
+    id: gaps
+    attributes:
+      label: Unknowns, source-use limits and next useful check
+      description: Mention access failures or reuse restrictions. A public URL does not grant permission to copy, publish or export its contents. No product test or paid access is requested.
