@@ -73,6 +73,19 @@ class ClaimIntegrityTests(unittest.TestCase):
         errors = self.check(record)
         self.assertTrue(any(fragment in error for error in errors), errors)
 
+    def test_source_publisher_must_not_be_blank(self):
+        for authority in ('primary', 'independent', 'secondary'):
+            for publisher in (' ', '\u200b', '@'):
+                with self.subTest(authority=authority, publisher=repr(publisher)):
+                    record = fixture()
+                    record['sources'].append(dict(record['sources'][0], id='source:extra',
+                                                  authority=authority, publisher=publisher))
+                    self.rejected(record, 'sources.source:extra.publisher: publisher must not be blank')
+        for publisher in ('  Synthetic Publisher ', '出版社', 'A\u200dB', '@synthetic-publisher'):
+            with self.subTest(publisher=repr(publisher)):
+                record = fixture(); record['sources'][0]['publisher'] = publisher
+                self.assertEqual([], self.check(record))
+
     def test_scoped_offering_must_exist_and_have_offering_type(self):
         for offering in ('offering:invented', 'vendor:synthetic', 'app:synthetic-not-a-product'):
             with self.subTest(offering=offering):
@@ -255,6 +268,10 @@ class ClaimIntegrityTests(unittest.TestCase):
         self.rejected(record, 'must not reuse a cited primary source URL')
         source['url'] = 'https://lab.example.invalid/report'
         self.assertEqual([], self.check(record))
+        for publisher in (' ', '\u200b', '@'):
+            with self.subTest(publisher=repr(publisher)):
+                source['publisher'] = publisher
+                self.rejected(record, 'publisher must not be blank')
 
     def test_null_pending_review_date_remains_valid(self):
         record = fixture(); record['publication']['state'] = 'notes'; record['publication']['fields'] = []

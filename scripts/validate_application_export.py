@@ -202,6 +202,8 @@ def validate_export(payload, allow_synthetic=False) -> list[str]:
                 elif price['amount'] is not None:
                     fail(cid, 'unknown/custom/contact-sales amount must remain null')
     for sid, source in sources.items():
+        if not normalize_identity(source['publisher']):
+            fail(sid + '.publisher', 'publisher must not be blank')
         date(source['accessed_on'], sid + '.accessed_on')
         url(source['url'], sid + '.url')
     for rid, right in rights.items():
