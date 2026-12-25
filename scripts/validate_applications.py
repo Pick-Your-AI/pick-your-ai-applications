@@ -559,17 +559,22 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
             if sid in sources and sources[sid]["state"] != "active":
                 fail(errors, "publication", "inactive source cannot support publication")
             for use in field["uses"]:
-                authorized = False
+                authorized = conflicting = False
                 for rid in field["rights_decision_ids"]:
                     right = rights.get(rid)
                     if right is None:
                         fail(errors, "publication", "unknown rights decision " + rid)
                         continue
                     expires = right["expires_on"]
-                    if right["decision"] == "allowed" and right["source_id"] == sid and claim["field"] in right["fields"] and use in right["uses"] and (expires is None or expires >= as_of.isoformat()):
+                    covers = right["source_id"] == sid and claim["field"] in right["fields"] and use in right["uses"]
+                    if covers and right["decision"] != "allowed":
+                        conflicting = True
+                    elif covers and (expires is None or expires >= as_of.isoformat()):
                         authorized = True
                 if not authorized:
                     fail(errors, "publication", f"no current field-specific {use} rights for {cid} / {sid}")
+                elif conflicting:
+                    fail(errors, "publication", f"conflicting {use} rights for {cid} / {sid}; list only the decision that applies now")
     if publication["state"] == "published":
         if publication["release_url"] is None or publication["consumer_acceptance_url"] is None:
             fail(errors, "publication", "published requires immutable release and consumer acceptance receipts")
