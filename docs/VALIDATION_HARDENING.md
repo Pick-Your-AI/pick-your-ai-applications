@@ -92,11 +92,16 @@ rejected: a product with an unknown publisher stays a research note.
 `acceptance_receipts` remains an empty array for the zero-start ledger. Nonempty
 entries must be objects with `receipt_url`, `artifact_commit`, `consumer_commit`,
 `product_ids`, `category_id`, `reviewer` and `accepted_on`. Receipt URLs identify a
-canonical GitHub PR/issue decision or a file at a 40-character immutable commit.
-Both commit fields are exact lowercase 40-character hashes. Product IDs are unique
-canonical `app:` IDs, the category matches the row, and the acceptance date is real
-and nonfuture. The union of receipt product IDs must equal `published_product_count`;
-a truthy string or the same product repeated cannot support an inflated count.
+canonical GitHub PR/issue decision (optionally with a GitHub comment or review
+anchor) or a file at a 40-character immutable commit without query parameters,
+arbitrary or blob fragments, or dot/empty path segments; duplicate detection folds
+repository owner/name casing and percent-encoded blob paths. Both commit fields are
+exact lowercase 40-character hashes. `reviewer` rejects blank, whitespace-only,
+control-character, invisible-format-character and lone-`@` values. Product IDs are
+unique canonical `app:` IDs, the category matches the row, and the acceptance date
+is real, nonfuture and no later than the ledger `snapshot_date`. The union of receipt
+product IDs must equal `published_product_count`; a truthy string or the same product
+repeated cannot support an inflated count.
 
 These checks examine declared metadata only. Actual acceptance, artifact content
 and public website readback remain independently reviewed delivery evidence.
