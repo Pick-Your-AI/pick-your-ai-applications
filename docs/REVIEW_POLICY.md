@@ -85,7 +85,7 @@ Read back on 2026-11-03 by a repository admin, so the bypass actors are visible:
 
 The empty result recorded on #66 was observed before these rulesets were created on 2026-10-23.
 
-Ruleset 25725543 changed on 2026-12-22 and now requires two approvals. All four rulesets were read again on 2026-12-24 without admin access, so the Bypass column still shows the 2026-11-03 reading.
+Ruleset 25725543 changed on 2026-12-22 and now requires two approvals. All four rulesets were read again on 2026-12-26 without admin access, so the Bypass column still shows the 2026-11-03 reading.
 
 | Ruleset (ID, last updated) | Applies to | Enforces | Bypass |
 | --- | --- | --- | --- |
