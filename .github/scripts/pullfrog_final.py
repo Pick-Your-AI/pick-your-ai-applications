@@ -111,13 +111,18 @@ def start():
             and check["external_id"] == ext and check["conclusion"] == "success"):
         prior = producer_run(check)
         if prior:
-            previous_run = request("GET", f"actions/runs/{prior}")
-            if (previous_run["path"] == ".github/workflows/pullfrog-final.yml"
-                    and previous_run["event"] == "workflow_dispatch"
-                    and previous_run["head_branch"] == c["base_ref"]
-                    and previous_run["head_sha"] == c["base_sha"]
-                    and previous_run["conclusion"] == "success"
-                    and verified_previous_check(check, prior, c)):
+            try:
+                previous_run = request("GET", f"actions/runs/{prior}")
+                verified = (previous_run["path"] == ".github/workflows/pullfrog-final.yml"
+                            and previous_run["event"] == "workflow_dispatch"
+                            and previous_run["head_branch"] == c["base_ref"]
+                            and previous_run["head_sha"] == c["base_sha"]
+                            and previous_run["conclusion"] == "success"
+                            and verified_previous_check(check, prior, c))
+            except (KeyError, TypeError, ValueError, OSError, subprocess.SubprocessError):
+                # A cache lookup is optional; only reuse a fully verified result.
+                verified = False
+            if verified:
                 output("cached", "true")
                 return
     check = request("POST", "check-runs", {"name": CHECK_NAME, "head_sha": c["head_sha"],

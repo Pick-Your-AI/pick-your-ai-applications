@@ -4,6 +4,7 @@ import io
 import json
 import os
 from pathlib import Path
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -45,6 +46,46 @@ class PullfrogFinalCanonicalUrlTests(unittest.TestCase):
         workflow = (ROOT / '.github' / 'workflows' / 'pullfrog-final.yml').read_text(encoding='utf-8')
         publish_section = workflow.split('Publish the verdict for the exact candidate', 1)[1]
         self.assertIn('PULLFROG_REVIEW_FOCUS: ${{ vars.PULLFROG_REVIEW_FOCUS }}', publish_section)
+
+    def test_start_registers_when_previous_verification_fails(self):
+        pf = load_pullfrog_final(self.base_env)
+        context = {'pr': 268, 'base_ref': 'main', 'base_sha': 'b' * 40, 'head_sha': 'a' * 40}
+        previous_run = {'path': '.github/workflows/pullfrog-final.yml', 'event': 'workflow_dispatch',
+                        'head_branch': 'main', 'head_sha': context['base_sha'], 'conclusion': 'success'}
+        env = {**self.base_env, 'DEFAULT_BRANCH': 'main', 'GITHUB_SHA': context['base_sha']}
+        for canonical in (False, True):
+            for failure in ('run_timeout', 'run_error', 'missing_field', 'attestation_timeout', 'unverified', 'verified'):
+                with self.subTest(canonical=canonical, failure=failure):
+                    check = {'id': 123, 'app': {'id': pf.ACTIONS_APP_ID},
+                             'external_id': pf.check_key(context), 'conclusion': 'success',
+                             'details_url': pf.canonical_check_url({'id': 123}) if canonical else pf.RUN_URL,
+                             'output': {'text': f'Workflow run: {pf.RUN_URL}'}}
+                    def request(method, path, body=None):
+                        if path.startswith('commits/'):
+                            return {'total_count': 1, 'check_runs': [check]}
+                        if path.startswith('actions/runs/'):
+                            if failure == 'run_timeout':
+                                raise subprocess.TimeoutExpired('gh', 45)
+                            if failure == 'run_error':
+                                raise ValueError('API failed')
+                            return {} if failure == 'missing_field' else previous_run
+                        if method == 'POST' and path == 'check-runs':
+                            return {'id': 456}
+                        self.fail(f'Unexpected request: {method} {path}')
+
+                    attestation = (subprocess.TimeoutExpired('gh', 45) if failure == 'attestation_timeout'
+                                   else failure == 'verified')
+                    with mock.patch.dict(os.environ, env), mock.patch.dict(sys.modules, {'pullfrog_context': mock.Mock()}), \
+                         mock.patch.object(pf, 'capture_context', return_value=context), \
+                         mock.patch.object(pf, 'request', side_effect=request) as api, \
+                         mock.patch.object(pf, 'verified_previous_check', side_effect=attestation if isinstance(attestation, Exception) else None,
+                                           return_value=attestation), \
+                         mock.patch.object(pf, 'packet_digest', return_value='digest'), \
+                         mock.patch.object(pf, 'output') as output:
+                        pf.start()
+                    posts = [call for call in api.call_args_list if call.args[0] == 'POST']
+                    self.assertEqual(len(posts), 0 if failure == 'verified' else 1)
+                    output.assert_any_call('cached', 'true' if failure == 'verified' else 'false')
 
     def test_finish_accepts_canonical_check_url_with_matching_focus_log_and_rejects_mismatch(self):
         pf = load_pullfrog_final(self.base_env)
