@@ -4,11 +4,13 @@
 
 Version 1.1 · Adoption: effective when this revision is independently reviewed and merged · Refs #66 (tasks #92, #93) · Organization rules: [.github CONTRIBUTING](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md)
 
-This adoption covers the local review workflow and role definition only. It does not adopt product claims, grant source-use rights, accept external handoffs, or change GitHub rulesets. The required non-author approval and latest-push review still gate this policy change itself.
+This adoption covers the local review workflow and role definition only. It does not adopt product claims, grant source-use rights, accept external handoffs, or change GitHub rulesets. The required two non-author approvals and latest-push review still gate this policy change itself.
 
 Reviews keep the directory truthful and commercially neutral. A review checks the evidence, not the reputation of the contributor or the product.
 
 ## Who reviews what
+
+The table specifies required reviewers and roles in addition to the default-branch merge threshold below. The role requirements may be satisfied by the same reviewers whose approvals meet the threshold, provided they qualify. When required reviewers are not among those two, additional approvals may be needed; each affected receiving owner must also review a decision record or policy change. Shared-use changes also need research #40 review as specified below.
 
 | Change | Required review | Notes |
 | --- | --- | --- |
@@ -20,8 +22,9 @@ Reviews keep the directory truthful and commercially neutral. A review checks th
 | Synthetic test fixtures | One non-author reviewer | Fixtures stay in `tests/fixtures/` and never count as research |
 
 All of these follow the organization rule:
-- one approval from someone other than the author;
+- two distinct non-author approvals;
 - approval of the latest push by someone other than its pusher;
+- any required checks;
 - a merge by a maintainer.
 
 **Application research reviewer.** This is a non-author who has read the contract and this policy, discloses as below, and either belongs to this repository's maintainer or lead team or is named on the PR by a maintainer. CODEOWNERS routes every path to one login (`.github/CODEOWNERS`); that routes requests, and it neither grants nor proves the role.
@@ -78,7 +81,7 @@ Contributors and reviewers state their affiliations, or that they have none, in 
 
 ## Enforcement status
 
-Read back on 2026-11-03 by a repository admin, so the bypass actors are visible:
+The following is a historical snapshot read back on 2026-11-03 by a repository admin, so the bypass actors are visible. Its one-approval count is not the current threshold described above; inspect the active rules before merging:
 - `GET /repos/Pick-Your-AI/pick-your-ai-applications/rulesets` for the list;
 - `GET /repos/Pick-Your-AI/pick-your-ai-applications/rulesets/{id}` for each ruleset's rules and bypass actors;
 - the GraphQL `bypassActors` field for the role names.

@@ -14,6 +14,8 @@ The [organization policy](https://github.com/Pick-Your-AI/.github/blob/main/CONT
 
 ## Kinds of contribution (task #92)
 
+Every PR to the default branch needs the two distinct non-author approvals above. The Review column specifies the required reviewers and roles as well; role requirements may be satisfied by the same reviewers whose approvals meet the threshold, provided they qualify. When required reviewers are not among those two, additional approvals may be needed; each affected receiving owner must also review a decision record. See the [review policy](docs/REVIEW_POLICY.md) for other change types and review requirements.
+
 | Kind | Where | Completeness | Review | Coverage counters it can change (`coverage/ledger.json`) |
 | --- | --- | --- | --- | --- |
 | **Research note** | `research/notes/` | Incomplete is fine; unknowns stay explicit | One non-author reviewer | `candidate_sightings_count` only. A note never admits a record |
