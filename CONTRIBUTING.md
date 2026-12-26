@@ -1,6 +1,6 @@
 # Contributing
 
-The [organization policy](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) governs access, branches, reviews and merges. Use `contrib/<login>/<topic>` for early contributor branches. A PR to the default branch needs a non-author approval, approval of the latest push by someone other than the person who pushed it, and any required checks. Access is managed through authorized teams; CODEOWNERS alone is not an access grant or enforcement mechanism.
+The [organization policy](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) governs access, branches, reviews and merges. Use `contrib/<login>/<topic>` for early contributor branches. A PR to the default branch needs approvals from two different reviewers other than the author, approval of the latest push by someone other than the person who pushed it, and any required checks. Access is managed through authorized teams; CODEOWNERS alone is not an access grant or enforcement mechanism.
 
 ## Workflow
 
