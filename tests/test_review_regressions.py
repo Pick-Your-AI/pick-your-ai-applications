@@ -225,6 +225,23 @@ class ClaimIntegrityTests(unittest.TestCase):
                 record = fixture(); record['rights_decisions'][0]['reviewer'] = reviewer
                 self.rejected(record, 'allowed source use requires reviewer and decision receipt')
 
+    def test_allowed_right_cannot_hide_another_decision_for_the_same_use(self):
+        for decision in ('denied', 'unknown', 'unclear'):
+            for change in ({}, {'source_id': 'source:other'}, {'fields': ['capability.other']}, {'uses': ['cache']}):
+                with self.subTest(decision=decision, change=change):
+                    record = fixture()
+                    record['sources'].append(dict(record['sources'][0], id='source:other'))
+                    record['rights_decisions'].append({**record['rights_decisions'][0], 'id': 'rights:other',
+                                                      'decision': decision, **change})
+                    self.assertEqual([], self.check(record))  # Kept as history, not selected.
+                    selected = record['publication']['fields'][0]['rights_decision_ids']
+                    for order in (['rights:display', 'rights:other'], ['rights:other', 'rights:display']):
+                        selected[:] = order
+                        if change:
+                            self.assertEqual([], self.check(record))
+                        else:
+                            self.rejected(record, 'conflicting display rights for claim:capability / source:documentation')
+
     def test_estimate_requires_substantive_method_and_limitations(self):
         valid = fixture(); valid['claims'][0]['evidence_grade'] = 'estimate'
         valid['claims'][0]['method_and_limitations'] = 'Synthetic estimate assumes monthly usage and excludes taxes.'
