@@ -6,15 +6,18 @@ import json
 import argparse
 import math
 import datetime as dt
-from urllib.parse import urlsplit
+import unicodedata
+from urllib.parse import unquote, urlsplit
 import re
 from collections import Counter
 from pathlib import Path
 
 try:
     from .coverage_dates import resolve_as_of, validate_coverage_dates
+    from .validate_applications import normalize_identity
 except ImportError:
     from coverage_dates import resolve_as_of, validate_coverage_dates
+    from validate_applications import normalize_identity
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -24,8 +27,59 @@ def unique(values, description):
         raise ValueError(f"duplicate {description}")
 
 
-def validate_coverage_receipts(row, as_of):
+def _canonical_receipt_url_key(locator):
+    """Validate a canonical GitHub receipt URL and return its deduplication key."""
+    if (not isinstance(locator, str)
+            or any(ord(c) <= 32 or ord(c) == 127 or c.isspace()
+                   or unicodedata.category(c) in ('Cc', 'Cf') for c in locator)
+            or '\\' in locator):
+        raise ValueError('coverage receipt needs a canonical URL without whitespace or controls')
+    try:
+        parts = urlsplit(locator)
+    except ValueError:
+        raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL') from None
+    # Project decisions live in GitHub. Accept a reviewed PR/issue decision
+    # (or its GitHub comment/review anchor) or an immutable committed receipt;
+    # a general webpage is not a receipt.
+    expected = f'https://github.com{parts.path}' + (f'#{parts.fragment}' if parts.fragment else '')
+    if parts.scheme != 'https' or parts.netloc != 'github.com' or parts.query or locator != expected:
+        raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL')
+    match = re.fullmatch(
+        r'/([A-Za-z0-9_.-]+)/([A-Za-z0-9_.-]+)/(?:(pull|issues)/([1-9][0-9]*)|blob/([0-9a-f]{40})/([^\s?#]+))',
+        parts.path,
+    )
+    if not match:
+        raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL')
+    owner, repo, kind, number, commit, blob_path = match.groups()
+    if owner in {'.', '..'} or repo in {'.', '..'}:
+        raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL')
+    if kind is not None:
+        if parts.fragment:
+            anchor = (r'issuecomment-[1-9][0-9]*' if kind == 'issues'
+                      else r'(?:issuecomment|pullrequestreview)-[1-9][0-9]*|discussion_r[1-9][0-9]*')
+            if not re.fullmatch(anchor, parts.fragment):
+                raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL')
+        target = f'{kind}/{number}'
+    else:
+        if parts.fragment:
+            raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL')
+        decoded_segments = []
+        for segment in blob_path.split('/'):
+            decoded = unquote(segment)
+            if (segment in ('', '.', '..') or decoded in ('', '.', '..')
+                    or '/' in decoded or '\\' in decoded
+                    or any(unicodedata.category(c) in ('Cc', 'Cf') for c in decoded)):
+                raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL')
+            decoded_segments.append(decoded)
+        target = f"blob/{commit}/{'/'.join(decoded_segments)}"
+    return (owner.lower(), repo.lower(), target, parts.fragment)
+
+
+def validate_coverage_receipts(row, as_of, snapshot=None):
     """Check scoped receipt metadata, not remote review or actual publication."""
+    as_of = resolve_as_of(as_of)
+    if snapshot is not None and (type(snapshot) is not dt.date or snapshot > as_of):
+        raise ValueError('coverage snapshot date must be a nonfuture datetime.date')
     receipts = row.get('acceptance_receipts', [])
     if not isinstance(receipts, list):
         raise ValueError('coverage acceptance receipts must be a list')
@@ -35,29 +89,28 @@ def validate_coverage_receipts(row, as_of):
                     'category_id', 'reviewer', 'accepted_on'}
         if not isinstance(receipt, dict) or not required <= receipt.keys():
             raise ValueError('published coverage requires structured acceptance receipts')
-        locator = receipt['receipt_url']
-        if not isinstance(locator, str) or any(ord(c) <= 32 or ord(c) == 127 for c in locator) or '\\' in locator:
-            raise ValueError('coverage receipt needs a canonical URL without whitespace or controls')
-        parts = urlsplit(locator)
-        # Project decisions live in GitHub. Accept a reviewed PR/issue decision
-        # or an immutable committed receipt; a general webpage is not a receipt.
-        if parts is None or parts.scheme != 'https' or parts.netloc != 'github.com' or parts.query or not re.fullmatch(r'/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+/(?:(?:pull|issues)/[1-9][0-9]*|blob/[0-9a-f]{40}/[^\s?#]+)', parts.path):
-            raise ValueError('coverage receipt needs a canonical GitHub decision or immutable receipt URL')
-        if receipt['receipt_url'] in seen_urls:
+        receipt_key = _canonical_receipt_url_key(receipt['receipt_url'])
+        if receipt_key in seen_urls:
             raise ValueError('duplicate coverage acceptance receipt')
-        seen_urls.add(receipt['receipt_url'])
+        seen_urls.add(receipt_key)
         if receipt['category_id'] != row['category_id']:
             raise ValueError('coverage receipt category does not match the row')
         if any(not isinstance(receipt[k], str) or not re.fullmatch(r'[0-9a-f]{40}', receipt[k]) for k in ('artifact_commit', 'consumer_commit')):
             raise ValueError('coverage receipts must pin exact artifact and consumer commits')
-        if not isinstance(receipt['reviewer'], str) or not receipt['reviewer'].strip():
+        if (not isinstance(receipt['reviewer'], str)
+                or any(unicodedata.category(c) == 'Cc' for c in receipt['reviewer'])
+                or not normalize_identity(receipt['reviewer'])):
             raise ValueError('coverage receipt requires a nonempty reviewer')
         try:
+            if not isinstance(receipt['accepted_on'], str):
+                raise ValueError()
             accepted = dt.date.fromisoformat(receipt['accepted_on'])
             if accepted.isoformat() != receipt['accepted_on'] or accepted > as_of:
                 raise ValueError()
         except (TypeError, ValueError):
             raise ValueError('coverage receipt requires a real, nonfuture canonical acceptance date') from None
+        if snapshot is not None and accepted > snapshot:
+            raise ValueError('coverage receipt acceptance date exceeds snapshot date')
         products = receipt['product_ids']
         if not isinstance(products, list) or not products or any(not isinstance(x, str) or not re.fullmatch(r'app:[a-z0-9][a-z0-9._/-]*', x) for x in products) or len(set(products)) != len(products):
             raise ValueError('coverage receipt requires unique canonical application product IDs')
@@ -100,7 +153,7 @@ def validate_coverage_percentages(row, as_of):
 
 def validate(taxonomy, ledger, plan, project, *, as_of=None):
     as_of = resolve_as_of(as_of)
-    validate_coverage_dates(ledger, as_of=as_of)
+    snapshot, _ = validate_coverage_dates(ledger, as_of=as_of)
     categories=taxonomy['categories']; groups=taxonomy['groups']; nodes=plan['nodes']
     category_ids=[c['id'] for c in categories]; group_ids=[g['id'] for g in groups]
     unique(category_ids,'category ID'); unique(group_ids,'domain ID')
@@ -132,7 +185,7 @@ def validate(taxonomy, ledger, plan, project, *, as_of=None):
             raise ValueError('independent evidence exceeds sourced coverage')
         if row['research_status']=='not_started' and any(counts.values()):
             raise ValueError('not-started category has research counts')
-        validate_coverage_receipts(row, as_of)
+        validate_coverage_receipts(row, as_of, snapshot=snapshot)
         validate_coverage_percentages(row, as_of)
     by_id={n['id']:n for n in nodes}; unique([n['id'] for n in nodes],'native issue ID')
     roots=[n for n in nodes if n['parent_id'] is None]
