@@ -1,6 +1,6 @@
 # Contributing
 
-The [organization policy](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) governs access, branches, reviews and merges. Use `contrib/<login>/<topic>` for early contributor branches. A PR to the default branch needs a non-author approval, approval of the latest push by someone other than the person who pushed it, and any required checks. Access is managed through authorized teams; CODEOWNERS alone is not an access grant or enforcement mechanism.
+The [organization policy](https://github.com/Pick-Your-AI/.github/blob/main/CONTRIBUTING.md) governs access, branches, reviews and merges. Use `contrib/<login>/<topic>` for early contributor branches. A PR to the default branch needs approvals from two different reviewers other than the author, approval of the latest push by someone other than the person who pushed it, and any required checks. Access is managed through authorized teams; CODEOWNERS alone is not an access grant or enforcement mechanism.
 
 ## Workflow
 
@@ -13,6 +13,8 @@ The [organization policy](https://github.com/Pick-Your-AI/.github/blob/main/CONT
 7. Obtain the required review. Publication-eligible metadata still needs an accepted consumer handoff before it is called published.
 
 ## Kinds of contribution (task #92)
+
+Every PR to the default branch needs the two distinct non-author approvals above. The Review column specifies the required reviewers and roles as well; role requirements may be satisfied by the same reviewers whose approvals meet the threshold, provided they qualify. When required reviewers are not among those two, additional approvals may be needed; each affected receiving owner must also review a decision record. See the [review policy](docs/REVIEW_POLICY.md) for other change types and review requirements.
 
 | Kind | Where | Completeness | Review | Coverage counters it can change (`coverage/ledger.json`) |
 | --- | --- | --- | --- | --- |
