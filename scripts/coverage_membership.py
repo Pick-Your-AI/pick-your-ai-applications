@@ -49,10 +49,13 @@ def reconcile(ledger, records, surveys=(), *, as_of=None, taxonomy=None,
             claim["source_status"] == "checked" and claim["review"]["status"] == "approved"
             and all(sources[sid]["state"] == "active" for sid in claim["source_ids"])
             for claim in claims)
-        measured = primary and any(claim["evidence_grade"] == "independent_measurement"
-                       and claim["verification_status"] == "verified"
-                       and (claim["verification"] or {}).get("method") == "reproduced_test"
-                       for claim in claims)
+        measured = primary and any(
+            claim["source_status"] == "checked"
+            and claim["evidence_grade"] == "independent_measurement"
+            and claim["verification_status"] == "verified"
+            and (claim["verification"] or {}).get("method") == "reproduced_test"
+            and all(sources[sid]["state"] == "active" for sid in claim["source_ids"])
+            for claim in claims)
         state = record["publication"]["state"]
         stages = {
             "deduplicated_product_count": True,
