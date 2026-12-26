@@ -2,23 +2,39 @@ name: Evidence correction or rights concern
 description: Report a factual error, stale record, identity conflict or reuse concern.
 title: "[Correction] "
 body:
+  - type: markdown
+    attributes:
+      value: |
+        A correction request starts review; it does not automatically replace or
+        withdraw a claim. Use sanitized public links and original descriptions.
+        Do not include secrets, personal contact details or private attachments.
+        For sensitive evidence, follow SECURITY.md. Unknown is an acceptable answer.
   - type: input
     id: affected
     attributes:
       label: Affected record or claim ID and URL
+      description: Include the exact revision and field/use if known. Otherwise say Unknown and identify the public page or source; omit authenticated or token-bearing URLs.
     validations:
       required: true
   - type: textarea
     id: change
     attributes:
       label: Proposed correction and dated evidence
-      description: Keep private information out of public issues. Explain the exact claim and intended use affected.
+      description: Describe the current assertion, proposed change, primary public sources and actual access dates. State product/version/plan/platform/region/language conditions or Unknown. Separate vendor documentation from independent tests and retain conflicting evidence.
     validations:
       required: true
   - type: textarea
     id: impact
     attributes:
       label: Downstream impact and unresolved questions
+      description: Identify known affected records, fields, intended uses and consumers, or Unknown. Report factual corrections separately from requests for placement or ranking.
+  - type: textarea
+    id: affiliation
+    attributes:
+      label: Material affiliation and model assistance
+      description: State none, the relationship kind and affected public product IDs, or that disclosure is unresolved/declined. Include model assistance if used. Do not include personal details, contract terms or amounts.
+    validations:
+      required: true
   - type: textarea
     id: routing_context
     attributes:
