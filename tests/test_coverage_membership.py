@@ -226,6 +226,83 @@ class CoverageMembershipTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "independently_measured.*actual record membership"):
             self.check()
 
+    def _add_measurement_claim(self, claim_id, source_ids, *, verification_source_id=None,
+                               field="performance.synthetic"):
+        claim = copy.deepcopy(self.record["claims"][0])
+        claim.update(
+            id=claim_id, field=field, fact_type="performance",
+            evidence_grade="independent_measurement", verification_status="verified",
+            source_ids=list(source_ids), method_and_limitations="Synthetic test only.",
+            verification={
+                "method": "reproduced_test", "independent": True,
+                "verifier": "synthetic-independent-verifier", "verified_on": "2026-10-22",
+                "receipt_url": "https://review.example.invalid/test/1",
+                "protocol_version": "synthetic-v1", "source_id": verification_source_id,
+                "limitations": "Synthetic test only.",
+            },
+        )
+        self.record["claims"].append(claim)
+        return claim
+
+    def test_measurement_requires_active_sources_on_the_measured_claim(self):
+        measurement_source = copy.deepcopy(self.record["sources"][0])
+        measurement_source.update(id="source:measurement-doc",
+                                  url="https://docs.example.invalid/measurement")
+        self.record["sources"].append(measurement_source)
+        self._add_measurement_claim("claim:measurement", [measurement_source["id"]])
+        for row in self.ledger["rows"]:
+            row["independently_measured_product_count"] = 1
+        self.assertEqual(1, self.check()["independently_measured_product_count"])
+        for state in ("withdrawn", "superseded", "unavailable"):
+            with self.subTest(state=state):
+                measurement_source["state"] = state
+                for row in self.ledger["rows"]:
+                    row["independently_measured_product_count"] = 0
+                totals = self.check()
+                self.assertEqual(0, totals["independently_measured_product_count"])
+                self.assertEqual(1, totals["primary_sourced_product_count"])
+                self.assertEqual(1, totals["reviewed_product_count"])
+                self.assertEqual(1, totals["publication_eligible_product_count"])
+                for row in self.ledger["rows"]:
+                    row["independently_measured_product_count"] = 1
+                with self.assertRaisesRegex(ValueError, "independently_measured.*actual record membership"):
+                    self.check()
+        # Retaining a withdrawn measurement does not erase a separate active one.
+        measurement_source["state"] = "withdrawn"
+        self._add_measurement_claim(
+            "claim:measurement-active", [self.record["sources"][0]["id"]],
+            field="performance.synthetic_active",
+        )
+        for row in self.ledger["rows"]:
+            row["independently_measured_product_count"] = 1
+        self.assertEqual(1, self.check()["independently_measured_product_count"])
+
+    def test_measurement_requires_every_cited_source_including_artifact_to_be_active(self):
+        artifact_source = copy.deepcopy(self.record["sources"][0])
+        artifact_source.update(id="source:measurement-artifact",
+                               url="https://lab.example.invalid/reproduced-test",
+                               publisher="Synthetic Independent Lab",
+                               authority="independent")
+        self.record["sources"].append(artifact_source)
+        self._add_measurement_claim(
+            "claim:measurement-artifact",
+            [self.record["sources"][0]["id"], artifact_source["id"]],
+            verification_source_id=artifact_source["id"],
+        )
+        for row in self.ledger["rows"]:
+            row["independently_measured_product_count"] = 1
+        self.assertEqual(1, self.check()["independently_measured_product_count"])
+        for state in ("withdrawn", "superseded", "unavailable"):
+            with self.subTest(state=state):
+                artifact_source["state"] = state
+                for row in self.ledger["rows"]:
+                    row["independently_measured_product_count"] = 0
+                self.assertEqual(0, self.check()["independently_measured_product_count"])
+                for row in self.ledger["rows"]:
+                    row["independently_measured_product_count"] = 1
+                with self.assertRaisesRegex(ValueError, "independently_measured.*actual record membership"):
+                    self.check()
+
     def test_same_size_percentage_numerator_cannot_substitute_another_product(self):
         self.ledger["rows"][0]["coverage_basis"] = {"numerator_product_ids": ["app:other"]}
         with self.assertRaisesRegex(ValueError, "numerator differs"):

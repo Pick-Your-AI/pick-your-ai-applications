@@ -29,7 +29,7 @@ The normal planning command reconciles these fields against local files:
 | Offerings | Distinct `(product ID, offering entity ID)` pairs in those records |
 | Primary sourced | Products with at least one active checked known/explicit-negative claim linked to active primary evidence |
 | Reviewed | Primary-sourced products with at least one active checked known/explicit-negative claim, approved review metadata, and active cited sources |
-| Independently measured | Primary-sourced products with an active verified independent-measurement claim and `reproduced_test` receipt |
+| Independently measured | Primary-sourced products with an active checked known/explicit-negative verified independent-measurement claim, active cited sources and a `reproduced_test` receipt |
 | Publication eligible | Valid records with an explicit eligible/published field projection |
 | Published | Valid published records, with category receipt product IDs equal to the actual published members |
 
