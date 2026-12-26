@@ -10,11 +10,11 @@ import sys
 from pathlib import Path
 
 try:
-    from .validate_applications import (PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
+    from .validate_applications import (CONTROL_STATE_FIELDS, PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
         has_known_price_context, load_json, normalize_identity, url_errors)
     from .application_export_json import json_value_errors, load_export_json, schema_errors
 except ImportError:
-    from validate_applications import (PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
+    from validate_applications import (CONTROL_STATE_FIELDS, PREFIXES, check_schema_vocabulary, cited_primary_urls, date_value,
         has_known_price_context, load_json, normalize_identity, url_errors)
     from application_export_json import json_value_errors, load_export_json, schema_errors
 
@@ -201,6 +201,15 @@ def validate_export(payload, allow_synthetic=False) -> list[str]:
                         fail(cid, 'known price requires decimal amount, currency, region, period, meter and commitment')
                 elif price['amount'] is not None:
                     fail(cid, 'unknown/custom/contact-sales amount must remain null')
+        if (
+            claim['field'] in CONTROL_STATE_FIELDS
+            and claim['value_status'] == 'known'
+            and isinstance(claim['value'], dict)
+            and isinstance(claim['value'].get('state'), dict)
+        ):
+            control_state = claim['value']['state']
+            if control_state.get('documented_status') == 'explicitly_unavailable' and 'configuration_status' in control_state:
+                fail(cid + '.value.state', 'explicitly_unavailable cannot also carry configuration_status; omit configuration_status or record separately scoped claims')
     for sid, source in sources.items():
         if not normalize_identity(source['publisher']):
             fail(sid + '.publisher', 'publisher must not be blank')
