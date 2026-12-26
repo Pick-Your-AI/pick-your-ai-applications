@@ -343,6 +343,8 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
     claims = unique_map(record["claims"], "id", "claims", errors)
     rights = unique_map(record["rights_decisions"], "id", "rights_decisions", errors)
     for sid, source in sources.items():
+        if not normalize_identity(source["publisher"]):
+            fail(errors, f"sources.{sid}.publisher", "publisher must not be blank")
         url_errors(source["url"], f"sources.{sid}.url", errors, synthetic)
         date_value(source["accessed_on"], f"sources.{sid}.accessed_on", errors, as_of)
     for cid, claim in claims.items():

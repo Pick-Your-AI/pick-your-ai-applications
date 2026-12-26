@@ -38,7 +38,7 @@ Every claim identifies an exact subject, a field path, a value status, applicabl
 
 Independent verification requires an independent verifier plus either a pinned reproducible-test protocol and receipt or an explicitly cited independent second source. Vendor measurements remain distinguishable from independent reproduction. Estimates require their methods, assumptions and limitations. No field creates a ranking, endorsement, security certification or regulated-use approval.
 
-For reproduced tests, `verification.source_id` can be `null`. Any supplied ID must point to a source cited by that claim. An independent second source cannot reuse the exact URL of a cited primary source. Different URLs alone do not establish independence.
+For reproduced tests, `verification.source_id` can be `null`. Any supplied ID must point to a source cited by that claim. An independent second source cannot reuse the exact URL of a cited primary source. Different URLs alone do not establish independence. Every source must name its publisher. Intake and export reject a publisher containing only whitespace or invisible formatting characters.
 
 ## Dates and freshness
 

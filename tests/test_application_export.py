@@ -350,6 +350,10 @@ class ApplicationExportTests(unittest.TestCase):
         self.rejected('must not reuse a cited primary source URL')
         second['url'] = 'https://lab.example.invalid/report'
         self.assertEqual([], self.errors())
+        for publisher in (' ', '\u200b', '@'):
+            with self.subTest(publisher=repr(publisher)):
+                second['publisher'] = publisher
+                self.rejected('source:lab.publisher: publisher must not be blank')
 
     def test_pricing_field_cannot_be_retyped_or_replaced_with_scalar(self):
         for fact_type in ['pricing', 'identity']:
