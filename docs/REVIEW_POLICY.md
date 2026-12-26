@@ -20,7 +20,7 @@ Reviews keep the directory truthful and commercially neutral. A review checks th
 | Synthetic test fixtures | One non-author reviewer | Fixtures stay in `tests/fixtures/` and never count as research |
 
 All of these follow the organization rule:
-- one approval from someone other than the author;
+- approvals from two different reviewers other than the author;
 - approval of the latest push by someone other than its pusher;
 - a merge by a maintainer.
 
@@ -85,9 +85,11 @@ Read back on 2026-11-03 by a repository admin, so the bypass actors are visible:
 
 The empty result recorded on #66 was observed before these rulesets were created on 2026-10-23.
 
+Ruleset 25725543 changed on 2026-12-22 and now requires two approvals. All four rulesets were read again on 2026-12-24 without admin access, so the Bypass column still shows the 2026-11-03 reading.
+
 | Ruleset (ID, last updated) | Applies to | Enforces | Bypass |
 | --- | --- | --- | --- |
-| Review required: default branch (25725543, 2026-10-23T09:33:04-04:00) | `main` | One approving review; approval of the most recent push by someone other than its pusher; the required `validate` check (GitHub Actions); no deletion and no force-push. Stale approvals are not dismissed on push, so the latest-push rule is what makes a later push need a new approval. Code-owner review is not required | **None.** The organization's documented pattern lets organization admins bypass this ruleset; here nobody can |
+| Review required: default branch (25725543, 2026-12-22T15:20:05-05:00) | `main` | Two approving reviews; approval of the most recent push by someone other than its pusher; the required `validate` check (GitHub Actions); no deletion and no force-push. Stale approvals are not dismissed on push, so the latest-push rule is what makes a later push need a new approval. Code-owner review is not required | **None.** The organization's documented pattern lets organization admins bypass this ruleset; here nobody can |
 | Contributor boundary: default branch (25725675, 2026-10-23T09:34:44-04:00) | `main` | Only bypass actors can update it, so merges are made by them | Organization admins and the maintain and admin repository roles |
 | Contributor boundary: branches (25725679, 2026-10-23T09:34:45-04:00) | Every branch except `main`, `contrib/**` and `dependabot/**` | No creation, update, deletion or force-push | Organization admins and the maintain and admin repository roles |
 | Contributor boundary: tags (25725680, 2026-10-23T09:34:46-04:00) | Every tag | No creation, update or deletion | Organization admins and the maintain and admin repository roles |
