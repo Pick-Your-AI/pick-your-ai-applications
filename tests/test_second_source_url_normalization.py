@@ -172,18 +172,26 @@ class SecondSourceUrlNormalizationTests(unittest.TestCase):
             export_errors = validate_export(export, allow_synthetic=True)
             self.assertTrue(any(REUSE_ERROR in e for e in export_errors), export_errors)
 
-    def test_uncited_primary_source_does_not_block_second_source_at_intake(self):
-        intake = intake_second_source(
-            'https://docs.example.invalid/documentation',
-            'https://lab.example.invalid/report',
-        )
-        uncited = dict(
-            intake['sources'][0],
-            id='source:uncited-primary',
-            url='HTTPS://LAB.EXAMPLE.INVALID.:443/report/#summary',
-        )
-        intake['sources'].append(uncited)
-        self.assertEqual([], va.validate_record(intake, as_of=AS_OF, allow_synthetic=True))
+    def test_uncited_primary_source_does_not_block_second_source_at_intake_and_export(self):
+        primary_url = 'https://docs.example.invalid/documentation'
+        second_url = 'https://lab.example.invalid/report'
+        uncited = {'id': 'source:uncited-primary', 'url': 'HTTPS://LAB.EXAMPLE.INVALID.:443/report/#summary'}
+
+        with self.subTest(stage='intake'):
+            intake = intake_second_source(primary_url, second_url)
+            intake['sources'].append(dict(intake['sources'][0], **uncited))
+            self.assertEqual([], va.validate_record(intake, as_of=AS_OF, allow_synthetic=True))
+
+        with self.subTest(stage='export'):
+            export = export_second_source(primary_url, second_url)
+            export['sources'].append(dict(export['sources'][0], **uncited))
+            # An export may only carry sources some claim cites, so a different claim cites this one.
+            export['claims'][1]['source_ids'].append(uncited['id'])
+            export['rights_decisions'].append(
+                dict(export['rights_decisions'][0], id='rights:uncited-primary', source_id=uncited['id'])
+            )
+            export['fields'][1]['rights_decision_ids'].append('rights:uncited-primary')
+            self.assertEqual([], validate_export(export, allow_synthetic=True))
 
     def test_primary_url_key_preserves_query_parameters_and_drops_fragments(self):
         self.assertEqual(
