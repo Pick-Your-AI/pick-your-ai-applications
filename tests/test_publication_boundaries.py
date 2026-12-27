@@ -191,11 +191,19 @@ class PublicationBoundaryTests(unittest.TestCase):
             decision['target']['scope']['region'] = '\u200b'
             decision['target']['scope']['conditions'] = ['\u200b']
             decision['claim_sha256'] = claim_digest(allowed_bundle['projection']['claims'][0])
-        self.assertTrue(validate_publication(allowed_bundle, allow_synthetic=True))
+        self.assertEqual(
+            [f'publication:{name}.{field}: must not be blank' for name in ('name-display', 'name-export')
+             for field in ('scope.conditions', 'scope.region', 'target.version')],
+            validate_publication(allowed_bundle, allow_synthetic=True),
+        )
 
         withheld_bundle = copy.deepcopy(self.payload)
         withheld_bundle['projection']['withheld'][0]['scope']['region'] = '\u200b'
         withheld_bundle['projection']['withheld'][0]['scope']['conditions'] = ['\u200b']
         withheld_bundle['decisions'][-1]['target']['scope']['region'] = '\u200b'
         withheld_bundle['decisions'][-1]['target']['scope']['conditions'] = ['\u200b']
-        self.assertTrue(validate_publication(withheld_bundle, allow_synthetic=True))
+        self.assertEqual(
+            ['publication:security-display.scope.conditions: must not be blank',
+             'publication:security-display.scope.region: must not be blank'],
+            validate_publication(withheld_bundle, allow_synthetic=True),
+        )
