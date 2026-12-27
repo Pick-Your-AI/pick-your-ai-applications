@@ -271,9 +271,17 @@ def unique_map(items, key, path, errors):
     return result
 
 
+def primary_url_key(url):
+    """Syntactic comparison key for claim source locators, ignoring fragments."""
+    try:
+        return canonical_url_key(url)[:5]
+    except (ValueError, TypeError, AttributeError, UnicodeError):
+        return url
+
+
 def cited_primary_urls(claim, sources):
-    """Compare exact locators on this claim without fetching or rewriting evidence."""
-    return {sources[sid]["url"] for sid in claim["source_ids"]
+    """Compare canonical locators on this claim without fetching or rewriting evidence."""
+    return {primary_url_key(sources[sid]["url"]) for sid in claim["source_ids"]
             if sid in sources and sources[sid]["authority"] == "primary"}
 
 
@@ -433,7 +441,7 @@ def validate_record(record, *, as_of=None, allow_synthetic=False, taxonomy=None)
                         fail(errors, path, "second-source verification needs a cited independent source")
                     elif normalize_identity(sources[vs]["publisher"]) in {normalize_identity(identity["vendor_name"]), *(normalize_identity(sources[s]["publisher"]) for s in claim["source_ids"] if s in sources and sources[s]["authority"] == "primary")}:
                         fail(errors, path, "independent source publisher cannot be the product vendor or primary publisher")
-                    elif sources[vs]["url"] in cited_primary_urls(claim, sources):
+                    elif primary_url_key(sources[vs]["url"]) in cited_primary_urls(claim, sources):
                         fail(errors, path, "independent second source must not reuse a cited primary source URL")
         elif verification is not None:
             fail(errors, path, "unverified claims must not carry a verification receipt")
