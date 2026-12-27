@@ -229,6 +229,14 @@ class ProvisionerTests(unittest.TestCase):
             runner.verify_scaffold('1' * 40)
         self.assertFalse(runner.report['scaffold_committed'])
 
+    def test_verify_scaffold_rejects_changed_file_content(self):
+        (Path(self.temp.name) / 'a.txt').write_bytes(b'hello')
+        tree = [{'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': self._git_blob_sha(b'world')}]
+        runner = self._scaffold_runner(tree)
+        with self.assertRaisesRegex(p.BootstrapError, 'does not match supplied committed revision: a.txt'):
+            runner.verify_scaffold('1' * 40)
+        self.assertFalse(runner.report['scaffold_committed'])
+
     def test_verify_scaffold_rejects_git_submodule_entry(self):
         root = Path(self.temp.name)
         (root / 'a.txt').write_bytes(b'hello')
@@ -256,17 +264,25 @@ class ProvisionerTests(unittest.TestCase):
         root = Path(self.temp.name)
         (root / 'a.txt').write_bytes(b'hello')
         sha_a = self._git_blob_sha(b'hello')
+        blob = {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a}
+        folder = {'path': 'dir', 'type': 'tree', 'mode': '040000', 'sha': 'd' * 40}
         cases = [
-            ('missing_blob_mode', [{'path': 'a.txt', 'type': 'blob', 'sha': sha_a}]),
-            ('bad_tree_mode', [{'path': 'dir', 'type': 'tree', 'mode': '120000', 'sha': 'd' * 40},
-                               {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a}]),
-            ('duplicate_blob_path', [{'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a},
-                                     {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a}]),
+            ('tree_is_not_a_list', 'readback is malformed', None),
+            ('entry_is_not_an_object', 'malformed entry', ['a.txt']),
+            ('missing_blob_mode', 'unsupported Git entry', [{'path': 'a.txt', 'type': 'blob', 'sha': sha_a}]),
+            ('bad_tree_mode', 'unsupported Git entry', [dict(folder, mode='120000'), blob]),
+            ('missing_tree_mode', 'unsupported Git entry', [{'path': 'dir', 'type': 'tree', 'sha': 'd' * 40}, blob]),
+            ('missing_tree_path', 'invalid or duplicate path', [{'type': 'tree', 'mode': '040000', 'sha': 'd' * 40}, blob]),
+            ('empty_tree_path', 'invalid or duplicate path', [dict(folder, path=''), blob]),
+            ('numeric_tree_path', 'invalid or duplicate path', [dict(folder, path=7), blob]),
+            ('duplicate_blob_path', 'invalid or duplicate path', [blob, blob]),
+            ('duplicate_tree_path', 'invalid or duplicate path', [folder, folder, blob]),
+            ('tree_and_blob_share_path', 'invalid or duplicate path', [dict(folder, path='a.txt'), blob]),
         ]
-        for label, tree in cases:
+        for label, reason, tree in cases:
             with self.subTest(case=label):
                 runner = self._scaffold_runner(tree)
-                with self.assertRaises(p.BootstrapError):
+                with self.assertRaisesRegex(p.BootstrapError, reason):
                     runner.verify_scaffold('1' * 40)
                 self.assertFalse(runner.report['scaffold_committed'])
 

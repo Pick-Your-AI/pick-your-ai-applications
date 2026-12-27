@@ -506,20 +506,20 @@ class Provisioner:
         entries = tree.get('tree')
         if not isinstance(entries, list):
             raise BootstrapError('Scaffold tree readback is malformed; no completeness claim.')
-        remote_files = {}
+        remote_files, remote_paths = {}, set()
         for entry in entries:
             if not isinstance(entry, dict):
                 raise BootstrapError('Scaffold tree readback contains malformed entry; no completeness claim.')
             entry_type = entry.get('type')
             entry_mode = entry.get('mode')
             entry_path = entry.get('path')
-            if entry_type == 'tree' and entry.get('mode', '040000') == '040000':
-                continue
-            if (entry_type, entry_mode) not in (('blob', '100644'), ('blob', '100755')):
+            if (entry_type, entry_mode) not in (('tree', '040000'), ('blob', '100644'), ('blob', '100755')):
                 raise BootstrapError(f'Scaffold commit contains unsupported Git entry ({entry_type}/{entry_mode}): {entry_path}')
-            if not isinstance(entry_path, str) or not entry_path or entry_path in remote_files:
+            if not isinstance(entry_path, str) or not entry_path or entry_path in remote_paths:
                 raise BootstrapError(f'Scaffold commit contains invalid or duplicate path: {entry_path!r}')
-            remote_files[entry_path] = entry.get('sha')
+            remote_paths.add(entry_path)
+            if entry_type == 'blob':
+                remote_files[entry_path] = entry.get('sha')
         excluded = {'.git', '__pycache__', '.venv', 'node_modules', '.pytest_cache'}
         root_resolved = self.root.resolve()
         state_parent = self.state.path.parent.resolve()
