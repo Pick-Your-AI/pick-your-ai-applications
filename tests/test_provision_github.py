@@ -1,8 +1,10 @@
 """No-network tests of dangerous bootstrap boundaries and resume behavior."""
 import contextlib
+import hashlib
 import importlib.util
 import io
 import json
+import os
 from pathlib import Path
 import subprocess
 import tempfile
@@ -173,5 +175,214 @@ class ProvisionerTests(unittest.TestCase):
         runner.verify_scaffold(None)
         self.assertFalse(runner.report['scaffold_committed'])
         self.assertFalse(runner.report['mission_complete'])
+
+    def _git_blob_sha(self, payload):
+        return hashlib.sha1(b'blob ' + str(len(payload)).encode() + b'\0' + payload).hexdigest()
+
+    def _scaffold_runner(self, tree_entries, root=None, state=None):
+        def api(endpoint, *args, **kwargs):
+            if '/commits/' in endpoint:
+                return {'commit': {'tree': {'sha': 'a' * 40}}}
+            if '/compare/' in endpoint:
+                return {'status': 'identical'}
+            if '/git/trees/' in endpoint:
+                return {'truncated': False, 'tree': tree_entries}
+            raise AssertionError(f'unexpected endpoint: {endpoint}')
+
+        gh = type('Fake', (), {'apply': False, 'api': staticmethod(api)})()
+        runner = p.Provisioner(root or Path(self.temp.name), {'nodes': [self.node]}, self.config, gh, state or self.state)
+        runner.repo = {'default_branch': 'main'}
+        return runner
+
+    def test_verify_scaffold_accepts_exact_blobs_and_skips_exact_root_state_files(self):
+        root = Path(self.temp.name)
+        (root / 'a.txt').write_bytes(b'hello')
+        (root / 'scripts').mkdir()
+        (root / 'scripts' / 'run.sh').write_bytes(b'#!/bin/sh\n')
+        (root / 'state.json').write_text('{"version": 1, "target": "' + p.TARGET + '"}\n', encoding='utf-8')
+        (root / 'state.json.tmp').write_text('{}', encoding='utf-8')
+        (root / 'state.json.lock').write_text('', encoding='utf-8')
+        (root / '.bootstrap-started.json').write_text('{}', encoding='utf-8')
+        (root / '.git').mkdir()
+        (root / '.git' / 'HEAD').write_text('ref: refs/heads/main\n', encoding='utf-8')
+        (root / '__pycache__').mkdir()
+        (root / '__pycache__' / 'x.pyc').write_bytes(b'pyc')
+        tree = [
+            {'path': 'scripts', 'type': 'tree', 'mode': '040000', 'sha': 'd' * 40},
+            {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': self._git_blob_sha(b'hello')},
+            {'path': 'scripts/run.sh', 'type': 'blob', 'mode': '100755', 'sha': self._git_blob_sha(b'#!/bin/sh\n')},
+        ]
+        runner = self._scaffold_runner(tree)
+        runner.verify_scaffold('1' * 40)
+        self.assertTrue(runner.report['scaffold_committed'])
+        self.assertEqual(runner.report['scaffold_files_verified'], 2)
+
+    def test_verify_scaffold_rejects_extra_remote_file(self):
+        root = Path(self.temp.name)
+        (root / 'a.txt').write_bytes(b'hello')
+        tree = [
+            {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': self._git_blob_sha(b'hello')},
+            {'path': '.github/workflows/injected.yml', 'type': 'blob', 'mode': '100644', 'sha': 'b' * 40},
+        ]
+        runner = self._scaffold_runner(tree)
+        with self.assertRaisesRegex(p.BootstrapError, r'extra remote files.*\.github/workflows/injected\.yml'):
+            runner.verify_scaffold('1' * 40)
+        self.assertFalse(runner.report['scaffold_committed'])
+
+    def test_verify_scaffold_rejects_git_submodule_entry(self):
+        root = Path(self.temp.name)
+        (root / 'a.txt').write_bytes(b'hello')
+        tree = [
+            {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': self._git_blob_sha(b'hello')},
+            {'path': 'submod', 'type': 'commit', 'mode': '160000', 'sha': 'c' * 40},
+        ]
+        runner = self._scaffold_runner(tree)
+        with self.assertRaisesRegex(p.BootstrapError, 'unsupported Git entry'):
+            runner.verify_scaffold('1' * 40)
+        self.assertFalse(runner.report['scaffold_committed'])
+
+    def test_verify_scaffold_rejects_remote_symlink_entry(self):
+        root = Path(self.temp.name)
+        (root / 'a.txt').write_bytes(b'hello')
+        tree = [
+            {'path': 'a.txt', 'type': 'blob', 'mode': '120000', 'sha': self._git_blob_sha(b'hello')},
+        ]
+        runner = self._scaffold_runner(tree)
+        with self.assertRaisesRegex(p.BootstrapError, 'unsupported Git entry'):
+            runner.verify_scaffold('1' * 40)
+        self.assertFalse(runner.report['scaffold_committed'])
+
+    def test_verify_scaffold_rejects_invalid_remote_tree_entries(self):
+        root = Path(self.temp.name)
+        (root / 'a.txt').write_bytes(b'hello')
+        sha_a = self._git_blob_sha(b'hello')
+        cases = [
+            ('missing_blob_mode', [{'path': 'a.txt', 'type': 'blob', 'sha': sha_a}]),
+            ('bad_tree_mode', [{'path': 'dir', 'type': 'tree', 'mode': '120000', 'sha': 'd' * 40},
+                               {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a}]),
+            ('duplicate_blob_path', [{'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a},
+                                     {'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a}]),
+        ]
+        for label, tree in cases:
+            with self.subTest(case=label):
+                runner = self._scaffold_runner(tree)
+                with self.assertRaises(p.BootstrapError):
+                    runner.verify_scaffold('1' * 40)
+                self.assertFalse(runner.report['scaffold_committed'])
+
+    def test_verify_scaffold_does_not_skip_nested_or_unrelated_state_filenames(self):
+        root = Path(self.temp.name)
+        (root / 'a.txt').write_bytes(b'hello')
+        sha_a = self._git_blob_sha(b'hello')
+        tree = [{'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': sha_a}]
+
+        for rel_path in ('sub/.bootstrap-started.json', 'sub/state.json', 'sub/state.json.tmp', 'sub/state.json.lock'):
+            with self.subTest(rel_path=rel_path):
+                nested = root / rel_path
+                nested.parent.mkdir(parents=True, exist_ok=True)
+                nested.write_bytes(b'sneaky')
+                try:
+                    runner = self._scaffold_runner(tree)
+                    with self.assertRaisesRegex(p.BootstrapError, rel_path):
+                        runner.verify_scaffold('1' * 40)
+                    self.assertFalse(runner.report['scaffold_committed'])
+                finally:
+                    nested.unlink()
+
+        # External checkpoint path outside root must not skip a root file sharing its basename.
+        with tempfile.TemporaryDirectory() as external_dir:
+            external_state = p.State(Path(external_dir) / 'shared.json')
+            (root / 'shared.json').write_bytes(b'repo-file')
+            try:
+                runner = self._scaffold_runner(tree, state=external_state)
+                with self.assertRaisesRegex(p.BootstrapError, 'shared.json'):
+                    runner.verify_scaffold('1' * 40)
+                self.assertFalse(runner.report['scaffold_committed'])
+            finally:
+                (root / 'shared.json').unlink()
+
+        # Legitimately committed nested file named .bootstrap-started.json is verified and counted.
+        nested = root / 'sub' / '.bootstrap-started.json'
+        nested.parent.mkdir(parents=True, exist_ok=True)
+        nested.write_bytes(b'tracked-nested')
+        tree_with_nested = tree + [
+            {'path': 'sub/.bootstrap-started.json', 'type': 'blob', 'mode': '100644', 'sha': self._git_blob_sha(b'tracked-nested')},
+        ]
+        runner = self._scaffold_runner(tree_with_nested)
+        runner.verify_scaffold('1' * 40)
+        self.assertTrue(runner.report['scaffold_committed'])
+        self.assertEqual(runner.report['scaffold_files_verified'], 2)
+
+    def test_verify_scaffold_rejects_local_symlinks_including_state_paths(self):
+        root = Path(self.temp.name)
+        (root / 'a.txt').write_bytes(b'hello')
+        tree = [{'path': 'a.txt', 'type': 'blob', 'mode': '100644', 'sha': self._git_blob_sha(b'hello')}]
+
+        # Symlink pointing to a state file must still be rejected.
+        (root / '.bootstrap-started.json').write_text('{}', encoding='utf-8')
+        link_to_state = root / 'link-to-state'
+        os.symlink(root / '.bootstrap-started.json', link_to_state)
+        try:
+            runner = self._scaffold_runner(tree)
+            with self.assertRaisesRegex(p.BootstrapError, 'symlink'):
+                runner.verify_scaffold('1' * 40)
+            self.assertFalse(runner.report['scaffold_committed'])
+        finally:
+            link_to_state.unlink()
+            (root / '.bootstrap-started.json').unlink()
+
+        # Symlink placed at the root marker path itself must be rejected.
+        marker_link = root / '.bootstrap-started.json'
+        os.symlink(root / 'a.txt', marker_link)
+        try:
+            runner = self._scaffold_runner(tree)
+            with self.assertRaisesRegex(p.BootstrapError, 'symlink'):
+                runner.verify_scaffold('1' * 40)
+            self.assertFalse(runner.report['scaffold_committed'])
+        finally:
+            marker_link.unlink()
+
+    def test_verify_scaffold_rejects_empty_scaffold(self):
+        runner = self._scaffold_runner([])
+        with self.assertRaisesRegex(p.BootstrapError, 'no verifiable files'):
+            runner.verify_scaffold('1' * 40)
+        self.assertFalse(runner.report['scaffold_committed'])
+
+    def test_main_rejects_nonfinite_and_invalid_mutation_delay_and_budget(self):
+        invalid_argvs = [
+            ['--root', self.temp.name, '--mutation-delay', 'nan'],
+            ['--root', self.temp.name, '--mutation-delay=-nan'],
+            ['--root', self.temp.name, '--mutation-delay', 'inf'],
+            ['--root', self.temp.name, '--mutation-delay=-inf'],
+            ['--root', self.temp.name, '--mutation-delay', '0.5'],
+            ['--root', self.temp.name, '--mutation-delay', '60.1'],
+            ['--root', self.temp.name, '--max-mutations', '-1'],
+        ]
+        for argv in invalid_argvs:
+            with self.subTest(argv=argv):
+                err = io.StringIO()
+                with patch.object(p, 'load_plan') as load_plan, patch.object(p.subprocess, 'run') as run, contextlib.redirect_stderr(err):
+                    code = p.main(argv)
+                self.assertEqual(code, 2)
+                payload = json.loads(err.getvalue())
+                self.assertEqual(payload['status'], 'incomplete')
+                load_plan.assert_not_called()
+                run.assert_not_called()
+
+        config = dict(self.config, labels=[])
+        for argv in (['--root', self.temp.name, '--mutation-delay', '1', '--max-mutations', '0'],
+                     ['--root', self.temp.name, '--mutation-delay', '60', '--max-mutations', '5']):
+            with self.subTest(valid_argv=argv):
+                out = io.StringIO()
+                with patch.object(p, 'load_plan', return_value=({'nodes': [self.node]}, config)), contextlib.redirect_stdout(out):
+                    code = p.main(argv)
+                self.assertEqual(code, 0)
+
+    def test_github_init_rejects_nonfinite_delay_and_negative_budget(self):
+        for kwargs in ({'delay': float('nan')}, {'delay': float('inf')}, {'delay': -0.1}, {'delay': True},
+                       {'max_mutations': -1}, {'max_mutations': True}):
+            with self.subTest(kwargs=kwargs):
+                with self.assertRaises(p.BootstrapError):
+                    p.GitHub(self.state, **kwargs)
 
 if __name__=='__main__':unittest.main()

@@ -5,6 +5,7 @@ import argparse
 import contextlib
 import hashlib
 import json
+import math
 import os
 from pathlib import Path
 import re
@@ -135,6 +136,10 @@ def mark_live_plan(root):
 class GitHub:
     """gh owns authentication. This code never obtains or prints credential values."""
     def __init__(self, state, apply=False, delay=1.1, max_mutations=0):
+        if isinstance(delay, bool) or not isinstance(delay, (int, float)) or not math.isfinite(delay) or delay < 0:
+            raise BootstrapError('Mutation delay must be a finite nonnegative number.')
+        if isinstance(max_mutations, bool) or not isinstance(max_mutations, int) or max_mutations < 0:
+            raise BootstrapError('Mutation budget must be a nonnegative integer.')
         self.state, self.apply = state, apply
         self.delay, self.max_mutations = delay, max_mutations
         self.mutations = 0
@@ -498,24 +503,55 @@ class Provisioner:
         tree = self.gh.api(f'repos/{TARGET}/git/trees/{remote["commit"]["tree"]["sha"]}?recursive=1')
         if tree.get('truncated'):
             raise BootstrapError('Scaffold tree readback truncated; no completeness claim.')
-        remote_files = {entry['path']: entry['sha'] for entry in tree['tree'] if entry['type'] == 'blob'}
-        checked = 0
+        entries = tree.get('tree')
+        if not isinstance(entries, list):
+            raise BootstrapError('Scaffold tree readback is malformed; no completeness claim.')
+        remote_files = {}
+        for entry in entries:
+            if not isinstance(entry, dict):
+                raise BootstrapError('Scaffold tree readback contains malformed entry; no completeness claim.')
+            entry_type = entry.get('type')
+            entry_mode = entry.get('mode')
+            entry_path = entry.get('path')
+            if entry_type == 'tree' and entry.get('mode', '040000') == '040000':
+                continue
+            if (entry_type, entry_mode) not in (('blob', '100644'), ('blob', '100755')):
+                raise BootstrapError(f'Scaffold commit contains unsupported Git entry ({entry_type}/{entry_mode}): {entry_path}')
+            if not isinstance(entry_path, str) or not entry_path or entry_path in remote_files:
+                raise BootstrapError(f'Scaffold commit contains invalid or duplicate path: {entry_path!r}')
+            remote_files[entry_path] = entry.get('sha')
         excluded = {'.git', '__pycache__', '.venv', 'node_modules', '.pytest_cache'}
-        state_names = {self.state.path.name, self.state.path.name + '.tmp', self.state.path.name + '.lock', '.bootstrap-started.json'}
+        root_resolved = self.root.resolve()
+        state_parent = self.state.path.parent.resolve()
+        state_paths = {
+            state_parent / self.state.path.name,
+            state_parent / (self.state.path.name + '.tmp'),
+            state_parent / (self.state.path.name + '.lock'),
+            root_resolved / '.bootstrap-started.json',
+        }
+        local_files = set()
         for path in sorted(self.root.rglob('*')):
             rel = path.relative_to(self.root)
-            if any(part in excluded for part in rel.parts) or path.name in state_names or path.suffix == '.pyc':
+            if any(part in excluded for part in rel.parts):
                 continue
             if path.is_symlink():
                 raise BootstrapError('Scaffold contains a symlink; inspect it before claiming exact file verification: ' + str(rel))
+            if (root_resolved / rel) in state_paths or path.suffix == '.pyc':
+                continue
             if not path.is_file():
                 continue
+            rel_posix = rel.as_posix()
             payload = path.read_bytes()
             digest = hashlib.sha1(b'blob ' + str(len(payload)).encode() + b'\0' + payload).hexdigest()
-            if remote_files.get(rel.as_posix()) != digest:
-                raise BootstrapError('Scaffold file does not match supplied committed revision: ' + rel.as_posix())
-            checked += 1
-        self.report.update(scaffold_committed=True, scaffold_commit=commit, scaffold_files_verified=checked,
+            if remote_files.get(rel_posix) != digest:
+                raise BootstrapError('Scaffold file does not match supplied committed revision: ' + rel_posix)
+            local_files.add(rel_posix)
+        extra_remote = sorted(set(remote_files) - local_files)
+        if extra_remote:
+            raise BootstrapError('Scaffold commit contains extra remote files not in local scaffold: ' + ', '.join(extra_remote))
+        if not local_files:
+            raise BootstrapError('Scaffold contains no verifiable files.')
+        self.report.update(scaffold_committed=True, scaffold_commit=commit, scaffold_files_verified=len(local_files),
                            scaffold_status='Local scaffold bytes match the supplied immutable commit reachable from the default branch; this does not fabricate review approval.')
 
     def run(self, commit=None):
@@ -560,8 +596,8 @@ def main(argv=None):
     args = parser.parse_args(argv)
     root = args.root.resolve(); state = None
     try:
-        if args.mutation_delay < 1 or args.mutation_delay > 60 or args.max_mutations < 0:
-            raise BootstrapError('Mutation delay must be 1–60 seconds; mutation budget must be nonnegative.')
+        if not math.isfinite(args.mutation_delay) or not (1 <= args.mutation_delay <= 60) or args.max_mutations < 0:
+            raise BootstrapError('Mutation delay must be finite and between 1 and 60 seconds; mutation budget must be nonnegative.')
         plan, config = load_plan(root)
         if not args.apply and not args.verify:
             print(json.dumps({'mode': 'offline_dry_run', 'remote_calls': 0, 'target': TARGET,
