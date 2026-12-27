@@ -83,6 +83,15 @@ def validate_publication(payload, allow_synthetic=False):
     def text(value, path):
         if not normalize_identity(value):
             fail(path, 'must not be blank')
+    def target_text(target, path, check_version=True):
+        if check_version and target['version'] is not None:
+            text(target['version'], path + '.target.version')
+        scope = target['scope']
+        for key in ('region', 'locale', 'platform'):
+            if scope[key] is not None:
+                text(scope[key], f'{path}.scope.{key}')
+        for condition in scope['conditions']:
+            text(condition, path + '.scope.conditions')
     def ordered(items, path, key=lambda item: item):
         values = [key(item) for item in items]
         if values != sorted(values):
@@ -136,6 +145,7 @@ def validate_publication(payload, allow_synthetic=False):
             fail(path, 'duplicate source/claim/use decision; reconcile history separately')
         covered.add(key)
         target = decision['target']
+        target_text(target, path)
         expected_material = 'ordinary_metadata'
         for prefix, material in [('assets.logo', 'logo'), ('assets.screenshot', 'screenshot'),
                                  ('reviews.', 'user_review'), ('benchmarks.', 'benchmark')]:
@@ -188,7 +198,7 @@ def validate_publication(payload, allow_synthetic=False):
                   decision['review']['conditions'] != right['conditions']):
                 fail(path, 'exact terms review must preserve the linked rights receipt and conditions')
         else:
-            if not decision['withheld_reason'] or not decision['withheld_reason'].strip():
+            if not normalize_identity(decision['withheld_reason']):
                 fail(path, 'nonallowed decision requires a retained withheld reason')
             if decision['rights_decision_id'] is not None:
                 fail(path, 'nonallowed decisions must not reference an admitted grant')
@@ -240,6 +250,7 @@ def validate_publication(payload, allow_synthetic=False):
                     fail(cid + '.target.version', 'historical release requires a concrete version')
                 elif release_versions.setdefault(subject['id'], version) != version:
                     fail(cid + '.target.version', 'conflicting versions for the same application release ID')
+            target_text(target, cid, check_version=subject['entity_type'] != 'application_release')
             offering_id = target['scope']['offering_id']
             if offering_id is not None and not offering_id.startswith(PREFIXES['application_offering']):
                 fail(cid + '.scope.offering_id', 'historical offering must use offering: namespace')
