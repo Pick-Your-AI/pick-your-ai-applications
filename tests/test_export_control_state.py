@@ -61,8 +61,7 @@ class ExportControlStateTests(unittest.TestCase):
                     )
                     errors = validate_export(payload, allow_synthetic=True)
                     expected = f"claim:aliases.value.state: {ERROR_FRAGMENT}"
-                    self.assertIn(expected, errors)
-                    self.assertEqual(errors, sorted(set(errors)))
+                    self.assertEqual([expected], errors)
 
     def test_valid_control_states_pass_export(self):
         valid_states = (
@@ -79,15 +78,103 @@ class ExportControlStateTests(unittest.TestCase):
                     payload = export_with_claim(field, {'state': copy.deepcopy(state)}, fact_type=fact_type)
                     self.assertEqual([], validate_export(payload, allow_synthetic=True))
 
+    def test_multiple_contradictory_control_claims_reported_together(self):
+        payload = load_json(FIXTURE)
+        valid_control_claim = copy.deepcopy(payload['claims'][0])
+        valid_control_claim.update(
+            id='claim:tenancy',
+            field='product.enterprise.tenancy',
+            fact_type='security',
+            value={
+                'state': {
+                    'documented_status': 'explicitly_unavailable',
+                    'exercised_status': 'documented_only',
+                }
+            },
+        )
+        payload['claims'][0].update(
+            field='product.enterprise.identity_access',
+            fact_type='security',
+            value={
+                'state': {
+                    'documented_status': 'explicitly_unavailable',
+                    'configuration_status': 'included_by_default',
+                    'exercised_status': 'documented_only',
+                }
+            },
+        )
+        payload['claims'][1].update(
+            field='product.data.retention',
+            fact_type='privacy',
+            value={
+                'state': {
+                    'documented_status': 'explicitly_unavailable',
+                    'configuration_status': 'enabled',
+                    'exercised_status': 'documented_only',
+                }
+            },
+        )
+        payload['claims'].append(valid_control_claim)
+        valid_control_field = copy.deepcopy(payload['fields'][0])
+        valid_control_field['claim_id'] = 'claim:tenancy'
+        payload['fields'].append(valid_control_field)
+        payload['rights_decisions'][0]['fields'] = sorted(
+            {
+                'pricing.observation',
+                'product.data.retention',
+                'product.enterprise.identity_access',
+                'product.enterprise.tenancy',
+            }
+        )
+        errors = validate_export(payload, allow_synthetic=True)
+        self.assertEqual(
+            [
+                f"claim:aliases.value.state: {ERROR_FRAGMENT}",
+                f"claim:name.value.state: {ERROR_FRAGMENT}",
+            ],
+            errors,
+        )
+
     def test_unsupported_control_field_envelope_bypasses_known_object_check(self):
-        payload = export_with_claim(
+        valid_unsupported = export_with_claim(
             'product.enterprise.identity_access',
             False,
             fact_type='security',
             value_status='unsupported',
             explicit_negative_evidence=True,
         )
-        self.assertEqual([], validate_export(payload, allow_synthetic=True))
+        self.assertEqual([], validate_export(valid_unsupported, allow_synthetic=True))
+
+        contradictory_value = {
+            'state': {
+                'documented_status': 'explicitly_unavailable',
+                'configuration_status': 'included_by_default',
+                'exercised_status': 'documented_only',
+            }
+        }
+        unsupported_object = export_with_claim(
+            'product.enterprise.identity_access',
+            copy.deepcopy(contradictory_value),
+            fact_type='security',
+            value_status='unsupported',
+            explicit_negative_evidence=True,
+        )
+        self.assertEqual(
+            ['claim:aliases: unsupported requires explicit negative evidence and literal false'],
+            validate_export(unsupported_object, allow_synthetic=True),
+        )
+
+        unknown_object = export_with_claim(
+            'product.enterprise.identity_access',
+            copy.deepcopy(contradictory_value),
+            fact_type='security',
+            value_status='unknown',
+            explicit_negative_evidence=False,
+        )
+        self.assertEqual(
+            ['claim:aliases: only known/unsupported admitted facts; unknowns belong in withheld'],
+            validate_export(unknown_object, allow_synthetic=True),
+        )
 
     def test_unrelated_fields_and_non_dict_shapes_remain_unaffected(self):
         contradictory = {
@@ -115,7 +202,7 @@ class ExportControlStateTests(unittest.TestCase):
             fact_type='capability',
         )
         errors = validate_export(payload, allow_synthetic=True)
-        self.assertIn(f"claim:aliases.value.state: {ERROR_FRAGMENT}", errors)
+        self.assertEqual([f"claim:aliases.value.state: {ERROR_FRAGMENT}"], errors)
 
     def test_script_entrypoint_import_path_enforces_control_state_check(self):
         snippet = (
